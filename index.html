@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>پێشبڕکێی زانیاری</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style id="theme">
 /* =====================================================================
@@ -439,94 +439,75 @@ body.demo #demo-badge{display:block}
 .ptier em{font-style:normal;font-size:.95rem;line-height:1}
 .pfree{width:100%;text-align:center;font-size:.58rem;font-weight:800;color:#c8f7e4;padding:.25rem .5rem;border-radius:.7rem;border:1px solid rgba(51,224,164,.4);background:rgba(51,224,164,.1);box-shadow:var(--hi)}
 .pfree b{color:#fff}
-/* پرێنتەری نیۆن: پاشخانی تاریک، تیشکی لەیزەر و کارتی شوشەیی */
-.ptable{position:relative;flex:1;width:100%;min-height:0;overflow:hidden;
-  background:radial-gradient(60% 40% at 0% 30%,rgba(62,230,242,.18),transparent 70%),radial-gradient(60% 40% at 100% 70%,rgba(255,77,138,.2),transparent 70%),
-    linear-gradient(180deg,#07081a,#0b0d24 50%,#05060e)}
-.ptable::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background:linear-gradient(rgba(143,125,255,.12) 1px,transparent 1px) 0 0/1.6rem 1.6rem,linear-gradient(90deg,rgba(143,125,255,.12) 1px,transparent 1px) 0 0/1.6rem 1.6rem}
-.ptable::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;pointer-events:none;z-index:3;background:linear-gradient(180deg,transparent,#05060e 92%)}
-.prod{position:absolute;top:0;bottom:0;width:.22rem;z-index:4;border-radius:.2rem}
-.prod.l{left:12%;background:#7ff6fb;box-shadow:0 0 .5rem #3ee6f2,0 0 1.4rem #3ee6f2}
-.prod.r{right:12%;background:#ff9cc2;box-shadow:0 0 .5rem #ff4d8a,0 0 1.4rem #ff4d8a}
-.pbox{position:absolute;top:0;left:0;right:0;height:2.6rem;z-index:5;background:linear-gradient(180deg,rgba(20,22,48,.95),rgba(12,14,34,.92));
-  border-bottom:1px solid rgba(143,125,255,.5);box-shadow:0 .3rem 1.2rem rgba(143,125,255,.25)}
-.pbox::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--brand);box-shadow:0 0 .8rem rgba(143,125,255,.9)}
-.pbox .plabel{position:absolute;top:.55rem;left:1.2rem;font-size:.55rem;font-weight:900;color:#8ff6fb;letter-spacing:.12em;text-shadow:0 0 .4rem #3ee6f2}
-.pbox .led{position:absolute;top:.6rem;right:1.4rem;width:.42rem;height:.42rem;border-radius:50%;background:#33e0a4;box-shadow:0 0 .5rem #33e0a4}
-.printer.busy .pbox .led{background:#ff4d8a;box-shadow:0 0 .6rem #ff4d8a;animation:blink .4s infinite}
-.pbox .bar{display:none}
-.paper{position:absolute;top:2.6rem;bottom:0;left:15%;right:15%;z-index:2;overflow:hidden;
-  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border-left:1px solid rgba(255,255,255,.12);border-right:1px solid rgba(255,255,255,.12);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.paper::after{display:none}
-.pstrip{position:absolute;top:1.1rem;left:0;right:0;display:flex;flex-direction:column}
-.pslot{position:relative;flex:0 0 auto;height:0;overflow:hidden;display:flex}
-.pslot.feed{transition:height var(--pd,3s) cubic-bezier(.4,0,.6,1)}
-.pcard{position:absolute;bottom:0;padding:.7rem .4rem .9rem;display:flex;flex-direction:column;align-items:center;gap:.35rem;color:#fff;--nc:62,230,242}
-.pslot.c .pcard{left:50%;transform:translateX(-50%)}.pslot.s .pcard{right:6%}.pslot.e .pcard{left:6%}
-.pcard .pfr{position:relative;display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.65rem .8rem .5rem;border-radius:1rem;
-  background:linear-gradient(160deg,rgba(var(--nc),.16),rgba(12,14,34,.85) 55%);border:1.5px solid rgba(var(--nc),.85);
-  box-shadow:0 0 .7rem rgba(var(--nc),.55),inset 0 0 .8rem rgba(var(--nc),.18)}
-.pcard .pav{width:5.6rem;height:5.6rem;font-size:2rem;border:2px solid rgb(var(--nc));box-shadow:0 0 .8rem rgba(var(--nc),.8)}
-.pcard .pname{font-size:.8rem;font-weight:900;max-width:9.5rem;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:auto;text-shadow:0 0 .5rem rgba(var(--nc),.9)}
-.pcard .pname::before,.pcard .pname::after{content:"✦";color:rgb(var(--nc));font-size:.65em;margin:0 .3rem}
-.pcard .pthx{font-size:.56rem;font-weight:800;color:rgb(var(--nc));text-shadow:0 0 .4rem rgba(var(--nc),.7)}
-.pcard.t0{--nc:143,125,255}
-.pcard.t0 .pfr{padding:.4rem .6rem .35rem;background:rgba(12,14,34,.6);box-shadow:0 0 .4rem rgba(var(--nc),.4)}
-.pcard.t0 .pav{width:4.6rem;height:4.6rem}
-.pcard.t2{--nc:255,77,138}
-.pcard.t2 .pav{width:7rem;height:7rem}
-.pcard.t2 .pname{font-size:.92rem}
-.pcard.t3{--nc:255,197,77}
-.pcard.t3 .pfr{border:2px solid transparent;padding:.75rem .95rem .6rem;
-  background:linear-gradient(160deg,#2a2040,#120f26 60%) padding-box,linear-gradient(90deg,#ffc54d,#ff4d8a,#8f7dff,#3ee6f2,#ffc54d) border-box;background-size:100% 100%,300% 100%;
-  animation:vipb 3s linear infinite;box-shadow:0 0 1.2rem rgba(255,197,77,.6),0 0 2.4rem rgba(255,77,138,.3)}
-@keyframes vipb{to{background-position:0 0,300% 0}}
-.pcard.t3 .pav{width:8rem;height:8rem;border-width:3px}
-.pcard.t3 .pname{font-size:1.02rem;color:#ffe7a8}
-.pcard .crown{font-size:1.5rem;margin-bottom:-.55rem;filter:drop-shadow(0 0 .5rem rgba(255,197,77,.9))}
-/* سێ ڕەهەندی: کاغەزەکە لەسەر زەوییەکی لار، پرێنتەر لە دوورەوە و پرێنتەکان بەرەو بینەر دێن */
-.ptable{perspective:30rem;perspective-origin:50% -20%}
-.ptable::before{display:none}
-.p3d{position:absolute;top:2.4rem;left:-12%;right:-12%;height:190%;transform-origin:50% 0;transform:rotateX(34deg);animation:cam 12s ease-in-out infinite alternate}
-@keyframes cam{from{transform:rotateX(32deg) rotateZ(-.8deg)}to{transform:rotateX(36deg) rotateZ(.8deg)}}
+/* پرێنتەری سێ ڕەهەندی: مێزی دار، کاغەزی کرێمی، ستوونی کانزایی و سەری پرێنتەری جوڵاو */
+.ptable{position:relative;flex:1;width:100%;min-height:0;overflow:hidden;perspective:38rem;perspective-origin:50% -40%;background:#140d08}
+.ptable::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;pointer-events:none;z-index:3;background:linear-gradient(180deg,transparent,rgba(8,5,3,.92))}
+.p3d{position:absolute;top:1.7rem;left:-60%;right:-60%;height:230%;transform-origin:50% 0;transform:rotateX(42deg) scale(.72);transform-style:preserve-3d}
 .pfloor{position:absolute;inset:0;
-  background:linear-gradient(rgba(143,125,255,.22) 1px,transparent 1px) 0 0/2rem 2rem,linear-gradient(90deg,rgba(143,125,255,.22) 1px,transparent 1px) 0 0/2rem 2rem,
-    radial-gradient(70% 50% at 50% 10%,rgba(62,230,242,.12),transparent 70%)}
-.p3d .paper{top:0;left:22%;right:22%;box-shadow:0 0 2rem rgba(0,0,0,.7),0 0 1.2rem rgba(143,125,255,.25)}
-.p3d .prod{width:.35rem}
-.p3d .prod.l{left:19%}.p3d .prod.r{right:19%}
-.p3d .phd{top:.5rem}
-.p3d .phd .rail{left:18%;right:18%;height:3px}
-.p3d .phd .head{left:calc(50% - 1.5rem);width:3rem;height:1.2rem;top:-.4rem;border-radius:.4rem;background:linear-gradient(180deg,#3a3f6e,#1b1e3c 45%,#0d0f24);box-shadow:0 .5rem .8rem rgba(0,0,0,.7),0 0 .7rem rgba(143,125,255,.7),inset 0 1px 0 rgba(255,255,255,.35)}
-@keyframes phead{from{left:22%}to{left:calc(78% - 3rem)}}
-.p3d .pcard .pfr{box-shadow:0 0 .7rem rgba(var(--nc),.55),inset 0 0 .8rem rgba(var(--nc),.18),0 1.2rem 1.4rem rgba(0,0,0,.65)}
-.pbox{height:2.6rem;background:linear-gradient(180deg,#2a2e5a,#15183a 35%,#0c0e26 75%,#07081a);box-shadow:0 .8rem 1.6rem rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -.5rem .8rem rgba(0,0,0,.5)}
-.pbox::before{content:"";position:absolute;left:14%;right:14%;bottom:.3rem;height:.45rem;border-radius:.3rem;background:#020208;box-shadow:inset 0 .15rem .3rem rgba(0,0,0,.9),0 1px 0 rgba(143,125,255,.5)}
-.printer.busy .pbox::before{box-shadow:inset 0 .15rem .3rem rgba(0,0,0,.9),0 0 .8rem #3ee6f2}
-@media (prefers-reduced-motion: reduce){.p3d{animation:none}}
+  background:repeating-linear-gradient(0deg,rgba(40,20,5,.35) 0 2px,transparent 2px 2.4rem),
+    repeating-linear-gradient(0deg,rgba(255,230,200,.05) 0 1px,transparent 1px 6px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 11px),
+    linear-gradient(90deg,#5a3418,#9c602f 22%,#b8773f 50%,#9c602f 78%,#5a3418)}
+.pfloor::after{content:"";position:absolute;inset:0;background:radial-gradient(40% 30% at 50% 12%,rgba(255,240,210,.28),transparent 75%)}
+.paper{position:absolute;top:0;height:60%;left:35.5%;right:35.5%;z-index:2;overflow:hidden;border-radius:0 0 .3rem .3rem;
+  background:linear-gradient(90deg,#d9ccb0,#efe6d2 6%,#f8f2e4 50%,#efe6d2 94%,#d9ccb0);box-shadow:0 .4rem 1.6rem rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.08)}
+/* کاغەزەکە لە پێشەوە بەسەر لوولەکەدا دەچەمێتەوە */
+.paper::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.2rem;pointer-events:none;z-index:3;
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.35) 35%,rgba(120,95,60,.35) 70%,rgba(40,25,10,.75))}
+.pstrip{position:absolute;top:2rem;left:0;right:0;display:flex;flex-direction:column}
+.pslot{position:relative;flex:0 0 auto;height:0;overflow:hidden;display:flex}
+.pslot.feed{transition:height var(--pd,3s) steps(24,end)}
+.prod{position:absolute;top:-2rem;height:62%;width:.75rem;z-index:4;border-radius:.4rem;
+  background:linear-gradient(90deg,#55585f,#f4f5f7 40%,#a9adb5 60%,#5b5e66);box-shadow:.5rem .4rem .8rem rgba(0,0,0,.45)}
+.prod.l{left:33.5%}.prod.r{right:33.5%}
+.phd{position:absolute;top:1rem;left:0;right:0;height:1rem;z-index:6;pointer-events:none}
+.phd .rail{position:absolute;left:33%;right:33%;top:0;height:.75rem;border-radius:.35rem;
+  background:linear-gradient(180deg,#f6f7f9,#b7bbc3 45%,#6d7078);box-shadow:0 .9rem 1rem rgba(0,0,0,.4)}
+.phd .head{position:absolute;top:-.6rem;left:calc(50% - 2.1rem);width:4.2rem;height:1.6rem;border-radius:.35rem;
+  background:linear-gradient(180deg,#d7dade,#8c9098 30%,#3a3c42 55%,#1b1c20);box-shadow:0 1rem 1rem rgba(0,0,0,.55),inset 0 1px 0 #fff}
+.phd .head::before{content:"";position:absolute;left:0;right:0;bottom:-.75rem;height:.8rem;border-radius:0 0 .35rem .35rem;background:linear-gradient(180deg,#26272c,#0b0b0d)}
+.phd .head::after{content:"";position:absolute;left:30%;right:30%;bottom:-.95rem;height:.22rem;border-radius:.1rem;background:#3ee6f2;opacity:0}
+.printer.busy .phd .head{animation:phead .6s ease-in-out infinite alternate}
+.printer.busy .phd .head::after{opacity:1;box-shadow:0 0 .6rem #3ee6f2}
+@keyframes phead{from{left:36%}to{left:calc(64% - 4.2rem)}}
+.pbox{position:absolute;top:0;left:0;right:0;height:2.3rem;z-index:5;background:linear-gradient(180deg,#3b3d44,#17181c 30%,#0a0a0c 85%,#000);
+  border-bottom:2px solid #000;box-shadow:0 .8rem 1.4rem rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.25)}
+.pbox::before{content:"";position:absolute;left:24%;right:24%;bottom:.4rem;height:.35rem;border-radius:.2rem;background:linear-gradient(180deg,#8d9199,#4a4d54)}
+.pbox::after{display:none}
+.pbox .plabel{position:absolute;top:.5rem;left:1rem;font-size:.5rem;font-weight:900;color:#7d818c;letter-spacing:.12em}
+.pbox .led{position:absolute;top:.55rem;right:1.2rem;width:.4rem;height:.4rem;border-radius:50%;background:#33e0a4;box-shadow:0 0 .5rem #33e0a4}
+.printer.busy .pbox .led{background:#ffc54d;box-shadow:0 0 .5rem #ffc54d;animation:blink .45s infinite}
+.pbox .bar{display:none}
+/* کارتی پرێنتکراو */
+.pcard{position:absolute;bottom:0;padding:.6rem .3rem .8rem;display:flex;flex-direction:column;align-items:center;gap:.25rem;color:#24170f}
+.pslot.c .pcard{left:50%;transform:translateX(-50%)}.pslot.s .pcard{right:5%}.pslot.e .pcard{left:5%}
+.pcard .pfr{position:relative;display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.8rem 1rem .5rem;border:2px solid #1d140e;min-width:9.5rem}
+.pcard .pavw{position:relative;padding:.35rem}
+.pcard .pav{width:5.4rem;height:5.4rem;font-size:2rem;border:.18rem solid #1d140e;box-shadow:0 .1rem .3rem rgba(0,0,0,.3)}
+.pcard .dc{position:absolute;font-size:1.05rem;line-height:1;filter:saturate(.9)}
+.pcard .pfoot{display:flex;align-items:flex-end;gap:.35rem;max-width:12rem}
+.pcard .pty{direction:ltr;unicode-bidi:isolate;font-family:'Dancing Script',cursive;font-size:1rem;color:#c34a5c;white-space:nowrap;position:relative;padding-top:.6rem;line-height:1}
+.pcard .pty::before{content:"♡";position:absolute;top:-.5rem;left:.3rem;font-size:1.3rem;color:#e98a98;font-family:serif}
+.pcard .pname{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:.8rem;max-width:8.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:auto}
+.pcard .pname::before,.pcard .pname::after{content:"❤";color:#d9475f;font-size:.6em;margin:0 .2rem;font-style:normal}
+.pcard .pthx{font-size:.5rem;font-weight:800;color:#7a5a3a}
+.pcard.t0 .pfr{border:0;padding:.3rem;min-width:0}
+.pcard.t0 .pav{width:4.6rem;height:4.6rem}
+.pcard.t2 .pfr{min-width:11rem;padding:1rem 1.2rem .6rem}
+.pcard.t2 .pav{width:6.6rem;height:6.6rem}
+.pcard.t3 .pfr{min-width:12.5rem;padding:1.1rem 1.4rem .6rem;border-width:3px;box-shadow:inset 0 0 0 .25rem #f8f2e4,inset 0 0 0 .32rem #b8862b}
+.pcard.t3 .pav{width:7.4rem;height:7.4rem;border-color:#b8862b;box-shadow:0 0 0 .2rem #f8f2e4,0 0 0 .32rem #1d140e}
+.pcard .crown{font-size:1.3rem;margin-bottom:-.4rem}
 /* مۆر: لە کۆتایی پرێنتەکەدا لێدەدرێت */
-.pcard .stamp{position:absolute;bottom:1.7rem;left:-1rem;z-index:2;transform:rotate(-14deg) scale(3);opacity:0;
-  border:2px solid rgb(var(--nc));color:#fff;font-weight:900;font-size:.8rem;padding:.05rem .5rem;border-radius:.35rem;letter-spacing:.1em;
-  background:rgba(8,8,24,.75);text-shadow:0 0 .4rem rgb(var(--nc));box-shadow:0 0 .7rem rgba(var(--nc),.9),inset 0 0 .4rem rgba(var(--nc),.6)}
+.pcard .stamp{position:absolute;right:-.8rem;bottom:1.7rem;z-index:2;transform:rotate(-12deg) scale(3);opacity:0;
+  border:.2rem solid #c0283c;color:#c0283c;font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:1rem;padding:.15rem .9rem;letter-spacing:.06em;
+  background:rgba(248,242,228,.55);box-shadow:inset 0 0 0 .12rem rgba(248,242,228,.6)}
 .pcard.stamped .stamp{animation:stampIn .42s cubic-bezier(.2,1.4,.4,1) forwards}
 .pcard.stamped .pfr{animation:stampHit .3s .18s ease-out}
-.pcard.t3.stamped .pfr{animation:vipb 3s linear infinite,stampHit .3s .18s ease-out}
-@keyframes stampIn{0%{opacity:0;transform:rotate(-30deg) scale(3)}60%{opacity:1;transform:rotate(-12deg) scale(.88)}100%{opacity:1;transform:rotate(-14deg) scale(1)}}
-@keyframes stampHit{0%,100%{transform:none}35%{transform:scale(.96) translateY(.1rem)}}
-/* سەری پرێنتەر و تیشکی لەیزەر */
-.phd{position:absolute;top:3.2rem;left:0;right:0;height:1rem;z-index:6;pointer-events:none}
-.phd .rail{position:absolute;left:12%;right:12%;top:.35rem;height:2px;background:rgba(143,125,255,.35);transition:.3s}
-.printer.busy .phd .rail{background:#bff9fc;box-shadow:0 0 .4rem #3ee6f2,0 0 1rem #3ee6f2,0 0 2rem rgba(62,230,242,.6)}
-.phd .head{position:absolute;top:-.05rem;left:16%;width:2.4rem;height:.85rem;border-radius:99px;background:linear-gradient(180deg,#1b1e3c,#0d0f24);
-  border:1px solid rgba(143,125,255,.8);box-shadow:0 0 .6rem rgba(143,125,255,.7)}
-.phd .head::after{content:"";position:absolute;left:30%;right:30%;top:30%;bottom:30%;border-radius:99px;background:#8f7dff;box-shadow:0 0 .4rem #8f7dff}
-.printer.busy .phd .head{animation:phead .55s ease-in-out infinite alternate;border-color:#3ee6f2;box-shadow:0 0 .8rem #3ee6f2}
-.printer.busy .phd .head::after{background:#fff;box-shadow:0 0 .6rem #3ee6f2,0 0 1.2rem #3ee6f2}
-@keyframes phead{from{left:16%}to{left:calc(84% - 2.4rem)}}
-.pidle{position:absolute;top:28%;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--tx2);font-weight:800;font-size:.8rem;text-align:center;padding:0 1.2rem}
-.pidle i{font-size:2rem;color:#8ff6fb;filter:drop-shadow(0 0 .6rem #3ee6f2);animation:floaty 2.4s ease-in-out infinite}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-30deg) scale(3)}60%{opacity:1;transform:rotate(-10deg) scale(.88)}100%{opacity:.92;transform:rotate(-12deg) scale(1)}}
+@keyframes stampHit{0%,100%{transform:none}35%{transform:scale(.97) translateY(.1rem)}}
+.pidle{position:absolute;top:18%;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:#6b5040;font-weight:800;font-size:.8rem;text-align:center;padding:0 1rem}
+.pidle i{font-size:2rem;color:#c34a5c;animation:floaty 2.4s ease-in-out infinite}
 .pinfo{position:absolute;top:.3rem;left:50%;transform:translateX(-50%);z-index:7;display:flex;gap:.3rem}
 .pinfo .chip{height:1.2rem;font-size:.58rem;background:rgba(5,6,14,.7)}
 .pgal{position:absolute;top:3.6rem;right:1.6%;z-index:7;display:flex;flex-direction:column;gap:.25rem}
@@ -1322,11 +1303,19 @@ function nextPrint() {
   const pos = ['c', 's', 'e'][PR.seqp = ((PR.seqp || 0) + 1) % 3];
   const slot = h('div', 'pslot ' + pos), card = h('div', 'pcard t' + job.tier), fr = h('div', 'pfr');
   if (job.tier === 3) card.appendChild(h('div', 'crown', '👑'));
-  fr.appendChild(avatarEl(job, 'av pav'));
-  fr.appendChild(h('div', 'pname', job.name));
+  // ڕازاندنەوەی دەوری وێنەکە بەپێی ئاست
+  const wrap = h('div', 'pavw'); wrap.appendChild(avatarEl(job, 'av pav'));
+  const DECO = [[], [['🌸', '-8%', '62%']], [['🌸', '-12%', '10%'], ['🌺', '92%', '55%'], ['🌼', '-6%', '70%']],
+    [['🏮', '-14%', '-6%'], ['🏮', '4%', '-14%'], ['🌺', '92%', '8%'], ['🌸', '96%', '60%'], ['🌼', '-14%', '66%']]][job.tier];
+  DECO.forEach(([e, l, t]) => { const d = h('span', 'dc', e); d.style.left = l; d.style.top = t; wrap.appendChild(d); });
+  fr.appendChild(wrap);
+  const foot = h('div', 'pfoot');
+  if (job.tier) foot.appendChild(h('span', 'pty', 'thank you!'));
+  foot.appendChild(h('div', 'pname', job.name));
+  fr.appendChild(foot);
   if (job.tier >= 2) fr.appendChild(h('div', 'stamp', job.tier === 3 ? 'VIP' : 'BIG'));
   card.appendChild(fr);
-  card.appendChild(h('div', 'pthx', job.tier ? ['', 'سوپاس بۆ دیارییەکەت · ' + kn(job.coins) + ' 🪙', 'سوپاسێکی گەورە! · ' + kn(job.coins) + ' 🪙', 'پاشای لایڤەکە 👑 · ' + kn(job.coins) + ' 🪙'][job.tier] : job.why));
+  card.appendChild(h('div', 'pthx', job.tier ? kn(job.coins) + ' کۆین 🪙' : job.why));
   slot.appendChild(card); strip.prepend(slot);
   const H = card.offsetHeight;
   const dur = PRINT.dur[job.tier], hold = PRINT.hold[job.tier];
