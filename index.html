@@ -878,7 +878,7 @@ function playPhaseAudio(name) {
   } else if (name === 'countdown') {
     // پرسیار و وەڵام: countdown.mp3 · یارییەکانی تر: یاساکانی یارییەکە (tf_rules.mp3 ، word_rules.mp3 ...)
     playCustomVoice(G.mode === 'quiz' ? 'countdown.mp3' : G.mode + '_rules.mp3', false);
-    // ڕاکێشانی گوریس: یاساکان دووبارە دەبنەوە (٤ چرکە وەستان لە نێوانیاندا) تا بەڕێوەبەر یارییەکە دەست پێ دەکات
+    // ڕاکێشانی گوریس: یاساکان دووبارە دەبنەوە (٣ چرکە وەستان لە نێوانیاندا) تا بەڕێوەبەر یارییەکە دەست پێ دەکات
     if (G.mode === 'tug' && customVoice) {
       const a = customVoice;
       a.addEventListener('ended', function again() {
@@ -886,10 +886,29 @@ function playPhaseAudio(name) {
           if (customVoice !== a || G.mode !== 'tug' || G.phase !== 'countdown') return;
           if (G.paused) { setTimeout(again, 1000); return; }
           a.currentTime = 0; a.play().catch(() => {});
-        }, 4000);
+        }, 3000);
       });
     }
   } else if (name === 'question') {
+    if (G.mode === 'tug') {
+      // ڕاکێشانی گوریس: لە ماوەی ٩٠ چرکەی یارییەکەدا سێ دەنگەکە بە نۆرە دەڵێتەوە
+      // (tug_round_1 ← tug_round_2 ← tug_rules) و ٣ چرکە دوای تەواوبوونی هەر دەنگێک دەنگی دواتر دەست پێ دەکات
+      const list = ['tug_round_1.mp3', 'tug_round_2.mp3', 'tug_rules.mp3'];
+      let i = Math.floor(Math.random() * 2);
+      const playNext = () => {
+        playCustomVoice(list[i], false, () => SFX.go());
+        const a = customVoice; if (!a) return;
+        a.addEventListener('ended', function again() {
+          setTimeout(() => {
+            if (customVoice !== a || G.mode !== 'tug' || G.phase !== 'question') return;
+            if (G.paused) { setTimeout(again, 1000); return; }
+            i = (i + 1) % list.length; playNext();
+          }, 3000);
+        });
+      };
+      playNext();
+      return;
+    }
     if (G.mode === 'quiz') {
       // لێرەدا یەکێک لە 4 دەنگەکەی پرسیار بە هەڕەمەکی هەڵدەبژێرێت
       const randQ = Math.floor(Math.random() * 4) + 1;
