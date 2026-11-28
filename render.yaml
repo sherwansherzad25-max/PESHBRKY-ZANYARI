@@ -10,6 +10,6 @@ services:
     healthCheckPath: /status
     envVars:
       - key: TIKTOK_USERNAME
-        value: poshaki.varin
+        value: sherwan_sherzad
       - key: EULER_KEY
         sync: false
