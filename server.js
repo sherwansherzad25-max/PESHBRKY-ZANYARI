@@ -132,7 +132,8 @@ const stats = { chat: 0, gift: 0, like: 0, share: 0 }; // ئەوەی لە تیک
 function scheduleRetry(was429) {
   if (retryTimer) return;
   fails++;
-  let wait = Math.min(60000 * Math.pow(2, fails - 1), 600000);
+  // کاتێک لایڤ کراوە نییە هەر ٣٠ چرکە تا ٢ خولەک جارێک هەوڵ دەداتەوە، بۆ ئەوەی دوای کردنەوەی لایڤ زوو ببەسترێتەوە
+  let wait = Math.min(30000 * Math.pow(2, fails - 1), 120000);
   if (was429) wait = Math.max(wait, 300000);
   console.log('⏳ هەوڵی دووبارە دوای ' + Math.round(wait / 1000) + ' چرکە');
   retryTimer = setTimeout(() => { retryTimer = null; connectTikTok(); }, wait);
