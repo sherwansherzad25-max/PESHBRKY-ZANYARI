@@ -425,6 +425,8 @@ body.demo #demo-badge{display:block}
 #host .arow .ab button{flex:1;padding:6px 4px;font-size:12px}
 #host details{margin-top:10px;border-top:1px solid #1f2443;padding-top:8px}
 #host summary{cursor:pointer;font-weight:800;font-size:13px;color:#cfd3ec}
+#host .brs{font-size:12px;font-weight:800;line-height:1.6;padding:6px 8px;border-radius:8px;background:#1a1e38}
+#host .brs.ok{color:#5ef0b0}#host .brs.mid{color:#ffd57a}#host .brs.bad{color:#ff8fa3}
 #host .kbh{font-size:11px;color:#6c74a0;line-height:1.8;margin-top:10px}
 
 /* ---------- پرێنتەری سوپاس ---------- */
@@ -2400,25 +2402,68 @@ setInterval(() => {
   }, 500);
 })();
 
-(function connectBridge() {
+// ناونیشانی سێرڤەر: ئەگەر یارییەکە لە github.io کرابێتەوە، سێرڤەر لە شوێنێکی ترە (بۆ نموونە Render)
+// دەتوانرێت لە پانێلی بەڕێوەبەر دابنرێت، یان بە ?server=xxx.onrender.com لە لینکەکەدا
+const BRIDGE = (() => {
+  const q = new URLSearchParams(location.search).get('server');
+  if (q) LS.set('bridgeUrl', q.trim());
+  return { url: LS.get('bridgeUrl', ''), ws: null, ok: false, tiktok: null };
+})();
+function bridgeBase() {
+  let u = (BRIDGE.url || '').trim().replace(/\/+$/, '');
+  if (!u) return /github\.io$/i.test(location.hostname) || location.protocol === 'file:' ? '' : location.origin;
+  if (!/^[a-z]+:\/\//i.test(u)) u = 'https://' + u;
+  return u;
+}
+function renderBridge() {
+  const el = $('br-stat'); if (!el) return;
+  const base = bridgeBase();
+  el.className = 'brs ' + (BRIDGE.ok && BRIDGE.tiktok ? 'ok' : BRIDGE.ok ? 'mid' : 'bad');
+  el.textContent = !base ? '⚠️ ناونیشانی سێرڤەر دانەنراوە — github.io خۆی ناتوانێت بە تیکتۆکەوە ببەسترێتەوە'
+    : !BRIDGE.ok ? '🔴 سێرڤەر نەبەستراوەتەوە (' + base.replace(/^https?:\/\//, '') + ')'
+    : BRIDGE.tiktok ? '🟢 بەستراوە بە لایڤی @' + BRIDGE.tiktok
+    : '🟡 سێرڤەر بەستراوە، بەڵام لایڤی تیکتۆک هێشتا نەدۆزراوەتەوە (لایڤەکە دەستپێکراوە؟)';
+}
+// هەر ٤ خولەک جارێک دۆخی سێرڤەر دەپرسێت؛ ئەمە سێرڤەری Render یش بە ئاگا دەهێڵێتەوە
+async function pollBridge() {
+  const base = bridgeBase(); if (!base) { renderBridge(); return; }
+  try { const r = await fetch(base + '/status', { cache: 'no-store' }); const j = await r.json(); BRIDGE.tiktok = j.tiktokConnected ? j.username : null; }
+  catch (e) { BRIDGE.tiktok = null; }
+  renderBridge();
+}
+setInterval(pollBridge, 240000);
+function connectBridge() {
+  const base = bridgeBase();
+  if (BRIDGE.ws) { BRIDGE.ws.onclose = null; try { BRIDGE.ws.close(); } catch (e) {} BRIDGE.ws = null; }
+  BRIDGE.ok = false; renderBridge();
+  if (!base) return;
   let ws;
-  try {
-    ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host);
-  } catch (e) { return; } // ئەگەر پەیجەکە بە file:// کرابێتەوە، ئەمە کار ناکات
-  ws.onopen = () => console.log('✅ بەستراوەتەوە بە سێرڤەری تیکتۆک');
+  try { ws = new WebSocket(base.replace(/^http/i, 'ws')); } catch (e) { return; }
+  BRIDGE.ws = ws;
+  ws.onopen = () => { BRIDGE.ok = true; console.log('✅ بەستراوەتەوە بە سێرڤەری تیکتۆک'); pollBridge(); };
   ws.onmessage = e => {
     try {
       const { type, data } = JSON.parse(e.data);
       const g = window.QuizGame;
       if (!g) return;
-      console.log('📩', type, JSON.stringify(data), '| دۆخ:', G.phase, '| ڕاگیراو:', G.paused, '| وەڵام:', type === 'chat' ? parseAnswer(data.comment) : '');
       if (type === 'chat') g.onComment(data);
       else if (type === 'gift') g.onGift(data);
       else if (type === 'like') g.onLike(data);
       else if (type === 'share') g.onShare(data);
     } catch (err) { console.error('❌ هەڵە لە وەرگرتن:', err); }
   };
-  ws.onclose = () => setTimeout(connectBridge, 2000);
+  ws.onclose = () => { if (BRIDGE.ws !== ws) return; BRIDGE.ok = false; renderBridge(); setTimeout(() => { if (BRIDGE.ws === ws) connectBridge(); }, 3000); };
+}
+(function bridgeUI() {
+  const d = document.createElement('details');
+  d.innerHTML = '<summary>🔌 پەیوەندی بە لایڤی تیکتۆکەوە</summary><div style="margin-top:8px"><div id="br-stat" class="brs"></div>' +
+    '<div class="inl" style="margin-top:8px"><input type="text" id="br-url" placeholder="xxx.onrender.com" dir="ltr"><button class="hb pri" id="br-save">پاشەکەوت</button></div>' +
+    '<div class="kbh">ناونیشانی ئەو سێرڤەرەی server.js ـی لەسەر کار دەکات (بۆ نموونە Render). ئەگەر یارییەکە لە هەمان سێرڤەرەوە کراوەتەوە، بەتاڵی بهێڵەوە.</div></div>';
+  const first = $('host').querySelector('details'); $('host').insertBefore(d, first);
+  if (!bridgeBase()) d.open = true;
+  $('br-url').value = BRIDGE.url;
+  $('br-save').addEventListener('click', () => { BRIDGE.url = $('br-url').value.trim(); LS.set('bridgeUrl', BRIDGE.url); connectBridge(); });
+  connectBridge();
 })();
 </script>
 </body>

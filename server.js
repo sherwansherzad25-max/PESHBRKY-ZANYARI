@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const WebSocket = require('ws');
 
-const TIKTOK_USERNAME = 'poshaki.varin'; // بەبێ @
+const TIKTOK_USERNAME = (process.env.TIKTOK_USERNAME || 'poshaki.varin').replace(/^@/, ''); // بەبێ @ (لە Render دەتوانرێت بگۆڕدرێت)
 const PORT = process.env.PORT || 8080;
 const EULER_KEY = process.env.EULER_KEY || 'euler_ZjBjZDdmNDFiN2EwZmFkYTc5M2ZjYmMzN2RmNWM1OWRmZjQ3NGQ3NDM3Y2EwZGNkNzY0MTlj';
 
@@ -73,7 +73,8 @@ const server = http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
   // /status: بۆ بینینی ئەوەی تیکتۆک چی ناردووە و چەند پەیج بەستراوە (کراوەیە لە براوزەر)
   if (urlPath === '/status') {
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    // Access-Control-Allow-Origin: بۆ ئەوەی یارییەکەی سەر github.io بتوانێت دۆخی سێرڤەر بخوێنێتەوە
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' });
     return res.end(JSON.stringify({
       tiktokConnected, username: TIKTOK_USERNAME,
       connectedSecondsAgo: tiktokConnected ? Math.round((Date.now() - connectedAt) / 1000) : null,

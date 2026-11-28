@@ -1,0 +1,15 @@
+# Render: server.js وەک خزمەتگوزاری وێب کار پێ دەکات (پەیوەندی بە لایڤی تیکتۆکەوە)
+# Render → New → Blueprint → ئەم ڕیپۆیە هەڵبژێرە
+services:
+  - type: web
+    name: peshbrky-zanyari
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /status
+    envVars:
+      - key: TIKTOK_USERNAME
+        value: poshaki.varin
+      - key: EULER_KEY
+        sync: false
