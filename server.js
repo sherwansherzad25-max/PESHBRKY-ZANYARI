@@ -98,12 +98,21 @@ function sendToGame(type, data) {
 // زانیاری بەکارهێنەر: لەگەڵ وەشانی ١ و ٢ هەردووکیان دەگونجێت
 function who(d) {
   const u = d.user || {};
-  const pp = u.profilePicture || {};
-  const pic = d.profilePictureUrl || (pp.urls && pp.urls[0]) || (pp.url && pp.url[0]) || '';
+  return { ...whoIds(d, u), avatar: pickAvatar(d, u) };
+}
+// وێنەی پرۆفایل: وەشانی ٢ لە avatarThumb / avatarMedium / avatarLarge ـدایە (urlList)، وەشانی ١ لە profilePicture
+// فۆرماتی webp یان jpeg هەڵدەبژێرێت، چونکە heic لە وێبگەڕدا نیشان نادرێت
+function pickAvatar(d, u) {
+  const list = [];
+  const add = v => { if (!v) return; if (typeof v === 'string') list.push(v); else if (Array.isArray(v)) v.forEach(add); else add(v.urlList || v.urls || v.url || v.url_list); };
+  add(d.profilePictureUrl); add(u.avatarMedium); add(u.avatarLarge); add(u.avatarThumb); add(u.profilePicture); add(d.profilePicture);
+  const ok = list.filter(x => /^https?:\/\//i.test(x) && !/\.heic|heif/i.test(x));
+  return ok.find(x => /\.webp/i.test(x)) || ok.find(x => /\.jpe?g/i.test(x)) || ok.find(x => !/shrink/i.test(x)) || ok[0] || '';
+}
+function whoIds(d, u) {
   return {
     userId: String(d.uniqueId || u.uniqueId || u.displayId || d.userId || u.userId || u.idStr || u.id || u.secUid || u.nickname || d.nickname || '').trim(),
-    nickname: String(d.nickname || u.nickname || d.uniqueId || u.uniqueId || u.displayId || '').trim(),
-    avatar: pic
+    nickname: String(d.nickname || u.nickname || d.uniqueId || u.uniqueId || u.displayId || '').trim()
   };
 }
 
