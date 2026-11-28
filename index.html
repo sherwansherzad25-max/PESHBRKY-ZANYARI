@@ -439,50 +439,74 @@ body.demo #demo-badge{display:block}
 .ptier em{font-style:normal;font-size:.95rem;line-height:1}
 .pfree{width:100%;text-align:center;font-size:.58rem;font-weight:800;color:#c8f7e4;padding:.25rem .5rem;border-radius:.7rem;border:1px solid rgba(51,224,164,.4);background:rgba(51,224,164,.1);box-shadow:var(--hi)}
 .pfree b{color:#fff}
-/* مێزی دار و گوریسی کاغەز */
+/* پرێنتەری نیۆن: پاشخانی تاریک، تیشکی لەیزەر و کارتی شوشەیی */
 .ptable{position:relative;flex:1;width:100%;min-height:0;overflow:hidden;
-  background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 1.6rem),
-    linear-gradient(90deg,#7a4a26,#a8683a 20%,#b97a47 50%,#a8683a 80%,#7a4a26)}
-.ptable::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 18%,transparent 70%,rgba(0,0,0,.7))}
-.prod{position:absolute;top:0;bottom:0;width:.55rem;z-index:4;border-radius:.3rem;background:linear-gradient(90deg,#5d6170,#e3e6ef 45%,#8c91a3);box-shadow:0 0 .6rem rgba(0,0,0,.5)}
-.prod.l{left:12%}.prod.r{right:12%}
-.pbox{position:absolute;top:0;left:0;right:0;height:2.6rem;z-index:5;background:linear-gradient(180deg,#0d0e14,#262833 70%,#3a3d4a);box-shadow:0 .4rem .9rem rgba(0,0,0,.7)}
-.pbox .plabel{position:absolute;top:.55rem;left:1.2rem;font-size:.55rem;font-weight:800;color:#8d93ad;letter-spacing:.08em}
+  background:radial-gradient(60% 40% at 0% 30%,rgba(62,230,242,.18),transparent 70%),radial-gradient(60% 40% at 100% 70%,rgba(255,77,138,.2),transparent 70%),
+    linear-gradient(180deg,#07081a,#0b0d24 50%,#05060e)}
+.ptable::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:linear-gradient(rgba(143,125,255,.12) 1px,transparent 1px) 0 0/1.6rem 1.6rem,linear-gradient(90deg,rgba(143,125,255,.12) 1px,transparent 1px) 0 0/1.6rem 1.6rem}
+.ptable::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;pointer-events:none;z-index:3;background:linear-gradient(180deg,transparent,#05060e 92%)}
+.prod{position:absolute;top:0;bottom:0;width:.22rem;z-index:4;border-radius:.2rem}
+.prod.l{left:12%;background:#7ff6fb;box-shadow:0 0 .5rem #3ee6f2,0 0 1.4rem #3ee6f2}
+.prod.r{right:12%;background:#ff9cc2;box-shadow:0 0 .5rem #ff4d8a,0 0 1.4rem #ff4d8a}
+.pbox{position:absolute;top:0;left:0;right:0;height:2.6rem;z-index:5;background:linear-gradient(180deg,rgba(20,22,48,.95),rgba(12,14,34,.92));
+  border-bottom:1px solid rgba(143,125,255,.5);box-shadow:0 .3rem 1.2rem rgba(143,125,255,.25)}
+.pbox::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--brand);box-shadow:0 0 .8rem rgba(143,125,255,.9)}
+.pbox .plabel{position:absolute;top:.55rem;left:1.2rem;font-size:.55rem;font-weight:900;color:#8ff6fb;letter-spacing:.12em;text-shadow:0 0 .4rem #3ee6f2}
 .pbox .led{position:absolute;top:.6rem;right:1.4rem;width:.42rem;height:.42rem;border-radius:50%;background:#33e0a4;box-shadow:0 0 .5rem #33e0a4}
-.printer.busy .pbox .led{background:#ffc54d;box-shadow:0 0 .5rem #ffc54d;animation:blink .5s infinite}
-.pbox .bar{position:absolute;left:8%;right:8%;bottom:.35rem;height:.35rem;border-radius:.2rem;background:linear-gradient(180deg,#9ea3b5,#555a6b)}
-.paper{position:absolute;top:2.2rem;bottom:0;left:15%;right:15%;z-index:2;overflow:hidden;
-  background:linear-gradient(90deg,#e6dcc6,#f7f1e3 8%,#fbf7ee 50%,#f7f1e3 92%,#e6dcc6);box-shadow:0 0 1.4rem rgba(0,0,0,.55)}
-.paper::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(60,40,20,.35))}
-.pstrip{position:absolute;top:1.5rem;left:0;right:0;display:flex;flex-direction:column}
+.printer.busy .pbox .led{background:#ff4d8a;box-shadow:0 0 .6rem #ff4d8a;animation:blink .4s infinite}
+.pbox .bar{display:none}
+.paper{position:absolute;top:2.6rem;bottom:0;left:15%;right:15%;z-index:2;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border-left:1px solid rgba(255,255,255,.12);border-right:1px solid rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.paper::after{display:none}
+.pstrip{position:absolute;top:1.1rem;left:0;right:0;display:flex;flex-direction:column}
 .pslot{position:relative;flex:0 0 auto;height:0;overflow:hidden;display:flex}
-.pslot.feed{transition:height var(--pd,3s) steps(22,end)}
-.pcard{position:absolute;bottom:0;padding:.7rem .4rem .9rem;display:flex;flex-direction:column;align-items:center;gap:.35rem;color:#2c2018}
+.pslot.feed{transition:height var(--pd,3s) cubic-bezier(.4,0,.6,1)}
+.pcard{position:absolute;bottom:0;padding:.7rem .4rem .9rem;display:flex;flex-direction:column;align-items:center;gap:.35rem;color:#fff;--nc:62,230,242}
 .pslot.c .pcard{left:50%;transform:translateX(-50%)}.pslot.s .pcard{right:6%}.pslot.e .pcard{left:6%}
-.pcard .pfr{position:relative;display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.55rem .7rem .45rem;border:2px solid #2c2018}
-.pcard .pav{width:5.6rem;height:5.6rem;font-size:2rem;border:.15rem solid #2c2018}
-.pcard .pname{font-size:.78rem;font-weight:900;max-width:9.5rem;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:auto}
-.pcard .pname::before,.pcard .pname::after{content:"♥";color:#d9475f;font-size:.7em;margin:0 .25rem}
-.pcard .pthx{font-size:.56rem;font-weight:800;color:#a2384a}
-.pcard .stamp{position:absolute;bottom:1.6rem;left:-.9rem;transform:rotate(-14deg);border:.15rem solid #c0394f;color:#c0394f;font-weight:900;font-size:.75rem;padding:0 .4rem;border-radius:.2rem;background:rgba(251,247,238,.75);letter-spacing:.06em}
-.pcard.t0 .pfr{border:0;padding:.3rem}
-.pcard.t0 .pav{width:4.8rem;height:4.8rem;border-width:.12rem}
-.pcard.t2 .pav{width:7rem;height:7rem;border-color:#c0394f}
-.pcard.t2 .pfr{border:3px solid #c0394f}
-.pcard.t2 .pname{font-size:.9rem}
-.pcard.t3 .pfr{border:4px double #8a5a00;padding:.7rem .9rem .55rem;background:linear-gradient(160deg,#fff3c4,#ffe08a 40%,#f7c948 75%,#fff0b3)}
-.pcard.t3 .pav{width:8rem;height:8rem;border-color:#8a5a00;box-shadow:0 0 0 .25rem rgba(255,255,255,.6),0 0 1rem rgba(255,170,0,.8)}
-.pcard.t3 .pname{font-size:1rem}
-.pcard .crown{font-size:1.5rem;margin-bottom:-.5rem}
-.phd{position:absolute;top:2.6rem;left:0;right:0;height:1rem;z-index:6;pointer-events:none}
-.phd .rail{position:absolute;left:11%;right:11%;top:.25rem;height:.4rem;border-radius:.2rem;background:linear-gradient(180deg,#f0f2f8,#8a90a6);box-shadow:0 .2rem .4rem rgba(0,0,0,.5)}
-.phd .head{position:absolute;top:-.25rem;left:16%;width:2.8rem;height:1.4rem;border-radius:.3rem;background:linear-gradient(180deg,#5b5f70,#2a2c36);border:1px solid #9aa0b8;box-shadow:0 .3rem .6rem rgba(0,0,0,.6)}
-.phd .head::after{content:"";position:absolute;left:25%;right:25%;bottom:-.2rem;height:.18rem;border-radius:.1rem;background:var(--cy);opacity:0}
-.printer.busy .phd .head{animation:phead .55s ease-in-out infinite alternate}
-.printer.busy .phd .head::after{opacity:1;box-shadow:0 0 .5rem var(--cy)}
-@keyframes phead{from{left:16%}to{left:calc(84% - 2.8rem)}}
-.pidle{position:absolute;top:30%;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:.4rem;color:#6b5a48;font-weight:800;font-size:.8rem;text-align:center;padding:0 1.2rem}
-.pidle i{font-size:2rem;color:#a2384a;animation:floaty 2.4s ease-in-out infinite}
+.pcard .pfr{position:relative;display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.65rem .8rem .5rem;border-radius:1rem;
+  background:linear-gradient(160deg,rgba(var(--nc),.16),rgba(12,14,34,.85) 55%);border:1.5px solid rgba(var(--nc),.85);
+  box-shadow:0 0 .7rem rgba(var(--nc),.55),inset 0 0 .8rem rgba(var(--nc),.18)}
+.pcard .pav{width:5.6rem;height:5.6rem;font-size:2rem;border:2px solid rgb(var(--nc));box-shadow:0 0 .8rem rgba(var(--nc),.8)}
+.pcard .pname{font-size:.8rem;font-weight:900;max-width:9.5rem;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:auto;text-shadow:0 0 .5rem rgba(var(--nc),.9)}
+.pcard .pname::before,.pcard .pname::after{content:"✦";color:rgb(var(--nc));font-size:.65em;margin:0 .3rem}
+.pcard .pthx{font-size:.56rem;font-weight:800;color:rgb(var(--nc));text-shadow:0 0 .4rem rgba(var(--nc),.7)}
+.pcard.t0{--nc:143,125,255}
+.pcard.t0 .pfr{padding:.4rem .6rem .35rem;background:rgba(12,14,34,.6);box-shadow:0 0 .4rem rgba(var(--nc),.4)}
+.pcard.t0 .pav{width:4.6rem;height:4.6rem}
+.pcard.t2{--nc:255,77,138}
+.pcard.t2 .pav{width:7rem;height:7rem}
+.pcard.t2 .pname{font-size:.92rem}
+.pcard.t3{--nc:255,197,77}
+.pcard.t3 .pfr{border:2px solid transparent;padding:.75rem .95rem .6rem;
+  background:linear-gradient(160deg,#2a2040,#120f26 60%) padding-box,linear-gradient(90deg,#ffc54d,#ff4d8a,#8f7dff,#3ee6f2,#ffc54d) border-box;background-size:100% 100%,300% 100%;
+  animation:vipb 3s linear infinite;box-shadow:0 0 1.2rem rgba(255,197,77,.6),0 0 2.4rem rgba(255,77,138,.3)}
+@keyframes vipb{to{background-position:0 0,300% 0}}
+.pcard.t3 .pav{width:8rem;height:8rem;border-width:3px}
+.pcard.t3 .pname{font-size:1.02rem;color:#ffe7a8}
+.pcard .crown{font-size:1.5rem;margin-bottom:-.55rem;filter:drop-shadow(0 0 .5rem rgba(255,197,77,.9))}
+/* مۆر: لە کۆتایی پرێنتەکەدا لێدەدرێت */
+.pcard .stamp{position:absolute;bottom:1.7rem;left:-1rem;z-index:2;transform:rotate(-14deg) scale(3);opacity:0;
+  border:2px solid rgb(var(--nc));color:#fff;font-weight:900;font-size:.8rem;padding:.05rem .5rem;border-radius:.35rem;letter-spacing:.1em;
+  background:rgba(8,8,24,.75);text-shadow:0 0 .4rem rgb(var(--nc));box-shadow:0 0 .7rem rgba(var(--nc),.9),inset 0 0 .4rem rgba(var(--nc),.6)}
+.pcard.stamped .stamp{animation:stampIn .42s cubic-bezier(.2,1.4,.4,1) forwards}
+.pcard.stamped .pfr{animation:stampHit .3s .18s ease-out}
+.pcard.t3.stamped .pfr{animation:vipb 3s linear infinite,stampHit .3s .18s ease-out}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-30deg) scale(3)}60%{opacity:1;transform:rotate(-12deg) scale(.88)}100%{opacity:1;transform:rotate(-14deg) scale(1)}}
+@keyframes stampHit{0%,100%{transform:none}35%{transform:scale(.96) translateY(.1rem)}}
+/* سەری پرێنتەر و تیشکی لەیزەر */
+.phd{position:absolute;top:3.2rem;left:0;right:0;height:1rem;z-index:6;pointer-events:none}
+.phd .rail{position:absolute;left:12%;right:12%;top:.35rem;height:2px;background:rgba(143,125,255,.35);transition:.3s}
+.printer.busy .phd .rail{background:#bff9fc;box-shadow:0 0 .4rem #3ee6f2,0 0 1rem #3ee6f2,0 0 2rem rgba(62,230,242,.6)}
+.phd .head{position:absolute;top:-.05rem;left:16%;width:2.4rem;height:.85rem;border-radius:99px;background:linear-gradient(180deg,#1b1e3c,#0d0f24);
+  border:1px solid rgba(143,125,255,.8);box-shadow:0 0 .6rem rgba(143,125,255,.7)}
+.phd .head::after{content:"";position:absolute;left:30%;right:30%;top:30%;bottom:30%;border-radius:99px;background:#8f7dff;box-shadow:0 0 .4rem #8f7dff}
+.printer.busy .phd .head{animation:phead .55s ease-in-out infinite alternate;border-color:#3ee6f2;box-shadow:0 0 .8rem #3ee6f2}
+.printer.busy .phd .head::after{background:#fff;box-shadow:0 0 .6rem #3ee6f2,0 0 1.2rem #3ee6f2}
+@keyframes phead{from{left:16%}to{left:calc(84% - 2.4rem)}}
+.pidle{position:absolute;top:28%;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--tx2);font-weight:800;font-size:.8rem;text-align:center;padding:0 1.2rem}
+.pidle i{font-size:2rem;color:#8ff6fb;filter:drop-shadow(0 0 .6rem #3ee6f2);animation:floaty 2.4s ease-in-out infinite}
 .pinfo{position:absolute;top:.3rem;left:50%;transform:translateX(-50%);z-index:7;display:flex;gap:.3rem}
 .pinfo .chip{height:1.2rem;font-size:.58rem;background:rgba(5,6,14,.7)}
 .pgal{position:absolute;top:3.6rem;right:1.6%;z-index:7;display:flex;flex-direction:column;gap:.25rem}
@@ -1258,16 +1282,21 @@ function printGift(ev, coins, why) {
 function updatePrintInfo() { $('p-done').textContent = kn(PR.done) + ' پرێنت'; $('p-queue').textContent = 'ڕیز: ' + kn(PR.queue.length); }
 function printSound(ms) {
   if (!audio()) return; const t = ac.currentTime;
-  for (let x = 0; x < ms / 1000; x += .12) tone(x % .24 < .12 ? 180 : 150, t + x, .09, 'square', .05, sfxG);
+  // دەنگی لەیزەر: هەر هاتوچۆیەکی سەری پرێنتەر یەک شەپۆل
+  let up = true; for (let x = 0; x < ms / 1000; x += .55, up = !up) tone(up ? 520 : 780, t + x, .5, 'sine', .07, sfxG, up ? 780 : 520);
   [880, 1175].forEach((f, i) => tone(f, t + ms / 1000 + i * .1, .18, 'triangle', .2, sfxG));
 }
 // کاغەزێکی درێژ: هەر پرێنتێکی نوێ لە سەرەوە چاپ دەکرێت و پرێنتەکانی پێشوو بەرەو خوارەوە دەچن و دیار دەمێننەوە
+function stampSound() {
+  if (!audio()) return; const t = ac.currentTime + .15;
+  tone(120, t, .25, 'sine', .5, sfxG, 50); tone(900, t, .05, 'square', .12, sfxG);
+}
 function nextPrint() {
   if (PR.busy || G.phase !== 'print' || !PR.queue.length) return;
   const job = PR.queue.shift(); PR.busy = true; updatePrintInfo();
   $('pidle').style.display = 'none';
   const strip = $('pstrip');
-  const pos = ['c', 's', 'e'][PR.done % 3];
+  const pos = ['c', 's', 'e'][PR.seqp = ((PR.seqp || 0) + 1) % 3];
   const slot = h('div', 'pslot ' + pos), card = h('div', 'pcard t' + job.tier), fr = h('div', 'pfr');
   if (job.tier === 3) card.appendChild(h('div', 'crown', '👑'));
   fr.appendChild(avatarEl(job, 'av pav'));
@@ -1284,11 +1313,13 @@ function nextPrint() {
   const T = (fn, ms) => PR.timers.push(setTimeout(fn, ms));
   T(() => {
     $('printer').classList.remove('busy'); PR.done++; updatePrintInfo();
-    if (job.tier === 3) { startConfetti(); SFX.fanfare(); } else if (job.tier === 2) SFX.go();
+    // مۆری BIG / VIP دوای تەواوبوونی پرێنتەکە لێدەدرێت
+    if (job.tier >= 2) T(() => { card.classList.add('stamped'); stampSound(); }, 250);
+    if (job.tier === 3) T(() => { startConfetti(); SFX.fanfare(); }, 650); else if (job.tier === 2) T(() => SFX.go(), 650);
     const g = $('pgal'); g.prepend(avatarEl(job, 'av t' + job.tier)); while (g.children.length > 6) g.lastChild.remove();
     while (strip.children.length > 8) strip.lastChild.remove();
   }, dur);
-  T(() => { if (job.tier === 3) stopConfetti(); PR.busy = false; nextPrint(); }, dur + hold);
+  T(() => { if (job.tier === 3) stopConfetti(); PR.busy = false; nextPrint(); }, dur + hold + (job.tier >= 2 ? 700 : 0));
 }
 function stopPrint() {
   PR.timers.forEach(clearTimeout); PR.timers = []; PR.queue = []; PR.busy = false; PR.eng = new Map();
