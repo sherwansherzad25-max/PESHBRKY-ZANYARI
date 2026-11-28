@@ -890,6 +890,25 @@ function playPhaseAudio(name) {
       });
     }
   } else if (name === 'question') {
+    if (G.mode === 'tug') {
+      // ڕاکێشانی گوریس: لە ماوەی ٩٠ چرکەی یارییەکەدا سێ دەنگەکە بە نۆرە دەڵێتەوە
+      // (tug_round_1 ← tug_round_2 ← tug_rules) و ٣ چرکە دوای تەواوبوونی هەر دەنگێک دەنگی دواتر دەست پێ دەکات
+      const list = ['tug_round_1.mp3', 'tug_round_2.mp3', 'tug_rules.mp3'];
+      let i = Math.floor(Math.random() * 2);
+      const playNext = () => {
+        playCustomVoice(list[i], false, () => SFX.go());
+        const a = customVoice; if (!a) return;
+        a.addEventListener('ended', function again() {
+          setTimeout(() => {
+            if (customVoice !== a || G.mode !== 'tug' || G.phase !== 'question') return;
+            if (G.paused) { setTimeout(again, 1000); return; }
+            i = (i + 1) % list.length; playNext();
+          }, 3000);
+        });
+      };
+      playNext();
+      return;
+    }
     if (G.mode === 'quiz') {
       // لێرەدا یەکێک لە 4 دەنگەکەی پرسیار بە هەڕەمەکی هەڵدەبژێرێت
       const randQ = Math.floor(Math.random() * 4) + 1;
