@@ -427,6 +427,60 @@ body.demo #demo-badge{display:block}
 #host summary{cursor:pointer;font-weight:800;font-size:13px;color:#cfd3ec}
 #host .kbh{font-size:11px;color:#6c74a0;line-height:1.8;margin-top:10px}
 
+/* ---------- پرێنتەری سوپاس ---------- */
+#screen-print .pwrap{position:absolute;top:var(--top);bottom:1.4%;left:3%;right:3%;display:flex;flex-direction:column;align-items:center;gap:.45rem}
+.ptitle{font-size:1.35rem;font-weight:900;margin:0;text-align:center}
+.ptiers{display:flex;gap:.35rem;width:100%;justify-content:center}
+.ptier{flex:1;display:flex;flex-direction:column;align-items:center;gap:.05rem;padding:.35rem .2rem;border-radius:.8rem;border:1px solid rgba(var(--rgb),.4);
+  background:linear-gradient(180deg,rgba(var(--rgb),.16),rgba(var(--rgb),.04));box-shadow:var(--hi)}
+.ptier b{font-size:.68rem;font-weight:900;color:rgb(var(--rgb))}
+.ptier span{font-size:.56rem;color:var(--tx2);font-weight:700}
+.ptier em{font-style:normal;font-size:.95rem;line-height:1}
+.printer{position:relative;width:94%;height:3.1rem;margin-top:.3rem;border-radius:.9rem .9rem .5rem .5rem;z-index:3;
+  background:linear-gradient(180deg,#3a3f5c,#1d2036 70%,#12142a);border:1px solid rgba(255,255,255,.14);box-shadow:0 .6rem 1.2rem rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15)}
+.printer .led{position:absolute;top:.55rem;right:.8rem;width:.45rem;height:.45rem;border-radius:50%;background:#33e0a4;box-shadow:0 0 .5rem #33e0a4}
+.printer.busy .led{background:#ffc54d;box-shadow:0 0 .5rem #ffc54d;animation:blink .5s infinite}
+.printer .plabel{position:absolute;top:.4rem;left:.9rem;font-size:.6rem;font-weight:800;color:#aab1d6;letter-spacing:.04em}
+.printer .slot{position:absolute;left:5%;right:5%;bottom:.45rem;height:.45rem;border-radius:.3rem;background:#05060e;box-shadow:inset 0 2px 4px rgba(0,0,0,.9)}
+.printer .rail{position:absolute;left:4%;right:4%;bottom:-.35rem;height:.3rem;border-radius:.2rem;background:linear-gradient(180deg,#c9cfe6,#7e86a8);z-index:4}
+.printer .head{position:absolute;bottom:-.75rem;left:4%;width:2.6rem;height:1.1rem;border-radius:.35rem;z-index:5;
+  background:linear-gradient(180deg,#e9edf9,#9aa2c4);box-shadow:0 .25rem .5rem rgba(0,0,0,.5);transition:left .2s}
+.printer .head::after{content:"";position:absolute;left:30%;right:30%;bottom:-.15rem;height:.2rem;border-radius:.1rem;background:var(--cy);opacity:0}
+.printer.busy .head{animation:phead .7s ease-in-out infinite alternate}
+.printer.busy .head::after{opacity:1;box-shadow:0 0 .5rem var(--cy)}
+@keyframes phead{from{left:4%}to{left:calc(96% - 2.6rem)}}
+.pfeed{position:relative;width:86%;flex:0 0 auto;height:20rem;margin-top:-.6rem;overflow:hidden;z-index:2}
+.psheet{position:absolute;left:0;right:0;top:0;height:100%;transform:translateY(-102%);border-radius:0 0 .6rem .6rem;padding:.9rem .8rem;
+  background:linear-gradient(180deg,#f3ecdc,#fbf7ee 30%,#f6efe0);color:#3a2a1e;box-shadow:0 .8rem 1.6rem rgba(0,0,0,.5);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem}
+.psheet.feed{transition:transform var(--pd,3s) steps(18,end)}
+.psheet.in{transform:translateY(0)}
+.psheet.out{transition:transform .7s cubic-bezier(.5,0,.8,.4),opacity .7s;transform:translateY(115%) rotate(-4deg);opacity:0}
+.pframe{position:absolute;inset:.55rem;border:2px solid #2c2018;border-radius:.3rem;pointer-events:none}
+.psheet .pav{width:7rem;height:7rem;font-size:2.6rem;border:.25rem solid #2c2018;box-shadow:0 .2rem .6rem rgba(0,0,0,.25)}
+.psheet .pname{font-size:1.15rem;font-weight:900;max-width:92%;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:auto}
+.psheet .pthx{font-size:.78rem;font-weight:800;color:#c0394f}
+.psheet .pcoin{font-size:.66rem;font-weight:800;color:#7a5a3a;background:rgba(122,90,58,.12);padding:.12rem .55rem;border-radius:99px}
+.psheet .pdeco{position:absolute;font-size:1.3rem;opacity:.85}
+.psheet .stamp{position:absolute;bottom:2.4rem;left:1.1rem;transform:rotate(-14deg);border:.18rem solid #c0394f;color:#c0394f;font-weight:900;font-size:.95rem;padding:.05rem .5rem;border-radius:.25rem;letter-spacing:.06em}
+.psheet.t1 .pav{width:8.6rem;height:8.6rem;border-color:#c0394f}
+.psheet.t1 .pframe{border-color:#c0394f;border-width:3px}
+.psheet.t1 .pname{font-size:1.35rem}
+.psheet.t2{background:linear-gradient(160deg,#fff3c4,#ffe08a 35%,#f7c948 70%,#fff0b3);color:#3b2600}
+.psheet.t2 .pframe{border:3px double #8a5a00;inset:.45rem}
+.psheet.t2 .pav{width:9.4rem;height:9.4rem;border-color:#8a5a00;box-shadow:0 0 0 .3rem rgba(255,255,255,.6),0 0 1.4rem rgba(255,170,0,.8)}
+.psheet.t2 .pname{font-size:1.5rem}
+.psheet.t2 .pthx{color:#8a2a00}
+.psheet.t2::after{content:"";position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:sheen 2.4s ease-in-out infinite}
+.psheet .crown{font-size:2rem;margin-bottom:-.6rem;filter:drop-shadow(0 .15rem .2rem rgba(0,0,0,.3))}
+.pinfo{display:flex;align-items:center;gap:.4rem;font-size:.7rem;font-weight:800;color:var(--tx2)}
+.pinfo .chip{height:1.3rem}
+.pgal{display:flex;gap:.35rem;justify-content:center;flex-wrap:wrap;min-height:2.3rem}
+.pgal .av{width:2.1rem;height:2.1rem;font-size:.8rem;border:2px solid rgba(255,255,255,.25);animation:pop .35s ease}
+.pgal .av.t1{border-color:#ff7a95}.pgal .av.t2{border-color:#ffc54d;box-shadow:0 0 .5rem rgba(255,197,77,.7)}
+.pidle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;color:var(--tx2);font-weight:800;font-size:.85rem;text-align:center;padding:0 1rem}
+.pidle i{font-size:2.2rem;color:var(--cy);animation:floaty 2.4s ease-in-out infinite}
+
 @media (prefers-reduced-motion: reduce){
   #bg .blob,.pt,.gt,.ring .orbit,.step.clickable,.tjgo,.brow.r1::after,.bar::after,.opt.correct::after{animation:none!important}
 }
@@ -548,6 +602,25 @@ body.demo #demo-badge{display:block}
     </div>
   </div>
 
+  <!-- ================= PRINT (پرێنتەری سوپاس) ================= -->
+  <div id="screen-print" class="screen">
+    <div class="pwrap">
+      <div class="livepill"><i class="fa-solid fa-circle"></i> پەخشی ڕاستەوخۆ</div>
+      <h2 class="ptitle gt">🖨️ وێنەکەت پرێنت دەکەین!</h2>
+      <div class="ptiers">
+        <div class="ptier" style="--rgb:62,230,242"><em>🌹</em><b>پرێنت</b><span>١ کۆین+</span></div>
+        <div class="ptier" style="--rgb:255,122,149"><em>🍩</em><b>گەورە</b><span>٣٠ کۆین+</span></div>
+        <div class="ptier" style="--rgb:255,197,77"><em>👑</em><b>VIP لێجەندەری</b><span>١٠٠ کۆین+</span></div>
+      </div>
+      <div class="printer" id="printer"><span class="plabel">PRINT • LIVE</span><span class="led"></span><div class="slot"></div><div class="rail"></div><div class="head"></div></div>
+      <div class="pfeed" id="pfeed">
+        <div class="pidle" id="pidle"><i class="fa-solid fa-print"></i>دیارییەک بنێرە و وێنە و ناوەکەت لێرە پرێنت دەکرێت!</div>
+      </div>
+      <div class="pinfo"><span class="chip cy"><i class="fa-solid fa-print"></i><span id="p-done">٠ پرێنت</span></span><span class="chip gold"><i class="fa-solid fa-hourglass-half"></i><span id="p-queue">ڕیز: ٠</span></span></div>
+      <div class="pgal" id="pgal"></div>
+    </div>
+  </div>
+
   <!-- ================= SETTINGS MODAL ================= -->
   <div id="settings-modal">
     <div class="mbox">
@@ -583,6 +656,7 @@ body.demo #demo-badge{display:block}
     <button class="hb dng" id="h-end"><i class="fa-solid fa-flag-checkered"></i> کۆتایی هێنان</button>
     <button class="hb" id="h-reset"><i class="fa-solid fa-rotate-right"></i> گەڕانەوە بۆ سەرەکی</button>
     <button class="hb" id="h-csv"><i class="fa-solid fa-download"></i> داگرتنی ئەنجام</button>
+    <button class="hb" id="h-print"><i class="fa-solid fa-print"></i> پرێنتەر</button>
     <button class="hb dng" id="h-rec"><i class="fa-solid fa-eraser"></i> سفرکردنەوەی ڕیکۆردەکان</button>
   </div>
   <label class="tg"><input type="checkbox" id="h-mute"> بێدەنگ کردنی هەموو دەنگەکان</label>
@@ -602,6 +676,10 @@ body.demo #demo-badge{display:block}
   <details>
     <summary>💬 ناردنی کۆمێنتی تاقیکردنەوە</summary>
     <div class="inl" style="margin-top:8px"><input type="text" id="t-name" value="Test" placeholder="ناو"><input type="text" id="t-text" placeholder="A / B / C / D" style="max-width:110px"><button class="hb pri" id="t-send">ناردن</button></div>
+  </details>
+  <details>
+    <summary>🖨️ تاقیکردنەوەی پرێنت (دیاری)</summary>
+    <div class="inl" style="margin-top:8px"><button class="hb" data-tg="1">🌹 ١ کۆین</button><button class="hb" data-tg="30">🍩 ٣٠ کۆین</button><button class="hb" data-tg="100">👑 ١٠٠ کۆین</button></div>
   </details>
   <details>
     <summary>🚫 لیستی ڕەش (ناو یان ID)</summary>
@@ -716,7 +794,7 @@ function fit(inner, wrap, max, min) {
   while (g++ < 60 && s > min && inner.offsetHeight > wrap.clientHeight + 1) { s -= 0.04; inner.style.fontSize = s.toFixed(2) + 'rem'; }
 }
 
-const PHASES = { intro:'سەرەکی', countdown:'ئامادەکاری', question:'پرسیار', reveal:'ئاشکراکردنی وەڵام', final:'کۆتایی' };
+const PHASES = { intro:'سەرەکی', countdown:'ئامادەکاری', question:'پرسیار', reveal:'ئاشکراکردنی وەڵام', final:'کۆتایی', print:'پرێنتەر' };
 const G = {
   phase:'intro', start:0, dur:0, paused:false, pausedAt:0, lastSec:-1,
   count:LS.get('quizCount', 10), list:[], qi:-1,
@@ -1127,10 +1205,77 @@ function onGift(ev) {
   if (!id) return; 
   showGiftToast(id, ev, coins);
   tugExtra(ev, coins * TUG.gift); // لە ڕاکێشانی گوریسدا: هەر کۆینێک ١٠ هێز
+  printGift(ev, coins); // لە پرێنتەردا: وێنە و ناوی ناردەر پرێنت دەکرێت
   renderSupporters('perm-supporters');
 }
 function onLike(ev) { const n = Math.max(1, +ev.count || 1); if (addExtra(G.like, ev, n)) tugExtra(ev, n); renderSupporters('perm-supporters'); }
 function onShare(ev) { if (addExtra(G.share, ev, 1)) tugExtra(ev, TUG.share); renderSupporters('perm-supporters'); }
+
+// =====================================================================
+//  پرێنتەری سوپاس: هەر کەسێک دیاری بنێرێت وێنە و ناوەکەی پرێنت دەکرێت
+//  ١+ کۆین = پرێنت · ٣٠+ کۆین = گەورە · ١٠٠+ کۆین = VIP لێجەندەری
+// =====================================================================
+const PRINT = { tiers:[1, 30, 100], dur:[3000, 4200, 5600], hold:[2200, 3000, 4200], max:60 };
+const PR = { queue:[], busy:false, done:0, seq:0, gal:[], timers:[] };
+const printTier = c => c >= PRINT.tiers[2] ? 2 : c >= PRINT.tiers[1] ? 1 : 0;
+function printGift(ev, coins) {
+  if (G.phase !== 'print') return;
+  const id = String(ev.userId || ev.nickname || '').trim(); if (!id) return;
+  const name = (String(ev.nickname || id).trim() || id).slice(0, 24);
+  if (isBanned(id, name)) return;
+  const job = { id, name, avatar:ev.avatar || '', coins, tier:printTier(coins), seq:PR.seq++ };
+  // دیاری گەورەتر پێشتر پرێنت دەکرێت؛ لە هەمان ئاستدا بە ڕیز
+  let i = PR.queue.length; while (i > 0 && PR.queue[i - 1].tier < job.tier) i--;
+  PR.queue.splice(i, 0, job);
+  if (PR.queue.length > PRINT.max) { const k = PR.queue.map(j => j.tier).lastIndexOf(0); PR.queue.splice(k >= 0 ? k : PR.queue.length - 1, 1); }
+  updatePrintInfo(); nextPrint();
+}
+function updatePrintInfo() { $('p-done').textContent = kn(PR.done) + ' پرێنت'; $('p-queue').textContent = 'ڕیز: ' + kn(PR.queue.length); }
+function printSound(ms) {
+  if (!audio()) return; const t = ac.currentTime;
+  for (let x = 0; x < ms / 1000; x += .12) tone(x % .24 < .12 ? 180 : 150, t + x, .09, 'square', .05, sfxG);
+  [880, 1175].forEach((f, i) => tone(f, t + ms / 1000 + i * .1, .18, 'triangle', .2, sfxG));
+}
+function nextPrint() {
+  if (PR.busy || G.phase !== 'print' || !PR.queue.length) return;
+  const job = PR.queue.shift(); PR.busy = true; updatePrintInfo();
+  const feed = $('pfeed'); $('pidle').style.display = 'none';
+  const sh = h('div', 'psheet t' + job.tier);
+  sh.appendChild(h('div', 'pframe'));
+  if (job.tier === 2) sh.appendChild(h('div', 'crown', '👑'));
+  sh.appendChild(avatarEl(job, 'av pav'));
+  sh.appendChild(h('div', 'pname', job.name));
+  sh.appendChild(h('div', 'pthx', ['❤ سوپاس بۆ دیارییەکەت ❤', '🌟 سوپاسێکی گەورە! 🌟', '👑 سوپاس پاشای لایڤەکە 👑'][job.tier]));
+  sh.appendChild(h('div', 'pcoin', kn(job.coins) + ' 🪙'));
+  if (job.tier >= 1) sh.appendChild(h('div', 'stamp', job.tier === 2 ? 'VIP' : 'BIG'));
+  [['🌸', '8%', '6%'], ['🎀', '80%', '7%']].forEach(([e, l, t]) => { const d = h('div', 'pdeco', e); d.style.left = l; d.style.top = t; sh.appendChild(d); });
+  feed.appendChild(sh);
+  const dur = PRINT.dur[job.tier], hold = PRINT.hold[job.tier];
+  sh.style.setProperty('--pd', dur + 'ms');
+  $('printer').classList.add('busy'); printSound(dur);
+  requestAnimationFrame(() => requestAnimationFrame(() => sh.classList.add('feed', 'in')));
+  const T = (fn, ms) => PR.timers.push(setTimeout(fn, ms));
+  T(() => {
+    $('printer').classList.remove('busy'); PR.done++; updatePrintInfo();
+    if (job.tier === 2) { startConfetti(); SFX.fanfare(); } else if (job.tier === 1) SFX.go();
+    const g = $('pgal'); const a = avatarEl(job, 'av t' + job.tier); g.prepend(a); while (g.children.length > 8) g.lastChild.remove();
+  }, dur);
+  T(() => {
+    sh.classList.remove('feed'); sh.classList.add('out');
+    T(() => { sh.remove(); if (job.tier === 2) stopConfetti(); PR.busy = false; if (!PR.queue.length) $('pidle').style.display = ''; nextPrint(); }, 700);
+  }, dur + hold);
+}
+function stopPrint() {
+  PR.timers.forEach(clearTimeout); PR.timers = []; PR.queue = []; PR.busy = false;
+  document.querySelectorAll('#pfeed .psheet').forEach(e => e.remove()); $('pidle').style.display = '';
+  $('printer').classList.remove('busy'); updatePrintInfo();
+}
+function openPrint() {
+  if (G.phase === 'print') { stopPrint(); stopConfetti(); G.phase = 'intro'; showScreen('screen-intro'); playPhaseAudio('intro'); updateHost(); return; }
+  if (G.phase !== 'intro' && G.phase !== 'final' && !confirm('پێشبڕکێیەک بەردەوامە. دەتەوێت بچیتە سەر پرێنتەر؟')) return;
+  stopConfetti(); stopAll(); G.paused = false; $('pause-overlay').classList.remove('on');
+  G.phase = 'print'; showScreen('screen-print'); updatePrintInfo(); updateHost();
+}
 
 window.QuizGame = { onComment, onGift, onLike, onShare };
 
@@ -1622,14 +1767,14 @@ function endNow() {
   finishGame();
 }
 function resetGame() {
-  if (G.phase !== 'intro' && G.phase !== 'final' && !confirm('دڵنیایت دەتەوێت بگەڕێیتەوە بۆ شاشەی سەرەکی؟')) return;
-  stopConfetti(); stopAll(); G.phase = 'intro'; G.paused = false; $('pause-overlay').classList.remove('on');
+  if (G.phase !== 'intro' && G.phase !== 'final' && G.phase !== 'print' && !confirm('دڵنیایت دەتەوێت بگەڕێیتەوە بۆ شاشەی سەرەکی؟')) return;
+  stopPrint(); stopConfetti(); stopAll(); G.phase = 'intro'; G.paused = false; $('pause-overlay').classList.remove('on');
   showScreen('screen-intro'); playPhaseAudio('intro'); updateHost();
 }
 $('final-reset-btn').addEventListener('click', resetGame);
 
 setInterval(() => {
-  if (G.paused || G.phase === 'intro' || G.phase === 'final') return;
+  if (G.paused || G.phase === 'intro' || G.phase === 'final' || G.phase === 'print') return;
   const el = Date.now() - G.start, left = Math.max(0, G.dur - el);
   if (G.phase === 'countdown') { updateCountdown(left); if (G.joinDirty) renderJoin(); }
   else if (G.phase === 'question') { updateQuestion(el, left); renderStatus(el); updateTop(); }
@@ -1902,10 +2047,13 @@ function updateHost() {
 setInterval(updateHost, 500);
 $('h-close').addEventListener('click', () => toggleHost(false));
 $('h-start').addEventListener('click', () => {
+  if (G.phase === 'print') { stopPrint(); G.phase = 'intro'; showScreen('screen-intro'); }
   if (G.phase !== 'intro') { if (!confirm('پێشبڕکێیەک بەردەوامە. دەتەوێت دووبارە دەستپێبکەیتەوە؟')) return; stopConfetti(); stopAll(); G.phase = 'intro'; showScreen('screen-intro'); }
   toggleHost(false); openModal();
 });
 $('h-skip').addEventListener('click', () => { skip(); });
+$('h-print').addEventListener('click', () => { toggleHost(false); openPrint(); });
+document.querySelectorAll('[data-tg]').forEach(b => b.addEventListener('click', () => { const i = (Math.random() * BOT_NAMES.length) | 0; onGift({ userId:'test' + i, nickname:BOT_NAMES[i], coins:+b.dataset.tg }); }));
 // دوگمەی دەستپێکردنی ڕاکێشانی گوریس لەسەر شاشەی هەڵبژاردنی تیم
 $('tj-go').addEventListener('click', e => { e.currentTarget.blur(); if (G.mode === 'tug' && G.phase === 'countdown') skip(); });
 $('h-pause').addEventListener('click', togglePause);
@@ -1966,6 +2114,7 @@ window.addEventListener('keydown', e => {
   else if (k === 'p') togglePause();
   else if (k === 'g') toggleGuide();
   else if (k === 'd') toggleDemo();
+  else if (k === 'r') openPrint();
 });
 
 const BOT_NAMES = ['Hama','Paiwand','Zainab','Esa','Saman','Ranj','Dastan','Aso','Bamo','Tanya','Karwan','Ahmad_99','Zhyan','Zamo','Ali','Rebin','Shana','Dilan','Hiwa','Lana','Bnar','Sara','Awat','Kosar','Diyar','Peshraw','Nawzad','Shilan','Hemn','Sarkawt','Roza','Avin','Baxan','Kamaran','Mariwan','Naz','Ayoub','Soran','Heja','Dara'];
@@ -2001,7 +2150,7 @@ function setDemo(on) {
     }
     if (Math.random() < 0.15) {
       const i = (Math.random() * BOT_NAMES.length) | 0, r = Math.random(), ev = { userId:'bot' + i, nickname:BOT_NAMES[i] };
-      if (r < .4) onLike({ ...ev, count:3 }); else if (r < .7) onShare(ev); else onGift({ ...ev, coins:1 });
+      if (r < .4) onLike({ ...ev, count:3 }); else if (r < .7) onShare(ev); else onGift({ ...ev, coins: G.phase === 'print' ? [1, 1, 1, 5, 30, 100][(Math.random() * 6) | 0] : 1 });
     }
   }, 350);
 }
