@@ -504,7 +504,10 @@ body.demo #demo-badge{display:block}
 @keyframes vipb{to{background-position:0 0,300% 0}}
 .pcard.t3 .pav{width:8rem;height:8rem;border-width:3px}
 .pcard.t3 .pname{font-size:1.02rem;color:#ffe7a8}
-.pcard .crown{font-size:1.5rem;margin-bottom:-.55rem;filter:drop-shadow(0 0 .5rem rgba(255,197,77,.9))}
+.pcard .pcrown{position:absolute;left:50%;top:-1.25rem;z-index:3;font-size:2.1rem;line-height:1;transform:translateX(-50%) rotate(-10deg);
+  filter:drop-shadow(0 0 .45rem rgba(255,197,77,.95)) drop-shadow(0 .15rem .2rem rgba(0,0,0,.5));animation:crownBob 2.6s ease-in-out infinite}
+@keyframes crownBob{0%,100%{transform:translateX(-50%) rotate(-10deg) translateY(0)}50%{transform:translateX(-50%) rotate(-6deg) translateY(-.15rem)}}
+.pcard.t3 .pfr{padding-top:1.45rem!important}
 /* مۆر: لە کۆتایی پرێنتەکەدا لێدەدرێت */
 .pcard .stamp{position:absolute;bottom:1.7rem;left:-1rem;z-index:2;transform:rotate(-14deg) scale(3);opacity:0;
   border:2px solid rgb(var(--nc));color:#fff;font-weight:900;font-size:.8rem;padding:.05rem .5rem;border-radius:.35rem;letter-spacing:.1em;
@@ -585,7 +588,8 @@ body.demo #demo-badge{display:block}
 #screen-print.classic .pcard.t3.stamped .pfr{animation:stampHit .3s .18s ease-out}
 #screen-print.classic .pcard.t3 .pav{width:7.4rem;height:7.4rem;border-color:#b8862b;box-shadow:0 0 0 .2rem #f9f4e8,0 0 0 .32rem #1d140e}
 #screen-print.classic .pcard.t3 .pname{font-size:.95rem;color:#24170f}
-#screen-print.classic .pcard .crown{filter:none;margin-bottom:-.4rem;font-size:1.3rem}
+#screen-print.classic .pcard .pcrown{filter:drop-shadow(0 .15rem .2rem rgba(0,0,0,.35))}
+#screen-print.classic .pcard.t3 .pfr{padding-top:1.7rem!important}
 #screen-print.classic .pcard .stamp{left:auto;right:-.8rem;bottom:1.7rem;border:.2rem solid #c0283c;color:#c0283c;font-family:Georgia,serif;font-style:italic;font-weight:900;
   font-size:1rem;padding:.15rem .9rem;border-radius:.1rem;letter-spacing:.06em;background:rgba(249,244,232,.5);text-shadow:none;box-shadow:inset 0 0 0 .12rem rgba(249,244,232,.6)}
 .pinfo{position:absolute;top:.3rem;left:50%;transform:translateX(-50%);z-index:7;display:flex;gap:.3rem}
@@ -1382,9 +1386,9 @@ function nextPrint() {
   const strip = $('pstrip');
   const pos = ['c', 's', 'e'][PR.seqp = ((PR.seqp || 0) + 1) % 3];
   const slot = h('div', 'pslot ' + pos), card = h('div', 'pcard t' + job.tier), fr = h('div', 'pfr');
-  if (job.tier === 3) card.appendChild(h('div', 'crown', '👑'));
   // وێنە + ڕازاندنەوە (گوڵ و فانۆس تەنها لە ستایلی کلاسیکیدا دەردەکەون)
   const wrap = h('div', 'pavw'); wrap.appendChild(avatarEl(job, 'av pav'));
+  if (job.tier === 3) wrap.appendChild(h('div', 'pcrown', '👑')); // تاجی پاشا لەسەر سەری وێنەکە
   [[], [['🌸', '-8%', '62%']], [['🌸', '-12%', '10%'], ['🌺', '92%', '55%'], ['🌼', '-6%', '70%']],
    [['🏮', '-14%', '-6%'], ['🏮', '4%', '-14%'], ['🌺', '92%', '8%'], ['🌸', '96%', '60%'], ['🌼', '-14%', '66%']]][job.tier]
     .forEach(([e, l, t]) => { const d = h('span', 'dc', e); d.style.left = l; d.style.top = t; wrap.appendChild(d); });
