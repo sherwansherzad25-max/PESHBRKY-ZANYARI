@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>پێشبڕکێی زانیاری</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style id="theme">
 /* =====================================================================
@@ -534,66 +534,6 @@ body.demo #demo-badge{display:block}
 /* بەشەکانی کارت کە تەنها لە ستایلی کلاسیکیدا دەردەکەون */
 .pcard .pavw{position:relative}
 .pcard .pfoot{display:flex;align-items:flex-end;justify-content:center;gap:.35rem;max-width:12rem}
-.pcard .dc,.pcard .pty{display:none}
-/* =================== ستایلی کلاسیکی: مێزی دار، کاغەزی کرێمی، ستوونی کرۆم =================== */
-#screen-print.classic .ptable{background:
-  repeating-linear-gradient(180deg,rgba(60,30,10,.28) 0 2px,transparent 2px 2.3rem),
-  repeating-linear-gradient(180deg,rgba(255,225,190,.06) 0 1px,transparent 1px 7px),
-  repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 1px,transparent 1px 13px),
-  linear-gradient(90deg,#4a2a12,#93582a 18%,#b5753e 50%,#93582a 82%,#4a2a12)}
-#screen-print.classic .ptable::before{opacity:1;background:radial-gradient(55% 35% at 50% 22%,rgba(255,236,200,.28),transparent 75%),
-  linear-gradient(180deg,rgba(0,0,0,.4),transparent 18%,transparent 72%,rgba(0,0,0,.55))}
-#screen-print.classic .pbox{background:linear-gradient(180deg,#2e2f35,#121316 35%,#060607 80%,#000);border-bottom:0;
-  box-shadow:0 1rem 1.6rem rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.22)}
-#screen-print.classic .pbox::after{left:5%;right:5%;bottom:-.55rem;height:.5rem;border-radius:.15rem;background:linear-gradient(180deg,#e3e5ea,#9a9ea6 55%,#5a5d64);box-shadow:0 .3rem .5rem rgba(0,0,0,.5)}
-#screen-print.classic .pbox .plabel{color:#8b8f99;text-shadow:none}
-#screen-print.classic .prod{width:.6rem;top:2rem;bottom:0;border-radius:.3rem;background:linear-gradient(90deg,#4f5259,#f2f3f5 40%,#a6aab2 62%,#55585f);box-shadow:.35rem .2rem .6rem rgba(0,0,0,.5)}
-#screen-print.classic .prod::before{content:"";position:absolute;top:.2rem;left:-.5rem;right:-.5rem;height:1.8rem;border-radius:.2rem;background:linear-gradient(90deg,#5e6168,#c2c5cc 50%,#5e6168);box-shadow:0 .3rem .5rem rgba(0,0,0,.5)}
-#screen-print.classic .prod.l{left:4%}#screen-print.classic .prod.r{right:4%}
-#screen-print.classic .paper{left:12%;right:12%;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;
-  background:linear-gradient(90deg,#d9ccb0,#f0e8d4 5%,#f9f4e8 50%,#f0e8d4 95%,#d9ccb0);box-shadow:0 0 1.4rem rgba(0,0,0,.55)}
-#screen-print.classic .pcurl{left:12%;right:12%}
-#screen-print.classic .pc{border:0;background:linear-gradient(90deg,#d9ccb0,#f0e8d4 5%,#f9f4e8 50%,#f0e8d4 95%,#d9ccb0)}
-#screen-print.classic .pc1::after{background:linear-gradient(180deg,transparent,rgba(255,255,255,.25))}
-#screen-print.classic .pc2::after{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.1) 40%,rgba(90,60,30,.25))}
-#screen-print.classic .pc3::after{background:linear-gradient(180deg,rgba(90,60,30,.3),rgba(40,25,10,.72))}
-#screen-print.classic .pbase{left:9%;right:9%;border-radius:0;border-top:0;background:linear-gradient(180deg,#e9dfc9,#cbbd9e 30%,#8a7b5f);box-shadow:0 -.2rem .8rem rgba(0,0,0,.5)}
-#screen-print.classic .pbase::after{display:none}
-#screen-print.classic .phd .rail,#screen-print.classic .printer.busy .phd .rail{left:1.5%;right:1.5%;top:.1rem;height:.55rem;border-radius:.3rem;
-  background:linear-gradient(180deg,#f4f5f7,#b3b7bf 45%,#686b73);box-shadow:0 .5rem .7rem rgba(0,0,0,.45)}
-#screen-print.classic .phd .head{top:-.5rem;width:3.4rem;height:1.5rem;border-radius:.3rem;border:0;
-  background:linear-gradient(180deg,#e2e4e8,#9a9ea6 30%,#3d3f45 62%,#1a1b1e);box-shadow:0 .6rem .8rem rgba(0,0,0,.6),inset 0 1px 0 #fff}
-#screen-print.classic .phd .head::after{top:auto;bottom:-.15rem;left:25%;right:25%;height:.15rem;border-radius:.1rem;background:#333;box-shadow:none}
-#screen-print.classic .printer.busy .phd .head{animation:pheadc .6s ease-in-out infinite alternate;border:0;box-shadow:0 .6rem .8rem rgba(0,0,0,.6),inset 0 1px 0 #fff}
-#screen-print.classic .printer.busy .phd .head::after{background:#ff5a3a;box-shadow:0 0 .4rem #ff5a3a}
-@keyframes pheadc{from{left:13%}to{left:calc(87% - 3.4rem)}}
-#screen-print.classic .pidle{color:#6b5040}
-#screen-print.classic .pidle i{color:#c34a5c;filter:none}
-/* کارتی کلاسیکی */
-#screen-print.classic .pcard{color:#24170f;gap:.25rem;padding:.6rem .3rem .8rem}
-#screen-print.classic .pcard .pfr{border-radius:0;background:transparent;border:2px solid #1d140e;box-shadow:none;padding:.8rem 1rem .5rem;min-width:9.5rem;gap:.3rem}
-#screen-print.classic .pcard .pavw{padding:.35rem}
-#screen-print.classic .pcard .pav{width:5.4rem;height:5.4rem;border:.18rem solid #1d140e;box-shadow:0 .1rem .3rem rgba(0,0,0,.3)}
-#screen-print.classic .pcard .dc{display:block;position:absolute;font-size:1.05rem;line-height:1}
-#screen-print.classic .pcard .pty{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:'Dancing Script',cursive;font-size:1rem;color:#c34a5c;white-space:nowrap;position:relative;padding-top:.6rem;line-height:1}
-#screen-print.classic .pcard .pty::before{content:"♡";position:absolute;top:-.5rem;left:.3rem;font-size:1.3rem;color:#e98a98;font-family:serif}
-#screen-print.classic .pcard .pname{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:.8rem;max-width:8.5rem;color:#24170f;text-shadow:none}
-#screen-print.classic .pcard .pname::before,#screen-print.classic .pcard .pname::after{content:"❤";color:#d9475f;font-size:.6em;margin:0 .2rem;font-style:normal}
-#screen-print.classic .pcard .pthx{color:#7a5a3a;text-shadow:none;font-size:.5rem}
-#screen-print.classic .pcard.t0 .pfr{border:0;padding:.3rem;min-width:0}
-#screen-print.classic .pcard.t0 .pav{width:4.6rem;height:4.6rem}
-#screen-print.classic .pcard.t2 .pfr{min-width:11rem;padding:1rem 1.2rem .6rem}
-#screen-print.classic .pcard.t2 .pav{width:6.6rem;height:6.6rem}
-#screen-print.classic .pcard.t2 .pname{font-size:.88rem}
-#screen-print.classic .pcard.t3 .pfr,#screen-print.classic .pcard.t3.stamped .pfr{animation:none;background:transparent;border:3px solid #1d140e;min-width:12.5rem;padding:1.1rem 1.4rem .6rem;
-  box-shadow:inset 0 0 0 .25rem #f9f4e8,inset 0 0 0 .32rem #b8862b}
-#screen-print.classic .pcard.t3.stamped .pfr{animation:stampHit .3s .18s ease-out}
-#screen-print.classic .pcard.t3 .pav{width:7.4rem;height:7.4rem;border-color:#b8862b;box-shadow:0 0 0 .2rem #f9f4e8,0 0 0 .32rem #1d140e}
-#screen-print.classic .pcard.t3 .pname{font-size:.95rem;color:#24170f}
-#screen-print.classic .pcard .pcrown{filter:drop-shadow(0 .15rem .2rem rgba(0,0,0,.35))}
-#screen-print.classic .pcard.t3 .pfr{padding-top:1.7rem!important}
-#screen-print.classic .pcard .stamp{left:auto;right:-.8rem;bottom:1.7rem;border:.2rem solid #c0283c;color:#c0283c;font-family:Georgia,serif;font-style:italic;font-weight:900;
-  font-size:1rem;padding:.15rem .9rem;border-radius:.1rem;letter-spacing:.06em;background:rgba(249,244,232,.5);text-shadow:none;box-shadow:inset 0 0 0 .12rem rgba(249,244,232,.6)}
 .pinfo{position:absolute;top:.3rem;left:50%;transform:translateX(-50%);z-index:7;display:flex;gap:.3rem}
 .pinfo .chip{height:1.2rem;font-size:.58rem;background:rgba(5,6,14,.7)}
 .pgal{position:absolute;top:3.6rem;right:1.6%;z-index:7;display:flex;flex-direction:column;gap:.25rem}
@@ -783,7 +723,6 @@ body.demo #demo-badge{display:block}
     <button class="hb" id="h-reset"><i class="fa-solid fa-rotate-right"></i> گەڕانەوە بۆ سەرەکی</button>
     <button class="hb" id="h-csv"><i class="fa-solid fa-download"></i> داگرتنی ئەنجام</button>
     <button class="hb" id="h-print"><i class="fa-solid fa-print"></i> پرێنتەر</button>
-    <button class="hb" id="h-pstyle"><i class="fa-solid fa-palette"></i> ستایل: نیۆن</button>
     <button class="hb dng" id="h-rec"><i class="fa-solid fa-eraser"></i> سفرکردنەوەی ڕیکۆردەکان</button>
   </div>
   <label class="tg"><input type="checkbox" id="h-mute"> بێدەنگ کردنی هەموو دەنگەکان</label>
@@ -1388,15 +1327,11 @@ function nextPrint() {
   const strip = $('pstrip');
   const pos = ['c', 's', 'e'][PR.seqp = ((PR.seqp || 0) + 1) % 3];
   const slot = h('div', 'pslot ' + pos), card = h('div', 'pcard t' + job.tier), fr = h('div', 'pfr');
-  // وێنە + ڕازاندنەوە (گوڵ و فانۆس تەنها لە ستایلی کلاسیکیدا دەردەکەون)
+  // وێنەی پرۆفایل
   const wrap = h('div', 'pavw'); wrap.appendChild(avatarEl(job, 'av pav'));
   if (job.tier === 3) wrap.appendChild(h('div', 'pcrown', '👑')); // تاجی پاشا لەسەر سەری وێنەکە
-  [[], [['🌸', '-8%', '62%']], [['🌸', '-12%', '10%'], ['🌺', '92%', '55%'], ['🌼', '-6%', '70%']],
-   [['🏮', '-14%', '-6%'], ['🏮', '4%', '-14%'], ['🌺', '92%', '8%'], ['🌸', '96%', '60%'], ['🌼', '-14%', '66%']]][job.tier]
-    .forEach(([e, l, t]) => { const d = h('span', 'dc', e); d.style.left = l; d.style.top = t; wrap.appendChild(d); });
   fr.appendChild(wrap);
   const foot = h('div', 'pfoot');
-  if (job.tier) foot.appendChild(h('span', 'pty', 'thank you!'));
   foot.appendChild(h('div', 'pname', job.name));
   fr.appendChild(foot);
   if (job.tier >= 2) fr.appendChild(h('div', 'stamp', job.tier === 3 ? 'VIP' : 'BIG'));
@@ -1409,7 +1344,6 @@ function nextPrint() {
     const c = slot.cloneNode(true); c.querySelectorAll('img').forEach(im => { im.onerror = () => im.remove(); }); m.prepend(c); return c;
   });
   const slots = [slot, ...copies], cards = slots.map(x => x.querySelector('.pcard'));
-  PR.cur = slots; PR.printing = true;
   const H = card.offsetHeight;
   const dur = PRINT.dur[job.tier], hold = PRINT.hold[job.tier];
   slots.forEach(x => x.style.setProperty('--pd', dur + 'ms'));
@@ -1417,7 +1351,7 @@ function nextPrint() {
   requestAnimationFrame(() => requestAnimationFrame(() => slots.forEach(x => { x.classList.add('feed'); x.style.height = H + 'px'; })));
   const T = (fn, ms) => PR.timers.push(setTimeout(fn, ms));
   T(() => {
-    $('printer').classList.remove('busy'); PR.printing = false; PR.done++; updatePrintInfo();
+    $('printer').classList.remove('busy'); PR.done++; updatePrintInfo();
     // مۆری BIG / VIP دوای تەواوبوونی پرێنتەکە لێدەدرێت
     if (job.tier >= 2) T(() => { cards.forEach(c => c.classList.add('stamped')); stampSound(); }, 250);
     if (job.tier === 3) T(() => { startConfetti(); SFX.fanfare(); }, 650); else if (job.tier === 2) T(() => SFX.go(), 650);
@@ -1428,23 +1362,6 @@ function nextPrint() {
 }
 function syncCurl() { const pf = $('pfeed'); if (pf) $('printer').style.setProperty('--ph', pf.clientHeight + 'px'); }
 window.addEventListener('resize', () => setTimeout(syncCurl, 60));
-// گۆڕینی ستایلی پرێنتەر (نیۆن / کلاسیکی) — هەموو پرێنتەکان و ڕیزەکە وەک خۆیان دەمێننەوە
-function setPrintStyle(st) {
-  PR.style = st === 'classic' ? 'classic' : 'neon'; LS.set('printStyle', PR.style);
-  $('screen-print').classList.toggle('classic', PR.style === 'classic');
-  $('h-pstyle').innerHTML = '<i class="fa-solid fa-palette"></i> ستایل: ' + (PR.style === 'classic' ? 'کلاسیکی' : 'نیۆن');
-  refitPrints();
-}
-// قەبارەی کارتەکان لە دوو ستایلەکەدا جیاوازە، بۆیە بەرزی پرێنتە تەواوبووەکان نوێ دەکرێتەوە
-function refitPrints() {
-  if (G.phase !== 'print') return;
-  syncCurl();
-  document.querySelectorAll('#pstrip .pslot, #pcurl .pslot').forEach(sl => {
-    const c = sl.querySelector('.pcard'); if (!c) return;
-    if (!(PR.printing && PR.cur && PR.cur.includes(sl))) sl.classList.remove('feed');
-    sl.style.height = c.offsetHeight + 'px';
-  });
-}
 function stopPrint() {
   PR.timers.forEach(clearTimeout); PR.timers = []; PR.queue = []; PR.busy = false; PR.eng = new Map();
   $('pstrip').innerHTML = ''; document.querySelectorAll('#pcurl .pm').forEach(m => m.innerHTML = ''); $('pgal').innerHTML = ''; $('pidle').style.display = '';
@@ -2233,8 +2150,6 @@ $('h-start').addEventListener('click', () => {
 });
 $('h-skip').addEventListener('click', () => { skip(); });
 $('h-print').addEventListener('click', () => { toggleHost(false); openPrint(); });
-$('h-pstyle').addEventListener('click', () => setPrintStyle(PR.style === 'classic' ? 'neon' : 'classic'));
-setPrintStyle(LS.get('printStyle', 'neon'));
 document.querySelectorAll('[data-tg]').forEach(b => b.addEventListener('click', () => { const i = (Math.random() * BOT_NAMES.length) | 0, ev = { userId:'test' + i, nickname:BOT_NAMES[i] }; if (b.dataset.tg === 'free') { for (let k = 0; k < 10; k++) onComment({ ...ev, comment:'سڵاو' }); } else onGift({ ...ev, coins:+b.dataset.tg }); }));
 // دوگمەی دەستپێکردنی ڕاکێشانی گوریس لەسەر شاشەی هەڵبژاردنی تیم
 $('tj-go').addEventListener('click', e => { e.currentTarget.blur(); if (G.mode === 'tug' && G.phase === 'countdown') skip(); });
