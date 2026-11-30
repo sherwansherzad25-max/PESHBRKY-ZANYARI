@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>پێشبڕکێی زانیاری</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&family=Noto+Kufi+Arabic:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style id="theme">
 /* =====================================================================
@@ -539,6 +539,176 @@ body.demo #demo-badge{display:block}
 .pgal{position:absolute;top:3.6rem;right:1.6%;z-index:7;display:flex;flex-direction:column;gap:.25rem}
 .pgal .av{width:1.75rem;height:1.75rem;font-size:.7rem;border:2px solid rgba(255,255,255,.6);animation:pop .35s ease;box-shadow:0 .2rem .4rem rgba(0,0,0,.5)}
 .pgal .av.t2{border-color:#ff7a95}.pgal .av.t3{border-color:#ffc54d;box-shadow:0 0 .5rem rgba(255,197,77,.8)}
+
+
+/* =====================================================================
+   ڕووکاری نوێ (v5) — «ئێوارە»: ڕەنگی گەرم، هێڵی ئەستوور و سێبەری ڕەق
+   تەنها دیزاینە؛ هیچ ID، کلاس یان کۆدێک نەگۆڕدراوە
+   ===================================================================== */
+:root{
+  --ink:#1b1033; --cream:#fff3e0; --coral:#ff6b4a; --mustard:#ffc93c; --teal:#2ec4b6; --plum:#4a1f6e; --rose:#ff4f81;
+  --tx:#fff3e0; --tx2:#f3d9c4; --tx3:#c9a6b8;
+  --cy:#2ec4b6; --vi:#ff8a3d; --pk:#ff4f81; --gold:#ffc93c; --ok:#3ddc97; --bad:#ff5d5d;
+  --surf:#2b1550; --surf2:#3a1d66; --glass:var(--surf);
+  --line:var(--ink); --line2:var(--ink);
+  --hi:none; --hard:.22rem .22rem 0 var(--ink); --hard2:.32rem .32rem 0 var(--ink);
+  --sh:var(--hard);
+  --brand:linear-gradient(90deg,#ff6b4a,#ffc93c);
+  --card:#2b1550;
+}
+html,body{background:#12081f}
+body{font-family:'Vazirmatn',system-ui,sans-serif}
+#stage{background:
+  radial-gradient(70% 30% at 50% 0%,rgba(255,201,60,.35),transparent 70%),
+  repeating-conic-gradient(from 0deg at 50% -10%,rgba(255,255,255,.035) 0 6deg,transparent 6deg 12deg),
+  linear-gradient(180deg,#ff8a3d 0%,#c2316b 26%,#4a1f6e 58%,#1b1033 100%);box-shadow:0 0 0 3px var(--ink)}
+#bg .blob,#bg .grid{display:none}
+.pt{background:var(--mustard)!important;box-shadow:none;width:.28rem;height:.28rem;border-radius:.05rem;transform:rotate(45deg)}
+.gt{background:none;-webkit-text-fill-color:var(--cream);color:var(--cream);animation:none;text-shadow:.15rem .15rem 0 var(--ink),.3rem .3rem 0 rgba(27,16,51,.35)}
+.big-title,.cd-title,.fin-title,.ptitle,.mbox h2{font-family:'Noto Kufi Arabic','Vazirmatn',sans-serif;letter-spacing:0}
+
+/* چیپ و پیل */
+.chip{background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:.14rem .14rem 0 var(--ink)}
+.chip.gold{background:var(--mustard);color:var(--ink);border-color:var(--ink)}
+.chip.cy{background:var(--teal);color:var(--ink);border-color:var(--ink)}
+.chip.pk{background:var(--rose);color:#fff;border-color:var(--ink)}
+.chip.ok{background:var(--ok);color:var(--ink);border-color:var(--ink)}
+.livepill{background:var(--rose);color:#fff;border:2px solid var(--ink);box-shadow:var(--hard);border-radius:.5rem}
+.livepill i{color:#fff}
+.sub{color:var(--cream)}
+
+/* شاشەی سەرەکی */
+.noapp{background:var(--teal);border:2px solid var(--ink);border-radius:.7rem;box-shadow:var(--hard)}
+.noapp .na-t{color:var(--ink)} .noapp .na-s{color:#123b38} .noapp b{color:var(--ink)}
+.gcard{background:var(--cream);border:2px solid var(--ink);border-radius:.7rem;box-shadow:var(--hard)}
+.gcard::before{left:0;right:0;top:0;height:.35rem;border-radius:0;opacity:1}
+.gcard b{color:var(--ink)} .gcard span{color:#5b3a52}
+.gcard i{background:rgb(var(--rgb));color:var(--ink);border:2px solid var(--ink);border-radius:50%}
+.step{background:var(--mustard);border:2px solid var(--ink);border-radius:.7rem;box-shadow:var(--hard2)}
+.step h3{color:var(--ink)} .step p{color:#5a3a10}
+.num{background:var(--ink);color:var(--mustard);box-shadow:none;border-radius:50%}
+.giftbox{background:var(--rose);color:#fff;border:2px solid var(--ink);border-radius:.7rem;box-shadow:var(--hard)}
+.giftbox i{color:var(--mustard)}
+
+/* ئامادەکاری */
+.hintbar{background:var(--mustard);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--hard);border-radius:.5rem}
+.hintbar i{color:var(--ink)}
+.tip{background:var(--cream);border:2px solid var(--ink);box-shadow:.12rem .12rem 0 var(--ink);color:var(--ink)!important}
+.ring::before{background:var(--cream);border:3px solid var(--ink);box-shadow:var(--hard2)}
+.ring .bgc{stroke:rgba(27,16,51,.25);stroke-width:7}
+.ring .pg{stroke:var(--coral);stroke-width:7;filter:none;stroke-linecap:butt}
+.ring .orbit{border:2px dashed rgba(255,243,224,.5)}
+.ring .t{color:var(--ink);text-shadow:none;font-family:'Noto Kufi Arabic','Vazirmatn',sans-serif}
+.ring .u{color:#6b4560}
+.eq span{background:var(--mustard);border:1px solid var(--ink)}
+.keycard{background:var(--cream);border:2px solid var(--ink);border-radius:.8rem;box-shadow:var(--hard2)}
+.keycard p{color:#5b3a52}
+.cap{color:var(--ink);background:rgb(var(--kr));border:2px solid var(--ink);border-radius:.5rem;box-shadow:.18rem .18rem 0 var(--ink)}
+.joinbox .cnt{color:var(--mustard);text-shadow:.1rem .1rem 0 var(--ink)}
+.chips .av{border:2px solid var(--ink)}
+
+/* شاشەی پرسیار */
+.logo{background:var(--mustard);color:var(--ink);border:2px solid var(--ink);box-shadow:.14rem .14rem 0 var(--ink);border-radius:.5rem}
+.livebadge{background:var(--rose);border:1.5px solid var(--ink)}
+.qcard{background:var(--cream);border:3px solid var(--ink);border-radius:.8rem;box-shadow:var(--hard2);color:var(--ink)}
+.qcard::before{display:none}
+.qtext{color:var(--ink)}
+.qtag{background:var(--coral);color:#fff;border:2px solid var(--ink);box-shadow:.14rem .14rem 0 var(--ink);border-radius:.4rem}
+.tbar{background:rgba(27,16,51,.15);border:1.5px solid var(--ink);height:.45rem}
+#qbar{box-shadow:none}
+.tpill{background:var(--ink);color:var(--cream);border:0}
+.opt{background:var(--cream);border:2px solid var(--ink);border-radius:.6rem;box-shadow:var(--hard)}
+.opt .fill{background:rgba(var(--kr),.55)}
+.opt .otxt{color:var(--ink)}
+.opt .tile{color:var(--ink);background:rgb(var(--kr));border:2px solid var(--ink);border-radius:.35rem;box-shadow:none}
+.opt .meta{color:var(--ink)}
+.opt.correct{background:#c9f7e3;border-color:var(--ink);box-shadow:var(--hard2)}
+.opt.correct .meta{color:var(--ink)}
+.opt.wrong{opacity:.45}
+.status{background:var(--cream);border:2px solid var(--ink);border-radius:.6rem;box-shadow:var(--hard);color:var(--ink)}
+.status .st-s{color:#5b3a52}
+.status.ok{background:#c9f7e3;border-color:var(--ink)}
+.st-ic{background:var(--mustard);color:var(--ink);border:2px solid var(--ink)}
+.key{border:1.5px solid var(--ink)}
+.xc{background:var(--cream);border:2px solid var(--ink);border-top:.3rem solid rgb(var(--rgb));border-radius:.5rem;box-shadow:.14rem .14rem 0 var(--ink)}
+.xc .n{color:var(--ink)} .xc .l{color:#6b4560} .xc .v{color:#7a2a3c}
+.board{background:var(--cream);border:2px solid var(--ink);border-radius:.7rem;box-shadow:var(--hard2);color:var(--ink)}
+.bhead .lv{color:#6b4560} .bhead .t i{color:var(--coral)}
+.brow{background:#fbe4cf;border:1.5px solid var(--ink);border-radius:.4rem}
+.brow .nm{color:var(--ink)}
+.brow .rk{background:var(--ink);color:var(--cream);border-radius:50%}
+.brow.r1{background:var(--mustard)} .brow.r2{background:#e3e6ef} .brow.r3{background:#ffc49b}
+.brow.r1 .rk,.brow.r2 .rk,.brow.r3 .rk{background:var(--ink);color:var(--mustard)}
+.brow .sc{background:var(--ink);color:var(--mustard);border:0}
+.brow.ghost{opacity:.35}
+
+/* کۆتایی */
+.fin-title{background:none;-webkit-text-fill-color:var(--mustard);color:var(--mustard);filter:none;text-shadow:.18rem .18rem 0 var(--ink)}
+.fin-title i{-webkit-text-fill-color:var(--cream);color:var(--cream)}
+.fin-sub{color:var(--cream)} .fin-sec{color:var(--mustard);text-shadow:.1rem .1rem 0 var(--ink)}
+.pcol .av{border:3px solid var(--ink)!important;box-shadow:.18rem .18rem 0 var(--ink)!important}
+.pname{color:var(--cream)!important;text-shadow:.1rem .1rem 0 var(--ink)}
+.bar{border:2px solid var(--ink);border-bottom:0;box-shadow:none;border-radius:.4rem .4rem 0 0}
+.pcol.r1 .bar{background:var(--mustard)} .pcol.r2 .bar{background:#e3e6ef} .pcol.r3 .bar{background:#ffc49b}
+.pts{color:var(--ink)} .big{color:var(--ink);opacity:.2}
+.crown{color:var(--mustard);filter:drop-shadow(.1rem .1rem 0 var(--ink))}
+
+/* مۆداڵ و دوگمە */
+.mbox{background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:.9rem;box-shadow:.4rem .4rem 0 var(--ink)}
+.mbox::before{display:none}
+.mbox h2.gt{-webkit-text-fill-color:var(--ink);color:var(--ink);text-shadow:none}
+.mbox label{color:#5b3a52}
+.inp{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:.5rem}
+.mbtn{background:var(--coral);color:#fff;border:2px solid var(--ink);border-radius:.6rem;box-shadow:var(--hard2)}
+.mclose{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.mode-btn{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:.6rem}
+.mode-btn i{background:var(--mustard);color:var(--ink);border:1.5px solid var(--ink)}
+.mode-btn.on{background:var(--teal);box-shadow:var(--hard)}
+.mode-btn.on i{background:var(--ink);color:var(--mustard)}
+#pause-overlay i{background:var(--mustard);color:var(--ink);border:3px solid var(--ink);box-shadow:var(--hard2)}
+
+/* پەیامی هاندان و دیاری */
+#cta{background:rgb(var(--rgb));border:2px solid var(--ink);border-radius:.6rem;box-shadow:var(--hard2);text-shadow:.08rem .08rem 0 var(--ink)}
+.gt-toast{background:var(--mustard);border:2px solid var(--ink);box-shadow:var(--hard);color:var(--ink)}
+.gt-toast .av{border:2px solid var(--ink)}
+
+/* پرێنتەر */
+.ptier{background:var(--cream);border:2px solid var(--ink);border-radius:.6rem;box-shadow:var(--hard)}
+.ptier b{color:var(--ink)} .ptier span{color:#5b3a52}
+.pfree{background:var(--teal);color:var(--ink);border:2px solid var(--ink);border-radius:.6rem;box-shadow:var(--hard)}
+.pfree b{color:var(--ink)}
+.ptable{background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 .6rem,transparent .6rem 1.2rem),linear-gradient(180deg,#4a1f6e,#1b1033)}
+.ptable::before{display:none}
+.prod.l,.prod.r{width:.4rem;background:var(--mustard);box-shadow:none;border:2px solid var(--ink)}
+.pbox{background:var(--coral);border-bottom:3px solid var(--ink);box-shadow:0 .25rem 0 rgba(27,16,51,.5)}
+.pbox::after{display:none}
+.pbox .plabel{color:var(--ink);text-shadow:none}
+.paper,.pc{background:var(--cream)!important;border-left:2px solid var(--ink);border-right:2px solid var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
+.pc1::after{background:linear-gradient(180deg,transparent,rgba(27,16,51,.08))!important}
+.pc2::after{background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(27,16,51,.15))!important}
+.pc3::after{background:linear-gradient(180deg,rgba(27,16,51,.25),rgba(27,16,51,.6))!important}
+.pbase{background:var(--ink);border-top:3px solid var(--mustard);box-shadow:none}
+.pbase::after{display:none}
+.phd .rail,.printer.busy .phd .rail{background:var(--ink);height:3px;box-shadow:none}
+.phd .head{background:var(--mustard);border:2px solid var(--ink);box-shadow:.12rem .12rem 0 var(--ink);border-radius:.35rem}
+.phd .head::after{background:var(--ink);box-shadow:none}
+.printer.busy .phd .head{border-color:var(--ink);box-shadow:.12rem .12rem 0 var(--ink)}
+.printer.busy .phd .head::after{background:var(--coral);box-shadow:none}
+.pidle{color:#5b3a52} .pidle i{color:var(--coral);filter:none}
+.pcard{color:var(--ink)}
+.pcard .pfr{background:#fff!important;border:2.5px solid var(--ink)!important;border-radius:.6rem;box-shadow:var(--hard)!important;animation:none}
+.pcard.t0 .pfr{background:#fbe4cf!important}
+.pcard.t2 .pfr{background:#ffe0e8!important}
+.pcard.t3 .pfr{background:var(--mustard)!important;box-shadow:var(--hard2)!important}
+.pcard .pav{border:3px solid var(--ink)!important;box-shadow:none!important}
+.pcard .pname{color:var(--ink)!important;text-shadow:none}
+.pcard .pname::before,.pcard .pname::after{color:var(--coral)}
+.pcard .pthx{color:#7a2a3c;text-shadow:none}
+.pcard .stamp{background:var(--rose);color:#fff;border:2px solid var(--ink);box-shadow:.14rem .14rem 0 var(--ink);text-shadow:none;border-radius:.3rem}
+.pcard.t3 .stamp{background:var(--ink);color:var(--mustard)}
+.pcard .pcrown{filter:drop-shadow(.1rem .1rem 0 var(--ink))}
+.pinfo .chip{background:var(--cream)}
+.pgal .av{border:2px solid var(--ink);box-shadow:.1rem .1rem 0 var(--ink)}
 
 @media (prefers-reduced-motion: reduce){
   #bg .blob,.pt,.gt,.ring .orbit,.step.clickable,.tjgo,.brow.r1::after,.bar::after,.opt.correct::after{animation:none!important}
