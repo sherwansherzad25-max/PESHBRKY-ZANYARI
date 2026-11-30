@@ -10,6 +10,6 @@ services:
     healthCheckPath: /status
     envVars:
       - key: TIKTOK_USERNAME
-        value: sherwan_sherzad
+        value: ai.story.kurd
       - key: EULER_KEY
         sync: false
