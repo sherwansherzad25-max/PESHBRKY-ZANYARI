@@ -636,6 +636,9 @@ body{font-family:'Vazirmatn',system-ui,sans-serif}
 .bhead .lv{color:#6b4560} .bhead .t i{color:var(--coral)}
 .brow{background:#fbe4cf;border:1.5px solid var(--ink);border-radius:.4rem}
 .brow .nm{color:var(--ink)}
+.brow .nmt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ناوی لاتینی لە کۆتاییەوە کورت دەکرێتەوە نەک لە سەرەتاوە */
+.xc .n,.pname,.gt-toast .gn,.pcard .pname,.tjp{unicode-bidi:plaintext}
 .brow .rk{background:var(--ink);color:var(--cream);border-radius:50%}
 .brow.r1{background:var(--mustard)} .brow.r2{background:#e3e6ef} .brow.r3{background:#ffc49b}
 .brow.r1 .rk,.brow.r2 .rk,.brow.r3 .rk{background:var(--ink);color:var(--mustard)}
@@ -2155,7 +2158,8 @@ function rowEl(rank, it, ghost) {
     cr.style.marginInlineEnd = '4px';
     nmSpan.appendChild(cr);
   }
-  nmSpan.appendChild(document.createTextNode(p.name));
+  // ناو لە span ـی خۆیدایە بۆ ئەوەی ناوی درێژ لە کۆتاییەوە کورت بکرێتەوە (…)، نەک سەرەتاکەی
+  const nmTxt = h('span', 'nmt', p.name); nmTxt.dir = 'auto'; nmSpan.appendChild(nmTxt);
   
   row.append(avatarEl(p, 'av'), nmSpan);
   
