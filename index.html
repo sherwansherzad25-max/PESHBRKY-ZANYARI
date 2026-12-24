@@ -899,6 +899,8 @@ body{font-family:'Vazirmatn',system-ui,sans-serif}
     <button class="hb dng" id="h-rec"><i class="fa-solid fa-eraser"></i> سفرکردنەوەی ڕیکۆردەکان</button>
   </div>
   <label class="tg"><input type="checkbox" id="h-mute"> بێدەنگ کردنی هەموو دەنگەکان</label>
+  <label class="tg"><input type="checkbox" id="h-voiceoff"> بێدەنگ کردنی دەنگە ئۆتۆماتیکییەکان — من خۆم قسە دەکەم (V)</label>
+  <div class="inl" style="margin:4px 0 6px"><button class="hb" id="h-talk" style="flex:1">🎤 قسە دەکەم — بیگرە (یان کلیلی T)</button></div>
   <label class="tg"><input type="checkbox" id="h-guide"> نیشاندانی ناوچە پارێزراوەکان (G)</label>
   <label class="tg"><input type="checkbox" id="h-top"> دابەزاندنی ناوەڕۆک (بۆ ئامێرە ٩:١٦ کە سەرەوە دادەپۆشێت)</label>
   <label class="tg"><input type="checkbox" id="h-demo"> دیمۆ بۆت بۆ تاقیکردنەوە (D)</label>
@@ -911,6 +913,11 @@ body{font-family:'Vazirmatn',system-ui,sans-serif}
       <div class="rg"><span>نامەی دەنگی</span><input type="range" id="v-voice" min="0" max="1" step="0.05"></div>
       <div id="aud-rows" style="margin-top:8px"></div>
     </div>
+  </details>
+  <details>
+    <summary>🎙️ دەنگی خۆم بۆ نامەکان (لە جیاتی دەنگی ئۆتۆماتیک)</summary>
+    <div style="margin-top:8px;font-size:12px;color:#94a3b8">هەر نامەیەک بە دەنگی خۆت تۆمار بکە یان بیبارکە. ئەگەر دەنگی خۆت نەبوو، دەنگی ئۆتۆماتیکی ناو فۆڵدەری audio دەڵێت. قەبارەکەی لە «نامەی دەنگی» ـەوە دەگۆڕدرێت.</div>
+    <div id="voc-rows" style="margin-top:8px"></div>
   </details>
   <details>
     <summary>💬 ناردنی کۆمێنتی تاقیکردنەوە</summary>
@@ -1044,6 +1051,8 @@ const G = {
   banned:new Set(LS.get('quizBan', []))
 };
 const stage = $('stage');
+G.voiceOff = LS.get('quizVoiceOff', false); // دەنگە ئۆتۆماتیکییەکان بێدەنگن (من خۆم قسە دەکەم)
+G.talk = false;                              // کاتێک T ڕادەگیرێت دەنگە ئۆتۆماتیکییەکان کپ دەبن
 
 function layout() {
   const W = window.innerWidth, H = window.innerHeight;
@@ -1081,6 +1090,7 @@ function applyVol() {
     sfxG.gain.setTargetAtTime(G.vol.sfx, t, .03);
   }
   Object.keys(playing).forEach(s => { try { playing[s].volume = clamp(elVol(s), 0, 1); } catch (e) {} });
+  applyVoiceVol();
 }
 function setDuck(on) { G.duck = on; applyVol(); }
 
@@ -1169,11 +1179,119 @@ function playCustom(slot, loop) {
 function stopCustom(slot) { const a = playing[slot]; if (a) { try { a.pause(); } catch (e) {} delete playing[slot]; } }
 
 let customVoice = null;
+// ================= دەنگی نامە ئۆتۆماتیکییەکان: بێدەنگکردن، قەبارە، دەنگی خۆم =================
+const voiceCustom = {}; // ناوی فایل ← { url, name } : دەنگی خۆت کە لەم براوزەرە هەڵگیراوە
+const voiceVol = () => (G.mute || G.voiceOff || G.talk) ? 0 : clamp(G.vol.voice, 0, 1);
+let voicePrev = null;
+function applyVoiceVol() {
+  [customVoice, voicePrev].forEach(a => { if (a) { try { a.volume = voiceVol(); } catch (e) {} } });
+}
+function toggleVoiceOff(force) {
+  G.voiceOff = typeof force === 'boolean' ? force : !G.voiceOff;
+  LS.set('quizVoiceOff', G.voiceOff);
+  const c = $('h-voiceoff'); if (c) c.checked = G.voiceOff;
+  applyVol(); updateHost();
+}
+function setTalk(on) {
+  if (G.talk === on) return;
+  G.talk = on; applyVol();
+  const b = $('h-talk'); if (b) b.classList.toggle('rec', on);
+}
+const VOICE_GROUPS = [
+  ['پرسیار و وەڵام', [
+    ['welcome.mp3', 'سڵاو و بەخێرهاتن (شاشەی سەرەکی)'], ['countdown.mp3', 'ئامادەکاری پێش یاری'],
+    ['question_1.mp3', 'دەستپێکی پرسیار ١'], ['question_2.mp3', 'دەستپێکی پرسیار ٢'], ['question_3.mp3', 'دەستپێکی پرسیار ٣'], ['question_4.mp3', 'دەستپێکی پرسیار ٤'],
+    ['correct_a.mp3', 'وەڵامی ڕاست: A'], ['correct_b.mp3', 'وەڵامی ڕاست: B'], ['correct_c.mp3', 'وەڵامی ڕاست: C'], ['correct_d.mp3', 'وەڵامی ڕاست: D'],
+    ['final.mp3', 'کۆتایی پێشبڕکێ']]],
+  ['ڕاست یان هەڵە', [
+    ['tf_rules.mp3', 'یاساکان'], ['tf_q_1.mp3', 'دەستپێکی گەڕ ١'], ['tf_q_2.mp3', 'دەستپێکی گەڕ ٢'], ['tf_q_3.mp3', 'دەستپێکی گەڕ ٣'],
+    ['tf_true.mp3', 'وەڵامەکە ڕاستە'], ['tf_false.mp3', 'وەڵامەکە هەڵەیە']]],
+  ['وشە', [
+    ['word_rules.mp3', 'یاساکان'], ['word_q_1.mp3', 'دەستپێکی گەڕ ١'], ['word_q_2.mp3', 'دەستپێکی گەڕ ٢'], ['word_q_3.mp3', 'دەستپێکی گەڕ ٣'],
+    ['word_reveal.mp3', 'ئاشکراکردنی وشە']]],
+  ['ئیمۆجی', [
+    ['emoji_rules.mp3', 'یاساکان'], ['emoji_q_1.mp3', 'دەستپێکی گەڕ ١'], ['emoji_q_2.mp3', 'دەستپێکی گەڕ ٢'], ['emoji_q_3.mp3', 'دەستپێکی گەڕ ٣'],
+    ['emoji_reveal.mp3', 'ئاشکراکردنی وەڵام']]],
+  ['ژمارە', [
+    ['num_rules.mp3', 'یاساکان'], ['num_q_1.mp3', 'دەستپێکی گەڕ ١'], ['num_q_2.mp3', 'دەستپێکی گەڕ ٢'],
+    ['num_found.mp3', 'کەسێک دۆزییەوە'], ['num_nobody.mp3', 'کەس نەیدۆزییەوە'], ['first_found.mp3', 'یەکەم کەس دۆزییەوە']]],
+  ['ڕاکێشانی گوریس', [
+    ['tug_rules.mp3', 'یاساکان'], ['tug_round_1.mp3', 'دەستپێکی گەڕ ١'], ['tug_round_2.mp3', 'دەستپێکی گەڕ ٢'],
+    ['tug_win_red.mp3', 'گەڕەکە: سووری بردەوە'], ['tug_win_blue.mp3', 'گەڕەکە: شینی بردەوە'], ['tug_draw.mp3', 'گەڕەکە: یەکسان'],
+    ['tug_final_red.mp3', 'کۆتایی: سووری بردەوە'], ['tug_final_blue.mp3', 'کۆتایی: شینی بردەوە'], ['tug_final_draw.mp3', 'کۆتایی: یەکسان']]]
+];
+const voiceOpen = new Set();
+let vrec = null;
+async function loadVoiceCustom() {
+  for (const g of VOICE_GROUPS) for (const v of g[1]) {
+    try { const r = await idb.get('v:' + v[0]); if (r && r.blob) voiceCustom[v[0]] = { url: URL.createObjectURL(r.blob), name: r.name || '' }; } catch (e) {}
+  }
+  renderVoiceRows();
+  // سڵاوی سەرەکی پێش بارکردنی دەنگی خۆت دەستی پێکردبوو: ئێستا بە دەنگی خۆت دووبارە دەست پێ بکە
+  if (G.phase === 'intro' && voiceCustom['welcome.mp3'] && customVoice) playPhaseAudio('intro');
+}
+async function saveVoice(f, blob, name) {
+  try { await idb.put('v:' + f, { blob, name }); } catch (e) {}
+  if (voiceCustom[f]) URL.revokeObjectURL(voiceCustom[f].url);
+  voiceCustom[f] = { url: URL.createObjectURL(blob), name }; renderVoiceRows();
+}
+async function delVoice(f) {
+  try { await idb.del('v:' + f); } catch (e) {}
+  if (voiceCustom[f]) { URL.revokeObjectURL(voiceCustom[f].url); delete voiceCustom[f]; } renderVoiceRows();
+}
+function previewVoice(f) {
+  if (voicePrev) { try { voicePrev.pause(); } catch (e) {} voicePrev = null; }
+  if (!voiceVol()) { alert('دەنگی نامەکان بێدەنگە (یان قەبارەکەی سفرە) — یەکەم بیکەرەوە'); return; }
+  const a = new Audio(voiceCustom[f] ? voiceCustom[f].url : 'audio/' + f); a.volume = voiceVol(); voicePrev = a;
+  a.addEventListener('ended', () => { if (voicePrev === a) voicePrev = null; });
+  a.play().catch(() => {});
+}
+async function recVoice(f) {
+  if (vrec) { vrec.mr.stop(); return; }
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ audio: true }); const chunks = [];
+    const mr = new MediaRecorder(st); vrec = { mr, f };
+    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = async () => {
+      st.getTracks().forEach(t => t.stop());
+      const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' }); vrec = null; setTalk(false);
+      if (blob.size) await saveVoice(f, blob, 'دەنگی خۆم'); else renderVoiceRows();
+    };
+    if (voicePrev) { try { voicePrev.pause(); } catch (e) {} voicePrev = null; }
+    setTalk(true); // لە کاتی تۆمارکردن دەنگە ئۆتۆماتیکییەکان کپ دەبن
+    mr.start(); renderVoiceRows();
+  } catch (e) { vrec = null; setTalk(false); alert('مایکرۆفۆن بەردەست نییە یان ڕێگە نەدرا'); }
+}
+function renderVoiceRows() {
+  const box = $('voc-rows'); if (!box) return; box.innerHTML = '';
+  VOICE_GROUPS.forEach(g => {
+    const det = document.createElement('details'); det.open = voiceOpen.has(g[0]);
+    det.addEventListener('toggle', () => { if (det.open) voiceOpen.add(g[0]); else voiceOpen.delete(g[0]); });
+    const mine = g[1].filter(v => voiceCustom[v[0]]).length;
+    det.appendChild(h('summary', '', g[0] + ' (' + kn(mine) + '/' + kn(g[1].length) + ' دەنگی خۆم)'));
+    g[1].forEach(v => {
+      const f = v[0], c = voiceCustom[f], recNow = vrec && vrec.f === f;
+      const row = h('div', 'arow'), head = h('div', 'ah');
+      head.appendChild(h('span', '', v[1]));
+      head.appendChild(h('span', 'as', c ? 'دەنگی خۆم' : 'ئۆتۆماتیک'));
+      const ab = h('div', 'ab');
+      const up = h('button', 'hb', 'بارکردن'); const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'audio/*'; inp.style.display = 'none';
+      inp.onchange = () => { if (inp.files[0]) saveVoice(f, inp.files[0], inp.files[0].name); };
+      up.onclick = () => inp.click(); ab.append(up, inp);
+      const rb = h('button', 'hb' + (recNow ? ' rec' : ''), recNow ? '■ وەستاندن' : '● تۆمارکردن'); rb.onclick = () => recVoice(f); ab.appendChild(rb);
+      const pv = h('button', 'hb', '▶ گوێ بگرە'); pv.onclick = () => previewVoice(f); ab.appendChild(pv);
+      if (c) { const dl = h('button', 'hb dng', 'سڕینەوە'); dl.onclick = () => delVoice(f); ab.appendChild(dl); }
+      row.append(head, ab); det.appendChild(row);
+    });
+    box.appendChild(det);
+  });
+}
 // fallback: ئەگەر فایلە دەنگییەکە لە فۆڵدەری audio نەبوو، ئەمە لێدەدرێت (بۆ نموونە دەنگێکی کورتی ئامادە)
 function playCustomVoice(filename, loop = false, fallback) {
   if(customVoice) { customVoice.pause(); customVoice = null; }
   if(!filename) return;
-  const a = new Audio('audio/' + filename);
+  const a = new Audio(voiceCustom[filename] ? voiceCustom[filename].url : 'audio/' + filename);
+  a.volume = voiceVol();
   customVoice = a; a.loop = loop;
   let failed = false;
   const fb = () => { if (failed) return; failed = true; if (customVoice === a) customVoice = null; if (fallback) fallback(); };
@@ -2311,6 +2429,7 @@ function updateHost() {
   const box = $('h-stat'); box.innerHTML = '';
   [['یاری', MODE_INFO[G.mode].name], ['دۆخ', PHASES[G.phase] + (G.paused ? ' (ڕاگیراوە)' : '')], [MODE_INFO[G.mode].unit, qn], ['بەشداربووان', kn(G.players.size)],
    ['چالاکی', G.phase === 'question' || G.phase === 'reveal' ? ansLabel() : '—']].forEach(r => box.appendChild(h('div', '', r[0] + ': ' + r[1])));
+  box.appendChild(h('div', '', 'دەنگی ئۆتۆماتیک: ' + (G.mute ? 'هەموو دەنگەکان بێدەنگن' : G.talk ? 'کپە (قسە دەکەیت)' : G.voiceOff ? 'بێدەنگە (V)' : 'کراوەیە')));
   $('h-skip').innerHTML = G.mode === 'tug' && G.phase === 'countdown'
     ? '<i class="fa-solid fa-play"></i> دەستپێکردنی ڕاکێشان' : '<i class="fa-solid fa-forward-step"></i> تێپەڕاندن';
   $('h-pause').innerHTML = G.paused ? '<i class="fa-solid fa-play"></i> بەردەوامبوون' : '<i class="fa-solid fa-pause"></i> ڕاگرتن';
@@ -2331,6 +2450,8 @@ $('h-pause').addEventListener('click', togglePause);
 $('h-end').addEventListener('click', endNow);
 $('h-reset').addEventListener('click', resetGame);
 $('h-mute').addEventListener('change', e => { G.mute = e.target.checked; LS.set('quizMute', G.mute); applyVol(); });
+$('h-voiceoff').addEventListener('change', e => toggleVoiceOff(e.target.checked));
+{ const tb = $('h-talk'); ['pointerdown'].forEach(n => tb.addEventListener(n, e => { e.preventDefault(); setTalk(true); })); ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => tb.addEventListener(n, () => { if (!vrec) setTalk(false); })); }
 $('h-guide').addEventListener('change', e => document.body.classList.toggle('guide', e.target.checked));
 $('h-top').addEventListener('change', e => { document.body.classList.toggle('safe-top', e.target.checked); LS.set('quizSafeTop', e.target.checked); setTimeout(layout, 50); });
 $('h-demo').addEventListener('change', e => setDemo(e.target.checked));
@@ -2387,6 +2508,17 @@ window.addEventListener('keydown', e => {
   else if (k === 'd') toggleDemo();
   else if (k === 'r') openPrint();
 });
+// V = دەنگە ئۆتۆماتیکییەکان بێدەنگ/کراوە · T ڕابگرە = کپ دەبن تا خۆت قسە دەکەیت و کە ڕەهات کرد دەگەڕێنەوە
+// (لە خانەی نووسین بەکار ناهێنرێت، بەڵام دوای کلیککردن لەسەر checkbox و سلایدەر کار دەکات)
+const typingTarget = t => !!t && (t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || (t.tagName === 'INPUT' && !/^(checkbox|range|radio|button|file)$/.test(t.type)));
+window.addEventListener('keydown', e => {
+  if (typingTarget(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === 'v' && !e.repeat) toggleVoiceOff();
+  else if (k === 't') setTalk(true);
+});
+window.addEventListener('keyup', e => { if (e.key.toLowerCase() === 't' && !vrec) setTalk(false); });
+window.addEventListener('blur', () => { if (!vrec) setTalk(false); });
 
 const BOT_NAMES = ['Hama','Paiwand','Zainab','Esa','Saman','Ranj','Dastan','Aso','Bamo','Tanya','Karwan','Ahmad_99','Zhyan','Zamo','Ali','Rebin','Shana','Dilan','Hiwa','Lana','Bnar','Sara','Awat','Kosar','Diyar','Peshraw','Nawzad','Shilan','Hemn','Sarkawt','Roza','Avin','Baxan','Kamaran','Mariwan','Naz','Ayoub','Soran','Heja','Dara'];
 let demoTimer = 0;
@@ -2431,9 +2563,10 @@ function setDemo(on) {
   for (let i = 0; i < 14; i++) { const p = h('div', 'pt'); p.style.left = (Math.random() * 100) + '%'; p.style.animationDuration = (9 + Math.random() * 10) + 's'; p.style.animationDelay = (-Math.random() * 12) + 's'; pc.appendChild(p); }
   applyModeUI();
   $('h-mute').checked = G.mute;
+  $('h-voiceoff').checked = G.voiceOff;
   if (LS.get('quizSafeTop', false)) { $('h-top').checked = true; document.body.classList.add('safe-top'); }
   $('inp-count').value = G.count;
-  renderBans(); renderAudioRows(); loadCustom(); layout(); updateHost();
+  renderBans(); renderAudioRows(); loadCustom(); renderVoiceRows(); loadVoiceCustom(); layout(); updateHost();
   renderSupporters('perm-supporters');
   playPhaseAudio('intro');
 })();
