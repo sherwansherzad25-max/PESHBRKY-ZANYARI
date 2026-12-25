@@ -716,6 +716,111 @@ body{font-family:'Vazirmatn',system-ui,sans-serif}
 @media (prefers-reduced-motion: reduce){
   #bg .blob,.pt,.gt,.ring .orbit,.step.clickable,.tjgo,.brow.r1::after,.bar::after,.opt.correct::after{animation:none!important}
 }
+
+/* =====================================================================
+   پرێنتەری سێ-ڕەهەندی (ستایلی ڤیدیۆکە): سەری پرێنتەر مێدالیای خڕ لەگەڵ وێنە، ناو و خاڵ چاپ دەکات
+   ستایلە کۆنەکە نەگۆڕاوە و بە checkbox ی پانێلی بەڕێوەبەر دەگەڕێتەوە
+   ===================================================================== */
+.p3d{display:none}
+#printer.p3{background:#e6d6b8}
+#printer.p3::before{display:none}
+#printer.p3 .paper,#printer.p3 .pcurl,#printer.p3 .pbase,#printer.p3 .prod,#printer.p3 .pbox,#printer.p3 .phd,#printer.p3 .pinfo,#printer.p3 .pgal{display:none}
+#printer.p3 .p3d{display:block;position:absolute;inset:0;z-index:3;overflow:hidden;direction:ltr}
+.p3-wall{position:absolute;inset:0;background:
+  radial-gradient(60% 45% at 22% 16%,rgba(255,255,255,.6),transparent 70%),
+  radial-gradient(50% 40% at 88% 62%,rgba(160,120,78,.3),transparent 70%),
+  linear-gradient(112deg,transparent 40%,rgba(150,112,70,.14) 41%,transparent 42.6%),
+  linear-gradient(74deg,transparent 58%,rgba(150,112,70,.12) 59%,transparent 60.4%),
+  linear-gradient(180deg,#f1e7d2,#dbc8a4)}
+.p3-wall::after{content:"";position:absolute;inset:0;opacity:.7;background:radial-gradient(rgba(120,90,55,.1) 1px,transparent 1.5px) 0 0/7px 7px}
+.p3-post{position:absolute;top:.9rem;bottom:3.1rem;width:1.5rem;border-radius:.25rem;z-index:1;
+  background:linear-gradient(90deg,#0d1428,#2a3757 38%,#18223d 72%,#0a1022);box-shadow:.3rem .35rem .9rem rgba(60,35,10,.35),inset 0 0 0 .08rem rgba(255,255,255,.06)}
+.p3-post::before{content:"";position:absolute;left:.22rem;top:.5rem;bottom:.5rem;width:.12rem;background:rgba(160,190,255,.22);border-radius:9px}
+.p3-post.l{left:.6rem}.p3-post.r{right:.6rem}
+.p3-top{position:absolute;left:.6rem;right:.6rem;top:.9rem;height:1.5rem;border-radius:.3rem;z-index:2;
+  background:linear-gradient(180deg,#34446b,#18223e 58%,#0b1124);box-shadow:0 .4rem .7rem rgba(60,35,10,.3),inset 0 .1rem 0 rgba(255,255,255,.12)}
+.p3-top::after{content:"";position:absolute;left:1rem;right:1rem;top:.55rem;height:.35rem;border-radius:9px;background:repeating-linear-gradient(90deg,#0a0f1f 0 .6rem,#27345a .6rem .7rem)}
+.p3-gan{position:absolute;left:2rem;right:2rem;top:8.1rem;height:1.15rem;z-index:3;border-radius:.2rem;
+  background:linear-gradient(180deg,#42548a,#1e2a4d 52%,#0c1330);box-shadow:0 .55rem .7rem rgba(60,35,10,.28),inset 0 .1rem 0 rgba(255,255,255,.18)}
+.p3-gan::after{content:"";position:absolute;left:0;right:0;top:.5rem;height:.14rem;background:rgba(0,0,0,.35)}
+.p3-car{position:absolute;top:5.7rem;width:4.8rem;margin-left:-2.4rem;left:84%;z-index:6}
+.p3-cbody{position:relative;height:3.7rem;border-radius:.45rem;border:.12rem solid #070b19;
+  background:linear-gradient(180deg,#31457a,#16203f 62%,#0a1024);box-shadow:.15rem .35rem .6rem rgba(40,20,5,.4),inset 0 .1rem 0 rgba(255,255,255,.2)}
+.p3-cbody::before{content:"";position:absolute;left:.5rem;right:.5rem;top:-.55rem;height:.7rem;border-radius:.15rem .15rem 0 0;
+  background:repeating-linear-gradient(90deg,#4a5f96 0 .3rem,#0c1329 .3rem .5rem)}
+.p3-fan{position:absolute;left:50%;top:50%;width:2.5rem;height:2.5rem;margin:-1.2rem 0 0 -1.25rem;border-radius:50%;
+  background:radial-gradient(circle,#04060d 0 30%,#8fa0cc 33%,#2a3760 46%,#0a1020 50%,#5d70a8 54%,#0a1020 60%)}
+.p3-fan::after{content:"";position:absolute;inset:22%;border-radius:50%;border:.12rem solid rgba(255,255,255,.35);border-top-color:transparent;border-bottom-color:transparent}
+#printer.busy .p3-fan::after{animation:p3spin .5s linear infinite}
+@keyframes p3spin{to{transform:rotate(360deg)}}
+.p3-nz{position:absolute;left:50%;top:3.5rem;width:.62rem;margin-left:-.31rem;height:1.7rem;border-radius:.1rem .1rem .45rem .45rem / .1rem .1rem 1rem 1rem;
+  background:linear-gradient(90deg,#7b6a49,#f0e0aa 45%,#7b6a49);box-shadow:.1rem .1rem .2rem rgba(0,0,0,.3)}
+.p3-nz b{position:absolute;left:50%;bottom:-.45rem;width:1.1rem;height:1.1rem;margin-left:-.55rem;border-radius:50%;opacity:0;transition:opacity .2s;
+  background:radial-gradient(circle,#fff 0,#ffc062 34%,rgba(255,140,40,.55) 55%,transparent 72%)}
+#printer.busy .p3-nz b{opacity:1;animation:blink .25s infinite}
+.p3-cab{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;overflow:visible}
+.p3-cab path{fill:none;stroke-width:.3rem;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(.1rem .2rem .1rem rgba(40,20,5,.35))}
+.p3-bed{position:absolute;left:2rem;right:2rem;bottom:3.1rem;height:2.7rem;z-index:2}
+.p3-bed::before{content:"";position:absolute;left:0;right:0;top:0;height:1.15rem;border-radius:.35rem .35rem 0 0;
+  background:linear-gradient(180deg,#5d6d9c,#2a3558);box-shadow:inset 0 .1rem 0 rgba(255,255,255,.25)}
+.p3-bed::after{content:"";position:absolute;left:0;right:0;top:1.15rem;bottom:0;border-radius:0 0 .3rem .3rem;
+  background:linear-gradient(180deg,#141c38,#070b19);border-bottom:.22rem solid #ff9a3c;box-shadow:0 .5rem .8rem rgba(60,35,10,.4)}
+.p3-items{position:absolute;left:50%;bottom:5.55rem;width:0;height:0;z-index:4}
+.p3-item{position:absolute;left:-5.6rem;bottom:0;width:11.2rem;transform-origin:50% 100%;
+  --m1:#fff0b8;--m2:#f3c445;--m3:#9d6b16;--wd1:#f08a3c;--wd2:#a44f17}
+.p3-item.t0{--m1:#f6f8fc;--m2:#b9c3d6;--m3:#667289;--wd1:#7e94c4;--wd2:#34456e}
+.p3-item.t2{--m1:#ffe3ea;--m2:#ff86a1;--m3:#a83a5f;--wd1:#ee5b93;--wd2:#8a2250;transform:scale(1.06)}
+.p3-item.t3{--m1:#fff7cc;--m2:#ffcc3a;--m3:#a86e0a;--wd1:#9b6bff;--wd2:#3b1b86;transform:scale(1.12)}
+.p3-body{--rt:100%;clip-path:inset(var(--rt) -3rem -1rem -3rem)}
+.p3-item.t3 .p3-body{padding-top:2.1rem}
+.p3-coin{position:relative;width:8rem;height:8rem;margin:0 auto -.8rem;border-radius:50%;
+  background:conic-gradient(from 25deg,var(--m3),var(--m1),var(--m2),var(--m3),var(--m1),var(--m2),var(--m3));
+  box-shadow:.1rem .4rem .7rem rgba(50,25,5,.45),inset 0 0 0 .16rem rgba(0,0,0,.3),inset 0 0 0 .3rem rgba(255,255,255,.4)}
+.p3-coin::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(rgba(0,0,0,.3) 0 1.6deg,transparent 1.6deg 5deg);
+  -webkit-mask:radial-gradient(circle closest-side,transparent 80%,#000 81%);mask:radial-gradient(circle closest-side,transparent 80%,#000 81%)}
+.p3-item.t3 .p3-coin::after{content:"";position:absolute;inset:-.4rem;border-radius:50%;z-index:-1;filter:blur(.4rem);opacity:.9;
+  background:conic-gradient(#ffc54d,#ff4d8a,#8f7dff,#3ee6f2,#ffc54d);animation:p3spin 3s linear infinite}
+.p3-face{position:absolute;inset:11%;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,var(--m1),var(--m2) 58%,var(--m3));
+  box-shadow:inset 0 0 0 .14rem rgba(0,0,0,.32),inset 0 .25rem .6rem rgba(0,0,0,.4)}
+.p3-ini{font-size:3.6rem;font-weight:900;color:rgba(255,255,255,.88);text-shadow:0 .12rem 0 var(--m3),0 -.05rem 0 rgba(255,255,255,.8);transition:opacity .6s}
+.p3-face .av{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;font-size:3rem;opacity:0;transition:opacity .7s;box-shadow:none;border:0}
+.p3-item.shown .p3-face .av{opacity:1}
+.p3-item.shown .p3-ini{opacity:0}
+.p3-gloss{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.65) 48%,transparent 60%);background-size:260% 100%;background-position:160% 0}
+.p3-item.fin .p3-gloss{animation:p3shine 1s .1s ease-out}
+@keyframes p3shine{to{background-position:-60% 0}}
+.p3-crown{position:absolute;left:50%;top:-2.1rem;z-index:3;font-size:2.5rem;line-height:1;transform:translateX(-50%) rotate(-10deg);
+  filter:drop-shadow(0 0 .45rem rgba(255,197,77,.95)) drop-shadow(0 .15rem .2rem rgba(0,0,0,.5));animation:crownBob 2.6s ease-in-out infinite}
+.p3-plate{position:relative;z-index:2;margin:0 auto;width:10.2rem;filter:drop-shadow(0 .35rem .3rem rgba(50,25,5,.4))}
+.p3-card{background:#fff;border:.1rem solid #d8d0bf;border-radius:.3rem .3rem 0 0;padding:.3rem .4rem .22rem;text-align:center;line-height:1.1}
+.p3-name{display:block;font-size:.82rem;font-weight:900;color:#1b1033;direction:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p3-pts{display:block;margin-top:.1rem;font-size:1.3rem;font-weight:900;color:#1b1033}
+.p3-pts.sm{font-size:.7rem;padding:.2rem 0 .1rem;color:#5b3a52}
+.p3-wood{display:block;height:.95rem;margin:0 -.45rem;border-radius:.22rem;
+  background:linear-gradient(180deg,var(--wd1),var(--wd2));box-shadow:0 .2rem 0 rgba(0,0,0,.28),inset 0 .12rem 0 rgba(255,255,255,.38)}
+.p3-scan{position:absolute;left:-.8rem;right:-.8rem;top:0;height:.2rem;border-radius:9px;background:#fff;opacity:0;z-index:4;
+  box-shadow:0 0 .5rem #ffb84a,0 0 1.3rem #ff8a1c}
+.p3-item.printing .p3-scan{opacity:1}
+.p3-stamp{position:absolute;right:-.2rem;bottom:.2rem;z-index:5;transform:rotate(-14deg) scale(3);opacity:0;
+  border:.14rem solid var(--wd2);color:var(--wd2);background:rgba(255,255,255,.92);font-weight:900;font-size:.85rem;padding:.05rem .5rem;border-radius:.35rem;letter-spacing:.1em}
+.p3-item.stamped .p3-stamp{animation:stampIn .42s cubic-bezier(.2,1.4,.4,1) forwards}
+.p3-item.out{transition:transform .75s cubic-bezier(.5,0,.85,.4),opacity .75s;transform:translateX(125%) rotate(7deg)!important;opacity:0}
+.p3-idle{position:absolute;left:14%;right:14%;top:42%;z-index:4;display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center;
+  color:#5b3a52;font-weight:900;font-size:.85rem;direction:rtl;text-shadow:0 .08rem 0 rgba(255,255,255,.6)}
+.p3-idle i{font-size:2rem;color:var(--coral);animation:floaty 2.4s ease-in-out infinite}
+.p3-scr{position:absolute;left:2rem;bottom:.6rem;width:9.4rem;padding:.35rem .55rem;border-radius:.3rem;z-index:7;direction:rtl;
+  background:#05060c;border:.14rem solid #26335a;box-shadow:.12rem .22rem .5rem rgba(50,25,5,.45),inset 0 0 .6rem rgba(70,110,255,.18);color:#fff}
+.p3-scr div{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem;font-size:.55rem;font-weight:800;color:#d8def5;line-height:1.5}
+.p3-scr b{font-size:1.1rem;font-family:ui-monospace,Menlo,Consolas,monospace;color:#ffd666;text-shadow:0 0 .4rem rgba(255,190,60,.6)}
+.p3-rail{position:absolute;right:2rem;bottom:.55rem;display:flex;flex-direction:row-reverse;gap:.3rem;z-index:7}
+.p3-mini{width:2.2rem;height:2.2rem;padding:.16rem;border-radius:50%;animation:pop .35s ease;
+  background:conic-gradient(from 25deg,#9d6b16,#fff0b8,#f3c445,#9d6b16,#fff0b8,#f3c445,#9d6b16);box-shadow:.08rem .18rem .3rem rgba(50,25,5,.45)}
+.p3-mini.t0{background:conic-gradient(from 25deg,#667289,#f6f8fc,#b9c3d6,#667289,#f6f8fc,#b9c3d6,#667289)}
+.p3-mini.t2{background:conic-gradient(from 25deg,#a83a5f,#ffe3ea,#ff86a1,#a83a5f,#ffe3ea,#ff86a1,#a83a5f)}
+.p3-mini .av{width:100%;height:100%;font-size:.8rem;border:0;box-shadow:none}
 </style>
 </head>
 <body>
@@ -856,6 +961,18 @@ body{font-family:'Vazirmatn',system-ui,sans-serif}
       <div class="phd"><div class="rail"></div><div class="head"></div></div>
       <div class="pinfo"><span class="chip cy"><i class="fa-solid fa-print"></i><span id="p-done">٠ پرێنت</span></span><span class="chip gold"><i class="fa-solid fa-hourglass-half"></i><span id="p-queue">ڕیز: ٠</span></span></div>
       <div class="pgal" id="pgal"></div>
+      <div class="p3d" id="p3d">
+        <div class="p3-wall"></div>
+        <div class="p3-post l"></div><div class="p3-post r"></div><div class="p3-top"></div>
+        <svg class="p3-cab" id="p3-cab" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="p3-c0" stroke="#2f6bff"/><path id="p3-c1" stroke="#ffd23c"/><path id="p3-c2" stroke="#ff4a4a"/><path id="p3-c3" stroke="#7fd8ff"/></svg>
+        <div class="p3-gan" id="p3-gan"></div>
+        <div class="p3-car" id="p3-car"><div class="p3-cbody"><i class="p3-fan"></i></div><div class="p3-nz" id="p3-nz"><b></b></div></div>
+        <div class="p3-bed"></div>
+        <div class="p3-items" id="p3-items"></div>
+        <div class="p3-idle" id="p3-idle"><i class="fa-solid fa-print"></i>دیارییەک بنێرە و مێدالیای وێنە و ناوەکەت لێرە پرێنت دەکرێت!</div>
+        <div class="p3-scr"><div><span>ڕیزی چاوەڕێ</span><b id="p3-q">0</b></div><div><span>پرێنتی ئەمڕۆ</span><b id="p3-d">0</b></div></div>
+        <div class="p3-rail" id="p3-rail"></div>
+      </div>
     </div>
     </div>
   </div>
@@ -898,8 +1015,10 @@ body{font-family:'Vazirmatn',system-ui,sans-serif}
     <button class="hb" id="h-print"><i class="fa-solid fa-print"></i> پرێنتەر</button>
     <button class="hb dng" id="h-rec"><i class="fa-solid fa-eraser"></i> سفرکردنەوەی ڕیکۆردەکان</button>
   </div>
+  <label class="tg"><input type="checkbox" id="h-print3d"> پرێنتەری سێ-ڕەهەندی (ستایلی نوێ؛ بیکوژێنەوە بۆ کۆنەکە)</label>
   <label class="tg"><input type="checkbox" id="h-mute"> بێدەنگ کردنی هەموو دەنگەکان</label>
   <label class="tg"><input type="checkbox" id="h-voiceoff"> بێدەنگ کردنی دەنگە ئۆتۆماتیکییەکان — من خۆم قسە دەکەم (V)</label>
+  <label class="tg"><input type="checkbox" id="h-mineoff"> بێدەنگ کردنی دەنگی خۆم — ئەو نامانەی خۆم تۆمارم کردووە (M)</label>
   <div class="inl" style="margin:4px 0 6px"><button class="hb" id="h-talk" style="flex:1">🎤 قسە دەکەم — بیگرە (یان کلیلی T)</button></div>
   <label class="tg"><input type="checkbox" id="h-guide"> نیشاندانی ناوچە پارێزراوەکان (G)</label>
   <label class="tg"><input type="checkbox" id="h-top"> دابەزاندنی ناوەڕۆک (بۆ ئامێرە ٩:١٦ کە سەرەوە دادەپۆشێت)</label>
@@ -1053,6 +1172,7 @@ const G = {
 const stage = $('stage');
 G.voiceOff = LS.get('quizVoiceOff', false); // دەنگە ئۆتۆماتیکییەکان بێدەنگن (من خۆم قسە دەکەم)
 G.talk = false;                              // کاتێک T ڕادەگیرێت دەنگە ئۆتۆماتیکییەکان کپ دەبن
+G.mineOff = LS.get('quizMineOff', false);    // دەنگی خۆم (نامە تۆمارکراوەکان) بێدەنگن
 
 function layout() {
   const W = window.innerWidth, H = window.innerHeight;
@@ -1181,15 +1301,22 @@ function stopCustom(slot) { const a = playing[slot]; if (a) { try { a.pause(); }
 let customVoice = null;
 // ================= دەنگی نامە ئۆتۆماتیکییەکان: بێدەنگکردن، قەبارە، دەنگی خۆم =================
 const voiceCustom = {}; // ناوی فایل ← { url, name } : دەنگی خۆت کە لەم براوزەرە هەڵگیراوە
-const voiceVol = () => (G.mute || G.voiceOff || G.talk) ? 0 : clamp(G.vol.voice, 0, 1);
+// f = ناوی فایل: ئەگەر دەنگی خۆتی بۆ تۆمار کرابێت بە «دەنگی خۆم» دەژمێردرێت، ئەگەرنا بە دەنگی ئۆتۆماتیک
+const voiceVol = f => (G.mute || G.talk || ((f && voiceCustom[f]) ? G.mineOff : G.voiceOff)) ? 0 : clamp(G.vol.voice, 0, 1);
 let voicePrev = null;
 function applyVoiceVol() {
-  [customVoice, voicePrev].forEach(a => { if (a) { try { a.volume = voiceVol(); } catch (e) {} } });
+  [customVoice, voicePrev].forEach(a => { if (a) { try { a.volume = voiceVol(a._f); } catch (e) {} } });
 }
 function toggleVoiceOff(force) {
   G.voiceOff = typeof force === 'boolean' ? force : !G.voiceOff;
   LS.set('quizVoiceOff', G.voiceOff);
   const c = $('h-voiceoff'); if (c) c.checked = G.voiceOff;
+  applyVol(); updateHost();
+}
+function toggleMineOff(force) {
+  G.mineOff = typeof force === 'boolean' ? force : !G.mineOff;
+  LS.set('quizMineOff', G.mineOff);
+  const c = $('h-mineoff'); if (c) c.checked = G.mineOff;
   applyVol(); updateHost();
 }
 function setTalk(on) {
@@ -1241,8 +1368,8 @@ async function delVoice(f) {
 }
 function previewVoice(f) {
   if (voicePrev) { try { voicePrev.pause(); } catch (e) {} voicePrev = null; }
-  if (!voiceVol()) { alert('دەنگی نامەکان بێدەنگە (یان قەبارەکەی سفرە) — یەکەم بیکەرەوە'); return; }
-  const a = new Audio(voiceCustom[f] ? voiceCustom[f].url : 'audio/' + f); a.volume = voiceVol(); voicePrev = a;
+  if (!voiceVol(f)) { alert('دەنگی نامەکان بێدەنگە (یان قەبارەکەی سفرە) — یەکەم بیکەرەوە'); return; }
+  const a = new Audio(voiceCustom[f] ? voiceCustom[f].url : 'audio/' + f); a.volume = voiceVol(f); a._f = f; voicePrev = a;
   a.addEventListener('ended', () => { if (voicePrev === a) voicePrev = null; });
   a.play().catch(() => {});
 }
@@ -1291,7 +1418,7 @@ function playCustomVoice(filename, loop = false, fallback) {
   if(customVoice) { customVoice.pause(); customVoice = null; }
   if(!filename) return;
   const a = new Audio(voiceCustom[filename] ? voiceCustom[filename].url : 'audio/' + filename);
-  a.volume = voiceVol();
+  a.volume = voiceVol(filename); a._f = filename;
   customVoice = a; a.loop = loop;
   let failed = false;
   const fb = () => { if (failed) return; failed = true; if (customVoice === a) customVoice = null; if (fallback) fallback(); };
@@ -1576,6 +1703,7 @@ function onShare(ev) { if (addExtra(G.share, ev, 1)) { tugExtra(ev, TUG.share); 
 // =====================================================================
 const PRINT = { tiers:[1, 30, 100], free:{ c:10, s:5, l:100 }, dur:[2600, 3000, 4000, 5200], hold:[900, 1100, 1800, 3000], max:60 };
 const PR = { queue:[], busy:false, done:0, seq:0, gal:[], timers:[], eng:new Map() };
+PR.fx3d = LS.get('quizPrint3d', true); // پرێنتەری سێ-ڕەهەندی (ستایلی نوێ)
 const printTier = c => c >= PRINT.tiers[2] ? 3 : c >= PRINT.tiers[1] ? 2 : 1;
 // ژماردنی کۆمێنت / شەیر / لایکی هەر کەسێک؛ کە گەیشتە سنوورەکە پرێنتێکی سادەی بۆ دەکرێت
 function printEngage(ev, kind, n) {
@@ -1599,7 +1727,7 @@ function printGift(ev, coins, why) {
   if (PR.queue.length > PRINT.max) { PR.queue.pop(); }
   updatePrintInfo(); nextPrint();
 }
-function updatePrintInfo() { $('p-done').textContent = kn(PR.done) + ' پرێنت'; $('p-queue').textContent = 'ڕیز: ' + kn(PR.queue.length); }
+function updatePrintInfo() { $('p-done').textContent = kn(PR.done) + ' پرێنت'; $('p-queue').textContent = 'ڕیز: ' + kn(PR.queue.length); const q3 = $('p3-q'); if (q3) { q3.textContent = PR.queue.length; $('p3-d').textContent = PR.done; } }
 function printSound(ms) {
   if (!audio()) return; const t = ac.currentTime;
   // دەنگی لەیزەر: هەر هاتوچۆیەکی سەری پرێنتەر یەک شەپۆل
@@ -1613,6 +1741,7 @@ function stampSound() {
 }
 function nextPrint() {
   if (PR.busy || G.phase !== 'print' || !PR.queue.length) return;
+  if (PR.fx3d) return nextPrint3D();
   const job = PR.queue.shift(); PR.busy = true; updatePrintInfo();
   $('pidle').style.display = 'none';
   const strip = $('pstrip');
@@ -1653,16 +1782,97 @@ function nextPrint() {
 }
 function syncCurl() { const pf = $('pfeed'); if (pf) $('printer').style.setProperty('--ph', pf.clientHeight + 'px'); }
 window.addEventListener('resize', () => setTimeout(syncCurl, 60));
+
+// =====================================================================
+//  پرێنتەری سێ-ڕەهەندی (ستایلی ڤیدیۆکە): سەری پرێنتەر دەجووڵێت و مێدالیایەکی خڕ لەگەڵ وێنە، ناو و خاڵ چاپ دەکات
+//  ستایلە کۆنەکە (nextPrint) نەگۆڕاوە؛ لە پانێلی بەڕێوەبەر دەتوانیت بیگۆڕیت
+// =====================================================================
+const P3_HOME = 84; // شوێنی ئارامی سەری پرێنتەر (٪ی پانی شاشە)
+const p3ease = u => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u);
+function p3Place(xPct, tipY) {
+  const root = $('p3d'), car = $('p3-car'), gan = $('p3-gan'); if (!root || !car || !gan) return;
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, hgt = root.clientHeight || 1;
+  // دەزگاکە (گانتری) لەگەڵ هێڵی چاپکردن بەرز دەبێتەوە، نووکی سەری پرێنتەر هەمیشە لەسەر هێڵی چاپە
+  const gy = tipY == null ? 8.1 * rem : tipY - 2.8 * rem;
+  gan.style.top = gy + 'px'; car.style.top = (gy - 2.4 * rem) + 'px'; car.style.left = xPct + '%';
+  // کێبڵی ڕەنگاوڕەنگ لە سەرەوەی لای ڕاستەوە تا سەری پرێنتەر
+  const ax = 86, ay = 11, cy = (gy - 2.4 * rem - 2) / hgt * 100;
+  for (let i = 0; i < 4; i++) {
+    const d = (i - 1.5) * 1.1, ex = xPct + d * .9, sx = ax + d;
+    const p = $('p3-c' + i); if (p) p.setAttribute('d', `M${sx} ${ay} C${sx + 2} ${ay + 30}, ${ex + (sx - ex) * .25} ${cy - 22}, ${ex} ${cy}`);
+  }
+}
+function p3Rest() { p3Place(P3_HOME, null); }
+function p3Tick(ts) {
+  const S = PR.p3; if (!S) return;
+  const el = ts - S.t0, p = clamp(el / S.dur, 0, 1);
+  S.body.style.setProperty('--rt', ((1 - p) * 100).toFixed(2) + '%');
+  const scanY = S.top + (1 - p) * S.h;
+  S.scan.style.top = ((1 - p) * S.hl) + 'px';
+  let x;
+  const lead = S.dur * .14;
+  if (el < lead) x = P3_HOME + (S.cx - P3_HOME) * p3ease(el / lead);
+  else if (el <= S.dur) x = S.cx + Math.sin((el - lead) / (S.dur - lead) * Math.PI * 2 * S.sweeps) * S.amp;
+  else x = S.cx + (P3_HOME - S.cx) * p3ease((el - S.dur) / 520);
+  p3Place(x, el <= S.dur ? scanY : scanY + (8.1 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) + 2.8 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) - scanY) * p3ease((el - S.dur) / 520));
+  if (p > .82 && !S.shown) { S.shown = true; S.item.classList.add('shown'); }
+  if (el < S.dur + 560) PR.raf = requestAnimationFrame(p3Tick); else { PR.p3 = null; p3Rest(); }
+}
+function p3Mini(job) {
+  const r = $('p3-rail'); if (!r) return;
+  const m = h('div', 'p3-mini t' + job.tier); m.appendChild(avatarEl(job, 'av')); r.prepend(m);
+  while (r.children.length > 5) r.lastChild.remove();
+}
+function nextPrint3D() {
+  const job = PR.queue.shift(); PR.busy = true; updatePrintInfo();
+  $('pidle').style.display = 'none'; $('p3-idle').style.display = 'none';
+  const T = (fn, ms) => PR.timers.push(setTimeout(fn, ms));
+  const items = $('p3-items');
+  // پرێنتی پێشوو بەرەو ڕاست دەخزێت و دەڕوات
+  items.querySelectorAll('.p3-item').forEach(old => { old.classList.add('out'); T(() => old.remove(), 900); });
+  const it = h('div', 'p3-item printing t' + job.tier), body = h('div', 'p3-body');
+  const coin = h('div', 'p3-coin'), face = h('div', 'p3-face');
+  face.appendChild(h('b', 'p3-ini', (Array.from(job.name)[0] || '?').toUpperCase()));
+  face.appendChild(avatarEl(job, 'av'));
+  coin.append(face, h('i', 'p3-gloss'));
+  if (job.tier === 3) coin.appendChild(h('div', 'p3-crown', '👑'));
+  const plate = h('div', 'p3-plate'), card = h('div', 'p3-card');
+  card.appendChild(h('b', 'p3-name', job.name));
+  card.appendChild(h('span', 'p3-pts' + (job.tier ? '' : ' sm'), job.tier ? kn(job.coins) + ' 🪙' : job.why));
+  plate.append(card, h('i', 'p3-wood'));
+  body.append(coin, plate); it.appendChild(body);
+  const scan = h('i', 'p3-scan'); body.appendChild(scan);
+  if (job.tier >= 2) it.appendChild(h('div', 'p3-stamp', job.tier === 3 ? 'VIP' : 'BIG'));
+  items.appendChild(it);
+  const dur = PRINT.dur[job.tier], hold = PRINT.hold[job.tier];
+  const rr = $('p3d').getBoundingClientRect(), br = body.getBoundingClientRect();
+  PR.p3 = { item: it, body, scan, t0: performance.now(), dur,
+    cx: ((br.left + br.width / 2) - rr.left) / rr.width * 100, top: br.top - rr.top, h: br.height, hl: body.offsetHeight,
+    amp: br.width * .36 / rr.width * 100, sweeps: Math.max(2, Math.round(dur / 1000 / .55)), shown: false };
+  $('printer').classList.add('busy'); printSound(dur);
+  cancelAnimationFrame(PR.raf); PR.raf = requestAnimationFrame(p3Tick);
+  T(() => {
+    $('printer').classList.remove('busy'); PR.done++; updatePrintInfo();
+    it.classList.remove('printing'); it.classList.add('shown', 'fin');
+    // مۆری BIG / VIP دوای تەواوبوونی پرێنتەکە لێدەدرێت
+    if (job.tier >= 2) T(() => { it.classList.add('stamped'); stampSound(); }, 250);
+    if (job.tier === 3) T(() => { startConfetti(); SFX.fanfare(); }, 650); else if (job.tier === 2) T(() => SFX.go(), 650);
+    p3Mini(job);
+  }, dur);
+  T(() => { if (job.tier === 3) stopConfetti(); PR.busy = false; nextPrint(); }, dur + hold + (job.tier >= 2 ? 700 : 0));
+}
 function stopPrint() {
   PR.timers.forEach(clearTimeout); PR.timers = []; PR.queue = []; PR.busy = false; PR.eng = new Map();
   $('pstrip').innerHTML = ''; document.querySelectorAll('#pcurl .pm').forEach(m => m.innerHTML = ''); $('pgal').innerHTML = ''; $('pidle').style.display = '';
   $('printer').classList.remove('busy'); updatePrintInfo();
+  cancelAnimationFrame(PR.raf); PR.p3 = null;
+  if ($('p3-items')) { $('p3-items').innerHTML = ''; $('p3-rail').innerHTML = ''; $('p3-idle').style.display = ''; p3Rest(); }
 }
 function openPrint() {
   if (G.phase === 'print') { stopPrint(); stopConfetti(); G.phase = 'intro'; showScreen('screen-intro'); playPhaseAudio('intro'); updateHost(); return; }
   if (G.phase !== 'intro' && G.phase !== 'final' && !confirm('پێشبڕکێیەک بەردەوامە. دەتەوێت بچیتە سەر پرێنتەر؟')) return;
   stopConfetti(); stopAll(); G.paused = false; $('pause-overlay').classList.remove('on');
-  G.phase = 'print'; showScreen('screen-print'); updatePrintInfo(); syncCurl(); updateHost();
+  G.phase = 'print'; showScreen('screen-print'); updatePrintInfo(); syncCurl(); p3Rest(); updateHost();
 }
 
 window.QuizGame = { onComment, onGift, onLike, onShare };
@@ -2430,6 +2640,7 @@ function updateHost() {
   [['یاری', MODE_INFO[G.mode].name], ['دۆخ', PHASES[G.phase] + (G.paused ? ' (ڕاگیراوە)' : '')], [MODE_INFO[G.mode].unit, qn], ['بەشداربووان', kn(G.players.size)],
    ['چالاکی', G.phase === 'question' || G.phase === 'reveal' ? ansLabel() : '—']].forEach(r => box.appendChild(h('div', '', r[0] + ': ' + r[1])));
   box.appendChild(h('div', '', 'دەنگی ئۆتۆماتیک: ' + (G.mute ? 'هەموو دەنگەکان بێدەنگن' : G.talk ? 'کپە (قسە دەکەیت)' : G.voiceOff ? 'بێدەنگە (V)' : 'کراوەیە')));
+  box.appendChild(h('div', '', 'دەنگی خۆم: ' + (G.mute ? 'هەموو دەنگەکان بێدەنگن' : G.talk ? 'کپە (قسە دەکەیت)' : G.mineOff ? 'بێدەنگە (M)' : 'کراوەیە')));
   $('h-skip').innerHTML = G.mode === 'tug' && G.phase === 'countdown'
     ? '<i class="fa-solid fa-play"></i> دەستپێکردنی ڕاکێشان' : '<i class="fa-solid fa-forward-step"></i> تێپەڕاندن';
   $('h-pause').innerHTML = G.paused ? '<i class="fa-solid fa-play"></i> بەردەوامبوون' : '<i class="fa-solid fa-pause"></i> ڕاگرتن';
@@ -2451,6 +2662,8 @@ $('h-end').addEventListener('click', endNow);
 $('h-reset').addEventListener('click', resetGame);
 $('h-mute').addEventListener('change', e => { G.mute = e.target.checked; LS.set('quizMute', G.mute); applyVol(); });
 $('h-voiceoff').addEventListener('change', e => toggleVoiceOff(e.target.checked));
+$('h-mineoff').addEventListener('change', e => toggleMineOff(e.target.checked));
+$('h-print3d').addEventListener('change', e => { PR.fx3d = e.target.checked; LS.set('quizPrint3d', PR.fx3d); $('printer').classList.toggle('p3', PR.fx3d); });
 { const tb = $('h-talk'); ['pointerdown'].forEach(n => tb.addEventListener(n, e => { e.preventDefault(); setTalk(true); })); ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => tb.addEventListener(n, () => { if (!vrec) setTalk(false); })); }
 $('h-guide').addEventListener('change', e => document.body.classList.toggle('guide', e.target.checked));
 $('h-top').addEventListener('change', e => { document.body.classList.toggle('safe-top', e.target.checked); LS.set('quizSafeTop', e.target.checked); setTimeout(layout, 50); });
@@ -2515,6 +2728,7 @@ window.addEventListener('keydown', e => {
   if (typingTarget(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key.toLowerCase();
   if (k === 'v' && !e.repeat) toggleVoiceOff();
+  else if (k === 'm' && !e.repeat) toggleMineOff();
   else if (k === 't') setTalk(true);
 });
 window.addEventListener('keyup', e => { if (e.key.toLowerCase() === 't' && !vrec) setTalk(false); });
@@ -2564,6 +2778,8 @@ function setDemo(on) {
   applyModeUI();
   $('h-mute').checked = G.mute;
   $('h-voiceoff').checked = G.voiceOff;
+  $('h-mineoff').checked = G.mineOff;
+  $('h-print3d').checked = PR.fx3d; $('printer').classList.toggle('p3', PR.fx3d);
   if (LS.get('quizSafeTop', false)) { $('h-top').checked = true; document.body.classList.add('safe-top'); }
   $('inp-count').value = G.count;
   renderBans(); renderAudioRows(); loadCustom(); renderVoiceRows(); loadVoiceCustom(); layout(); updateHost();
