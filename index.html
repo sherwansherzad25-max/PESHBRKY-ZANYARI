@@ -1075,6 +1075,7 @@ const PTS = { max: 100, min: 10, streak: 25 };
 const AUDIO_FILES = { intro: '', lobby: '', quiz: '', reveal: '' };
 
 let QUESTIONS = [];
+let FB_ERR = ''; // هەڵەی دوایینی Firebase (بۆ نیشاندان)
 
 async function loadQuestionsFromFirebase() {
   const startBtn = document.getElementById('m-start');
@@ -1102,6 +1103,7 @@ async function loadQuestionsFromFirebase() {
         });
       }
     });
+    if (QUESTIONS.length) LS.set('quizQCache', QUESTIONS); // کۆپییەک لە براوزەرەکەدا هەڵدەگیرێت بۆ ئەگەر Firebase بوەستێت
     updateNote();
     
     // کردنەوەی دوگمەکە دوای گەیشتنی پرسیارەکان
@@ -1116,8 +1118,12 @@ async function loadQuestionsFromFirebase() {
 
   } catch(e) {
     console.error('Error fetching questions', e);
-    if(noteBox) noteBox.textContent = 'کێشە هەیە لە هێنانی پرسیارەکان، هێڵی ئینتەرنێتەکەت بپشکنە';
-    if(startBtn) startBtn.textContent = 'کێشەی هێڵ';
+    FB_ERR = String((e && (e.code || e.message)) || 'unknown');
+    const cached = LS.get('quizQCache', []);
+    if (Array.isArray(cached) && cached.length && !QUESTIONS.length) QUESTIONS.push(...cached);
+    if(noteBox) noteBox.textContent = QUESTIONS.length ? 'Firebase هەڵەی دا (' + FB_ERR + ') — ' + kn(QUESTIONS.length) + ' پرسیاری هەڵگیراو بەکاردێت' : 'کێشە هەیە لە هێنانی پرسیارەکان (' + FB_ERR + '): یاساکانی Firestore یان سنووری ڕۆژانە بپشکنە';
+    if(startBtn) startBtn.textContent = QUESTIONS.length ? 'دەستپێکردن' : 'کێشە: ' + FB_ERR;
+    if(startBtn && QUESTIONS.length) { startBtn.disabled = false; startBtn.style.opacity = '1'; startBtn.style.cursor = 'pointer'; }
   }
 }
 // دوای پرسیارەکان، داتای یارییەکانی تر (ئەگەر لە Firebase هەبن) دادەبەزێت؛ دوگمەکە هەمیشە دەکرێتەوە
@@ -2275,7 +2281,7 @@ function feedText(p) {
 function startGame() {
   const M = MODE_INFO[G.mode];
   const count = clamp(parseInt($('inp-count').value, 10) || M.def, M.min, M.max);
-  if (!modeAvail(G.mode)) { $('modal-note').textContent = 'هیچ ' + M.unit + 'ێک بەردەست نییە'; return; }
+  if (!modeAvail(G.mode)) { $('modal-note').textContent = 'هیچ ' + M.unit + 'ێک بەردەست نییە' + (G.mode === 'quiz' && FB_ERR ? ' — Firebase: ' + FB_ERR : ''); return; }
   const counts = LS.get('gameCounts', {}); counts[G.mode] = count; LS.set('gameCounts', counts);
   if (G.mode === 'quiz') { G.count = count; LS.set('quizCount', count); }
   // پرسیار/وشە/مەتەڵی بەکارهێنراو لە خولی پێشوودا دووبارە نابێتەوە (تا هەموویان تەواو دەبن)
@@ -2621,7 +2627,8 @@ function stopConfetti() { cancelAnimationFrame(cRaf); parts = []; const cv = $('
 function updateNote() {
   const M = MODE_INFO[G.mode], n = modeAvail(G.mode), want = parseInt($('inp-count').value, 10) || M.def;
   if (n === Infinity) { $('modal-note').textContent = G.mode === 'tug' ? 'هەر گەڕێک ' + kn(M.q) + ' چرکەیە' : 'ژمارەکان لە ١ تا ١٠٠'; return; }
-  $('modal-note').textContent = kn(n) + ' ' + M.unit + ' بەردەستە' + (want > n ? ' — تەنها ' + kn(n) + ' بەکاردێت' : '');
+  $('modal-note').textContent = kn(n) + ' ' + M.unit + ' بەردەستە' + (want > n ? ' — تەنها ' + kn(n) + ' بەکاردێت' : '')
+    + (G.mode === 'quiz' && FB_ERR ? ' ⚠️ Firebase: ' + FB_ERR : '');
 }
 function openModal() { if (G.phase !== 'intro') return; renderModeGrid(); syncCountInput(); updateNote(); $('settings-modal').classList.add('active'); setTimeout(() => { try { $('inp-count').select(); } catch (e) {} }, 50); }
 function closeModal() { $('settings-modal').classList.remove('active'); }
