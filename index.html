@@ -1055,6 +1055,23 @@ body,button,input,select{font-family:'Cairo','Vazirmatn',system-ui,sans-serif}
 .big-title,.cd-title,.fin-title,.ptitle,.mbox h2,.ring .t{font-family:'Cairo','Vazirmatn',sans-serif;font-weight:900}
 .gcard b,.step h3,.na-t,.qtext,.opt .otxt{font-weight:800}
 .gcard span,.na-s,.sub{font-weight:600}
+
+/* پرێنتی ئەوانەی کۆینیان ناردووە (دیاری) — جیاواز لە پرێنتی سادەی لایک و کۆمێنت و شەیر */
+.p3-halo{position:absolute;inset:-.55rem;border-radius:50%;z-index:-1;pointer-events:none;
+  background:conic-gradient(from 0deg,#ffd66b,#ff7eb6,#a78bfa,#5eead4,#ffd66b);filter:blur(.35rem);opacity:.95;animation:p3halo 3.2s linear infinite}
+.p3-halo::after{content:"";position:absolute;inset:.45rem;border-radius:50%;background:#1b0d45;filter:none}
+@keyframes p3halo{to{transform:rotate(360deg)}}
+.p3-spk{position:absolute;left:50%;top:50%;width:1rem;height:1rem;margin:-.5rem 0 0 -.5rem;font-style:normal;font-size:1rem;line-height:1;text-align:center;
+  color:#fff7c2;text-shadow:0 0 .5rem #ffd66b,0 0 1rem #ff9ed0;opacity:0;pointer-events:none;
+  transform:rotate(var(--a)) translateY(-5.1rem);animation:p3spk 1.7s ease-in-out infinite}
+.p3-item.shown .p3-spk,.p3-item.printing .p3-spk{opacity:1}
+@keyframes p3spk{0%,100%{transform:rotate(var(--a)) translateY(-5.1rem) scale(.4);opacity:.2}50%{transform:rotate(var(--a)) translateY(-5.5rem) scale(1.25);opacity:1}}
+.p3-gift{position:absolute;left:50%;top:-.2rem;z-index:6;transform:translateX(-50%) scale(.6);opacity:0;white-space:nowrap;
+  padding:.12rem .7rem;border-radius:99px;font-weight:900;font-size:.72rem;color:#3a1f00;
+  background:linear-gradient(135deg,#fff1b8,#ffd66b 45%,#ff9f43);border:1px solid rgba(255,255,255,.8);box-shadow:0 .25rem .9rem rgba(255,170,60,.7)}
+.p3-item.fin .p3-gift,.p3-item.shown .p3-gift{animation:p3giftIn .5s cubic-bezier(.2,1.5,.4,1) .15s forwards}
+@keyframes p3giftIn{to{opacity:1;transform:translateX(-50%) scale(1)}}
+.p3-item.t1 .p3-coin{box-shadow:0 .4rem 1rem rgba(10,0,40,.5),0 0 1.8rem rgba(255,214,107,.8),inset 0 0 0 .16rem rgba(0,0,0,.22),inset 0 0 0 .3rem rgba(255,255,255,.6)}
 </style>
 </head>
 <body>
@@ -2196,6 +2213,12 @@ function nextPrint3D() {
   body.append(coin, plate); it.appendChild(body);
   const scan = h('i', 'p3-scan'); body.appendChild(scan);
   if (job.tier >= 2) it.appendChild(h('div', 'p3-stamp', job.tier === 3 ? 'VIP' : 'BIG'));
+  // ئەوانەی کۆینیان ناردووە: بازنەی گەشاوە، ئەستێرەی گەشاوە و ڕیبنی «دیاری» — جیاوازە لە لایک/کۆمێنت/شەیر
+  if (job.tier >= 1) {
+    coin.prepend(h('i', 'p3-halo'));
+    for (let k = 0; k < 6; k++) { const sp = h('i', 'p3-spk', '✦'); sp.style.setProperty('--a', (k * 60 + 15) + 'deg'); sp.style.animationDelay = (k * .28) + 's'; coin.appendChild(sp); }
+    it.appendChild(h('div', 'p3-gift', '🎁 دیاری'));
+  }
   items.appendChild(it);
   const dur = PRINT.dur[job.tier], hold = Math.max(500, PRINT.hold[job.tier] - 500);
   const rr = $('p3d').getBoundingClientRect(), br = body.getBoundingClientRect();
