@@ -903,6 +903,151 @@ body.calm .giftbox,body.calm .ptiers{display:none!important}
 .p3-arm .led{fill:#3ee6f2}
 .p3-arm .cd{stroke:#3a1a78}
 .p3-arm .cl{stroke:#fff}
+
+/* =====================================================================
+   ڕووکاری مۆدێرن (v6) — شووشە و نیۆن؛ تەنها دیزاین، هیچ کۆدێک نەگۆڕدراوە
+   ===================================================================== */
+:root{
+  --ink:#0d0724; --cream:#ffffff; --tx:#f6f1ff; --tx2:#cdbff0; --tx3:#9d8cc6;
+  --glassbg:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  --glassbd:1px solid rgba(255,255,255,.2);
+  --soft:0 .5rem 1.4rem rgba(8,2,30,.45);
+  --hard:0 .4rem 1.1rem rgba(8,2,30,.45); --hard2:0 .6rem 1.6rem rgba(8,2,30,.5);
+  --ring:rgba(255,255,255,.18);
+}
+html,body{background:#07031a}
+#stage{background:
+  radial-gradient(60% 34% at 85% 6%,rgba(255,92,170,.42),transparent 70%),
+  radial-gradient(55% 32% at 8% 28%,rgba(56,189,248,.34),transparent 70%),
+  radial-gradient(70% 40% at 60% 100%,rgba(139,92,246,.5),transparent 70%),
+  linear-gradient(180deg,#1a0b4a 0%,#2a1163 38%,#150a3a 72%,#0a0422 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 80px rgba(0,0,0,.7)}
+#bg .blob{display:block}
+#bg .grid{display:block}
+.pt{background:#fff!important;width:.2rem;height:.2rem;border-radius:50%;transform:none;box-shadow:0 0 .5rem rgba(255,255,255,.8)}
+
+/* نووسینی گەورە */
+.gt{background:linear-gradient(95deg,#ffffff 0%,#d9c8ff 35%,#ff9ed0 70%,#ffffff 100%);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  text-shadow:none;filter:drop-shadow(0 .25rem .9rem rgba(255,110,200,.45));animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.big-title{font-weight:900;letter-spacing:0}
+.sub{color:var(--tx2);font-weight:600}
+
+/* چیپ و پیل */
+.chip{background:var(--glassbg);color:#fff;border:var(--glassbd);box-shadow:0 .25rem .8rem rgba(8,2,30,.35);-webkit-backdrop-filter:blur(.5rem);backdrop-filter:blur(.5rem)}
+.chip.gold{background:linear-gradient(135deg,#ffd66b,#ffab3d);color:#3a2200;border-color:rgba(255,255,255,.5)}
+.chip.cy{background:linear-gradient(135deg,#5eead4,#22d3ee);color:#042f3a;border-color:rgba(255,255,255,.5)}
+.chip.pk{background:linear-gradient(135deg,#ff7eb6,#ff4f81);color:#fff;border-color:rgba(255,255,255,.5)}
+.chip.ok{background:linear-gradient(135deg,#6ee7b7,#34d399);color:#053a2a;border-color:rgba(255,255,255,.5)}
+.livepill{background:var(--glassbg);color:#fff;border:1px solid rgba(255,120,170,.55);border-radius:99px;
+  box-shadow:0 0 1.1rem rgba(255,79,129,.45),inset 0 0 .6rem rgba(255,79,129,.18);-webkit-backdrop-filter:blur(.5rem);backdrop-filter:blur(.5rem)}
+.livepill i{color:#ff4d8d;filter:drop-shadow(0 0 .3rem #ff4d8d)}
+
+/* شاشەی سەرەکی */
+.noapp{background:linear-gradient(135deg,rgba(45,212,191,.28),rgba(34,211,238,.14));border:1px solid rgba(94,234,212,.5);border-radius:1.1rem;
+  box-shadow:0 .4rem 1.2rem rgba(8,2,30,.4),inset 0 0 1rem rgba(94,234,212,.12);-webkit-backdrop-filter:blur(.5rem);backdrop-filter:blur(.5rem)}
+.noapp .na-t{color:#b9fbea} .noapp .na-s{color:var(--tx2)} .noapp b{color:#fff}
+.gcard{background:var(--glassbg);border:var(--glassbd);border-radius:1.1rem;box-shadow:var(--soft);overflow:hidden;
+  -webkit-backdrop-filter:blur(.6rem);backdrop-filter:blur(.6rem);transition:transform .2s}
+.gcard::before{left:0;right:0;top:0;height:100%;border-radius:0;opacity:1;
+  background:radial-gradient(90% 80% at 50% 0%,rgba(var(--rgb),.32),transparent 70%)}
+.gcard::after{content:"";position:absolute;left:18%;right:18%;top:0;height:2px;border-radius:0 0 4px 4px;background:rgb(var(--rgb));box-shadow:0 0 .7rem rgb(var(--rgb))}
+.gcard>*{position:relative}
+.gcard b{color:#fff} .gcard span{color:var(--tx2)}
+.gcard i{background:linear-gradient(145deg,rgba(var(--rgb),.95),rgba(var(--rgb),.55));color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:.8rem;
+  box-shadow:0 .25rem .8rem rgba(var(--rgb),.55)}
+.step{background:linear-gradient(135deg,#ffd66b,#ff9f43);border:1px solid rgba(255,255,255,.55);border-radius:1.1rem;
+  box-shadow:0 .5rem 1.4rem rgba(255,170,60,.45),inset 0 .08rem 0 rgba(255,255,255,.6)}
+.step h3{color:#3a1f00} .step p{color:#6a3d0a}
+.num{background:rgba(58,31,0,.9);color:#ffd66b;box-shadow:0 .2rem .6rem rgba(0,0,0,.3);border-radius:.85rem}
+.giftbox{background:linear-gradient(135deg,rgba(255,79,129,.35),rgba(168,85,247,.28));color:#fff;border:1px solid rgba(255,140,190,.5);border-radius:1.1rem;
+  box-shadow:var(--soft);-webkit-backdrop-filter:blur(.5rem);backdrop-filter:blur(.5rem)}
+.giftbox i{color:#ffd0e4}
+
+/* ئامادەکاری */
+.hintbar{background:var(--glassbg);color:#ffe9b0;border:1px solid rgba(255,214,107,.5);box-shadow:var(--soft);border-radius:99px}
+.hintbar i{color:#ffd66b}
+.tip{background:var(--glassbg);border:var(--glassbd);box-shadow:var(--soft);color:#fff!important}
+.ring::before{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.25);box-shadow:0 0 2rem rgba(168,85,247,.5),inset 0 0 1.2rem rgba(255,255,255,.08)}
+.ring .bgc{stroke:rgba(255,255,255,.14);stroke-width:7}
+.ring .pg{stroke:#ff7eb6;stroke-width:7;filter:drop-shadow(0 0 .35rem #ff4f81);stroke-linecap:round}
+.ring .orbit{border:1px dashed rgba(255,255,255,.35)}
+.ring .t{color:#fff;text-shadow:0 0 1rem rgba(255,126,182,.8)}
+.ring .u{color:var(--tx2)}
+.eq span{background:linear-gradient(180deg,#ffd66b,#ff7eb6);border:0;border-radius:3px}
+.keycard{background:var(--glassbg);border:var(--glassbd);border-radius:1.1rem;box-shadow:var(--soft);-webkit-backdrop-filter:blur(.5rem);backdrop-filter:blur(.5rem)}
+.keycard p{color:var(--tx2)}
+.cap{color:#fff;background:linear-gradient(135deg,rgba(var(--kr),.95),rgba(var(--kr),.6));border:1px solid rgba(255,255,255,.5);border-radius:.7rem;box-shadow:0 .25rem .8rem rgba(var(--kr),.5)}
+.joinbox .cnt{color:#ffd66b;text-shadow:0 0 1rem rgba(255,214,107,.6)}
+.chips .av{border:2px solid rgba(255,255,255,.7)}
+
+/* شاشەی پرسیار */
+.logo{background:var(--glassbg);color:#fff;border:var(--glassbd);box-shadow:var(--soft);border-radius:99px}
+.livebadge{background:linear-gradient(135deg,#ff7eb6,#ff4f81);border:1px solid rgba(255,255,255,.5);box-shadow:0 0 .9rem rgba(255,79,129,.6)}
+.qcard{background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.28);border-radius:1.3rem;
+  box-shadow:0 .7rem 2rem rgba(8,2,30,.5),inset 0 .08rem 0 rgba(255,255,255,.35);color:#fff;-webkit-backdrop-filter:blur(.7rem);backdrop-filter:blur(.7rem)}
+.qtext{color:#fff;text-shadow:0 .1rem .6rem rgba(0,0,0,.3)}
+.qtag{background:linear-gradient(135deg,#a78bfa,#ff7eb6);color:#fff;border:1px solid rgba(255,255,255,.5);box-shadow:0 .25rem .8rem rgba(167,139,250,.5);border-radius:99px}
+.tbar{background:rgba(255,255,255,.12);border:0;height:.5rem;border-radius:99px}
+#qbar{box-shadow:0 0 .8rem rgba(255,126,182,.7)}
+.tpill{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(.4rem);backdrop-filter:blur(.4rem)}
+.opt{background:var(--glassbg);border:var(--glassbd);border-radius:1rem;box-shadow:var(--soft);-webkit-backdrop-filter:blur(.5rem);backdrop-filter:blur(.5rem)}
+.opt .fill{background:linear-gradient(90deg,rgba(var(--kr),.55),rgba(var(--kr),.2))}
+.opt .otxt{color:#fff}
+.opt .tile{color:#fff;background:linear-gradient(145deg,rgba(var(--kr),1),rgba(var(--kr),.6));border:1px solid rgba(255,255,255,.5);border-radius:.7rem;box-shadow:0 .2rem .7rem rgba(var(--kr),.55)}
+.opt .meta{color:var(--tx2)}
+.opt.correct{background:linear-gradient(135deg,rgba(52,211,153,.55),rgba(52,211,153,.2));border-color:rgba(110,231,183,.9);box-shadow:0 0 1.4rem rgba(52,211,153,.6)}
+.opt.correct .meta{color:#fff}
+.opt.wrong{opacity:.4}
+.status{background:var(--glassbg);border:var(--glassbd);border-radius:1rem;box-shadow:var(--soft);color:#fff;-webkit-backdrop-filter:blur(.5rem);backdrop-filter:blur(.5rem)}
+.status .st-s{color:var(--tx2)}
+.status.ok{background:linear-gradient(135deg,rgba(52,211,153,.45),rgba(52,211,153,.15));border-color:rgba(110,231,183,.8)}
+.st-ic{background:linear-gradient(135deg,#ffd66b,#ff9f43);color:#3a1f00;border:1px solid rgba(255,255,255,.6);box-shadow:0 .2rem .7rem rgba(255,170,60,.5)}
+.key{border:1px solid rgba(255,255,255,.4)}
+.xc{background:var(--glassbg);border:var(--glassbd);border-top:2px solid rgb(var(--rgb));border-radius:.9rem;box-shadow:var(--soft)}
+.xc .n{color:#fff} .xc .l{color:var(--tx2)} .xc .v{color:#ffb3cb}
+.board{background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:var(--glassbd);border-radius:1.2rem;box-shadow:var(--hard2);color:#fff;-webkit-backdrop-filter:blur(.6rem);backdrop-filter:blur(.6rem)}
+.bhead .lv{color:var(--tx2)} .bhead .t i{color:#ffd66b}
+.brow{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:.8rem}
+.brow .nm{color:#fff}
+.brow .rk{background:rgba(255,255,255,.18);color:#fff}
+.brow.r1{background:linear-gradient(135deg,rgba(255,214,107,.5),rgba(255,159,67,.25));border-color:rgba(255,214,107,.7)}
+.brow.r2{background:linear-gradient(135deg,rgba(226,232,240,.4),rgba(148,163,184,.2));border-color:rgba(226,232,240,.6)}
+.brow.r3{background:linear-gradient(135deg,rgba(251,146,60,.4),rgba(194,65,12,.2));border-color:rgba(251,146,60,.6)}
+.brow.r1 .rk,.brow.r2 .rk,.brow.r3 .rk{background:rgba(13,7,36,.7);color:#ffd66b}
+.brow .sc{background:rgba(13,7,36,.65);color:#ffd66b;border:0}
+
+/* کۆتایی */
+.fin-title{-webkit-text-fill-color:transparent;background:linear-gradient(95deg,#fff2b8,#ffd66b 50%,#ff9ed0);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 .2rem 1rem rgba(255,190,80,.55));text-shadow:none}
+.fin-title i{-webkit-text-fill-color:#fff;color:#fff}
+.fin-sub{color:var(--tx2)} .fin-sec{color:#ffd66b;text-shadow:0 0 .8rem rgba(255,214,107,.5)}
+.pcol .av{border:3px solid rgba(255,255,255,.85)!important;box-shadow:0 .3rem 1rem rgba(0,0,0,.4)!important}
+.pname{color:#fff!important;text-shadow:0 .1rem .5rem rgba(0,0,0,.45)}
+.bar{border:1px solid rgba(255,255,255,.4);border-bottom:0;border-radius:.8rem .8rem 0 0}
+.pcol.r1 .bar{background:linear-gradient(180deg,#ffe08a,#ff9f43);box-shadow:0 0 1.6rem rgba(255,190,80,.55)}
+.pcol.r2 .bar{background:linear-gradient(180deg,#f1f5f9,#94a3b8)} .pcol.r3 .bar{background:linear-gradient(180deg,#fdba74,#c2410c)}
+.pts{color:#2a1500} .big{color:#2a1500;opacity:.18}
+.crown{color:#ffd66b;filter:drop-shadow(0 0 .5rem rgba(255,214,107,.8))}
+
+/* مۆداڵ و دوگمە */
+.mbox{background:linear-gradient(160deg,rgba(48,24,110,.96),rgba(22,10,58,.96));color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:1.3rem;box-shadow:0 1rem 3rem rgba(0,0,0,.6),0 0 2.5rem rgba(139,92,246,.35)}
+.mbox h2.gt{-webkit-text-fill-color:transparent;color:transparent}
+.mbox label{color:var(--tx2)}
+.inp{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:.8rem}
+.mbtn{background:linear-gradient(135deg,#ff7eb6,#a78bfa);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:.9rem;box-shadow:0 .4rem 1.2rem rgba(167,139,250,.55)}
+.mclose{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.mode-btn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:.9rem}
+.mode-btn i{background:linear-gradient(135deg,#ffd66b,#ff9f43);color:#3a1f00;border:0}
+.mode-btn.on{background:linear-gradient(135deg,rgba(45,212,191,.5),rgba(34,211,238,.28));border-color:rgba(94,234,212,.8);box-shadow:0 0 1.1rem rgba(45,212,191,.45)}
+.mode-btn.on i{background:rgba(13,7,36,.8);color:#5eead4}
+#pause-overlay i{background:linear-gradient(135deg,#ffd66b,#ff9f43);color:#3a1f00;border:1px solid rgba(255,255,255,.6);box-shadow:0 0 2rem rgba(255,190,80,.6)}
+
+/* پەیامی هاندان و دیاری */
+#cta{background:linear-gradient(135deg,rgba(var(--rgb),.95),rgba(var(--rgb),.6));border:1px solid rgba(255,255,255,.5);border-radius:99px;box-shadow:0 .5rem 1.4rem rgba(var(--rgb),.55);text-shadow:0 .1rem .4rem rgba(0,0,0,.35)}
+.gt-toast{background:linear-gradient(135deg,#ffd66b,#ff9f43);border:1px solid rgba(255,255,255,.6);box-shadow:0 .4rem 1.2rem rgba(255,170,60,.5);color:#3a1f00}
+.gt-toast .av{border:2px solid #fff}
 </style>
 </head>
 <body>
