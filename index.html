@@ -821,6 +821,23 @@ body{font-family:'Vazirmatn',system-ui,sans-serif}
 .p3-mini.t0{background:conic-gradient(from 25deg,#667289,#f6f8fc,#b9c3d6,#667289,#f6f8fc,#b9c3d6,#667289)}
 .p3-mini.t2{background:conic-gradient(from 25deg,#a83a5f,#ffe3ea,#ff86a1,#a83a5f,#ffe3ea,#ff86a1,#a83a5f)}
 .p3-mini .av{width:100%;height:100%;font-size:.8rem;border:0;box-shadow:none}
+
+/* ---- باڵی ڕۆبۆتی: مێدالیای تەواوبوو دەگرێت و دەیبات و لای ڕاست دایدەنێت ---- */
+.p3-arm{position:absolute;left:0;top:0;width:100%;height:100%;z-index:8;pointer-events:none;overflow:visible;display:none;
+  filter:drop-shadow(.25rem .4rem .3rem rgba(40,20,5,.45))}
+.p3-arm .sd{stroke:#080e24;stroke-linecap:round}
+.p3-arm .sm{stroke:#26396f;stroke-linecap:round}
+.p3-arm .sl{stroke:#86a2ee;stroke-linecap:round;opacity:.8}
+.p3-arm .jd{fill:#080e24}
+.p3-arm .jm{fill:#1c2a55;stroke:#8ea9f2;stroke-width:2}
+.p3-arm .jl{fill:rgba(160,200,255,.55)}
+.p3-arm .wr{fill:#0b1330;stroke:#56719f;stroke-width:1.5}
+.p3-arm .led{fill:#ff9a3c}
+.p3-arm .cl{fill:none;stroke:#d5def8;stroke-linecap:round;stroke-linejoin:round}
+.p3-arm .cd{fill:none;stroke:#0b1330;stroke-linecap:round;stroke-linejoin:round}
+.p3-item.parked{z-index:3}
+/* دۆخی ئارام: نووسینەکانی داواکردنی دیاری و کۆین دەشاردرێنەوە */
+body.calm .giftbox,body.calm .ptiers{display:none!important}
 </style>
 </head>
 <body>
@@ -1015,6 +1032,7 @@ body{font-family:'Vazirmatn',system-ui,sans-serif}
     <button class="hb" id="h-print"><i class="fa-solid fa-print"></i> پرێنتەر</button>
     <button class="hb dng" id="h-rec"><i class="fa-solid fa-eraser"></i> سفرکردنەوەی ڕیکۆردەکان</button>
   </div>
+  <label class="tg"><input type="checkbox" id="h-calm"> دۆخی ئارام — شاردنەوەی نووسین و پەیامەکانی داواکردنی دیاری و کۆین (بۆ ڕێگری لە سنووردارکردنی تیکتۆک)</label>
   <label class="tg"><input type="checkbox" id="h-print3d"> پرێنتەری سێ-ڕەهەندی (ستایلی نوێ؛ بیکوژێنەوە بۆ کۆنەکە)</label>
   <label class="tg"><input type="checkbox" id="h-mute"> بێدەنگ کردنی هەموو دەنگەکان</label>
   <label class="tg"><input type="checkbox" id="h-voiceoff"> بێدەنگ کردنی دەنگە ئۆتۆماتیکییەکان — من خۆم قسە دەکەم (V)</label>
@@ -1178,6 +1196,7 @@ const G = {
 const stage = $('stage');
 G.voiceOff = LS.get('quizVoiceOff', false); // دەنگە ئۆتۆماتیکییەکان بێدەنگن (من خۆم قسە دەکەم)
 G.talk = false;                              // کاتێک T ڕادەگیرێت دەنگە ئۆتۆماتیکییەکان کپ دەبن
+G.calm = LS.get('quizCalm', true);                // دۆخی ئارام: هیچ نووسین یان پەیامێکی داواکردنی دیاری/کۆین نیشان نادرێت (بۆ ئەوەی تیکتۆک لایڤەکە سنووردار نەکات)
 G.mineOff = LS.get('quizMineOff', false);    // دەنگی خۆم (نامە تۆمارکراوەکان) بێدەنگن
 
 function layout() {
@@ -1829,13 +1848,124 @@ function p3Mini(job) {
   const m = h('div', 'p3-mini t' + job.tier); m.appendChild(avatarEl(job, 'av')); r.prepend(m);
   while (r.children.length > 5) r.lastChild.remove();
 }
+
+// =====================================================================
+//  باڵی ڕۆبۆتی (وەک ڤیدیۆکە): دوای تەواوبوونی هەر مێدالیایەک باڵەکە لە چەپەوە دێت، دەیگرێت،
+//  هەڵیدەگرێت و دەیبات بۆ لای ڕاست و لەوێ دایدەنێت؛ دواتر دانەی دواتر لە ناوەڕاست چاپ دەبێت
+// =====================================================================
+const P3_SHELF = .79; // شوێنی دانانی مێدالیای تەواوبوو (٪ی پانی شاشە)
+const p3lerp = (a, b, u) => a + (b - a) * u;
+function p3ArmEnsure(root) {
+  let svg = $('p3-arm'); if (svg) return svg;
+  svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('id', 'p3-arm'); svg.setAttribute('class', 'p3-arm');
+  svg.innerHTML = '<g>' +
+    '<line class="sd" id="p3-s1d"/><line class="sm" id="p3-s1m"/><line class="sl" id="p3-s1l"/>' +
+    '<line class="sd" id="p3-s2d"/><line class="sm" id="p3-s2m"/><line class="sl" id="p3-s2l"/>' +
+    '<circle class="jd" id="p3-j0d"/><circle class="jm" id="p3-j0m"/>' +
+    '<circle class="jd" id="p3-j1d"/><circle class="jm" id="p3-j1m"/><circle class="jl" id="p3-j1l"/>' +
+    '<rect class="wr" id="p3-wr"/><circle class="led" id="p3-led"/>' +
+    '<path class="cd" id="p3-cLd"/><path class="cd" id="p3-cRd"/><path class="cl" id="p3-cL"/><path class="cl" id="p3-cR"/></g>';
+  root.appendChild(svg); return svg;
+}
+// ئەندازەی باڵەکە: دوو بەش (L1 و L2) و دەست؛ نووکی دەستەکە لە (hx, hy) ـە
+function p3ArmDraw(S, hx, hy, open) {
+  const rem = S.rem, B = S.B, at = (id, o) => { const e = $(id); if (e) for (const k in o) e.setAttribute(k, typeof o[k] === 'number' ? o[k].toFixed(1) : o[k]); };
+  const P = { x: hx, y: hy - 1.75 * rem };
+  const dx = P.x - B.x, dy = P.y - B.y, L1 = S.L1, L2 = S.L2;
+  const d = clamp(Math.hypot(dx, dy) || 1, Math.abs(L1 - L2) + 1, L1 + L2 - 1);
+  const a = Math.atan2(dy, dx), A = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1));
+  const e1 = { x: B.x + L1 * Math.cos(a - A), y: B.y + L1 * Math.sin(a - A) }, e2 = { x: B.x + L1 * Math.cos(a + A), y: B.y + L1 * Math.sin(a + A) };
+  const E = e1.y < e2.y ? e1 : e2; // ئانیشکەکە هەمیشە بەرەو سەرەوە
+  const ex = P.x - E.x, ey = P.y - E.y, el = Math.hypot(ex, ey) || 1;
+  const Wp = { x: E.x + ex / el * L2, y: E.y + ey / el * L2 };
+  const seg = (n, p, q) => { ['d', 'm', 'l'].forEach(k => at('p3-s' + n + k, { x1: p.x, y1: p.y, x2: q.x, y2: q.y, 'stroke-width': { d: 1.15, m: .72, l: .2 }[k] * rem })); };
+  seg(1, B, E); seg(2, E, Wp);
+  at('p3-j0d', { cx: B.x, cy: B.y, r: .95 * rem }); at('p3-j0m', { cx: B.x, cy: B.y, r: .55 * rem });
+  at('p3-j1d', { cx: E.x, cy: E.y, r: .85 * rem }); at('p3-j1m', { cx: E.x, cy: E.y, r: .56 * rem }); at('p3-j1l', { cx: E.x - .12 * rem, cy: E.y - .14 * rem, r: .2 * rem });
+  at('p3-wr', { x: Wp.x - .95 * rem, y: Wp.y - .4 * rem, width: 1.9 * rem, height: .85 * rem, rx: .25 * rem });
+  at('p3-led', { cx: Wp.x + .58 * rem, cy: Wp.y + .02 * rem, r: .12 * rem });
+  const gap = (.52 + .85 * open) * rem, top = Wp.y + .4 * rem, mid = Wp.y + 1.05 * rem, tip = Wp.y + 1.58 * rem, inn = .42 * rem;
+  const cl = sgn => `M${(Wp.x + sgn * (gap + .08 * rem)).toFixed(1)} ${top.toFixed(1)}L${(Wp.x + sgn * gap).toFixed(1)} ${mid.toFixed(1)}L${(Wp.x + sgn * (gap - inn)).toFixed(1)} ${tip.toFixed(1)}`;
+  at('p3-cLd', { d: cl(-1), 'stroke-width': .62 * rem }); at('p3-cRd', { d: cl(1), 'stroke-width': .62 * rem });
+  at('p3-cL', { d: cl(-1), 'stroke-width': .36 * rem }); at('p3-cR', { d: cl(1), 'stroke-width': .36 * rem });
+}
+function p3Take(it, tier, done) {
+  const root = $('p3d'), coin = it && it.querySelector('.p3-coin');
+  if (!root || !coin || !it.isConnected || PR.take) { done(); return; }
+  const svg = p3ArmEnsure(root), rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const W = root.clientWidth, Hh = root.clientHeight, w = it.offsetWidth, H = it.offsetHeight;
+  const A = { x: W / 2, y: Hh - 5.55 * rem };
+  const O = { x: w / 2, y: coin.offsetTop + coin.offsetHeight * .1 }, Bc = { x: w / 2, y: H }; // O = شوێنی گرتن لەسەر لێوی مێدالیاکە
+  const GO = { x: A.x - w / 2 + O.x, y: A.y - H + O.y };
+  const sb = [1, 1, 1.06, 1.12][tier] || 1, sP = .6 * sb;
+  const G0 = { x: GO.x + (1 - sb) * (Bc.x - O.x), y: GO.y + (1 - sb) * (Bc.y - O.y) };
+  const Gs = { x: W * P3_SHELF, y: A.y - sP * (Bc.y - O.y) };
+  const tf = (g, s, th) => { it.style.transform = `translate(${(g.x - GO.x).toFixed(1)}px,${(g.y - GO.y).toFixed(1)}px) rotate(${th.toFixed(2)}deg) scale(${s.toFixed(3)})`; };
+  it.style.transition = 'none'; it.style.transformOrigin = O.x + 'px ' + O.y + 'px'; tf(G0, sb, 0);
+  const B = { x: -.8 * rem, y: Hh - 9.8 * rem };
+  const wd = g => Math.hypot(g.x - B.x, g.y - (B.y - 1.75 * rem)), L = Math.max(11 * rem, Math.max(wd(Gs), wd(G0)) * .58);
+  const S = PR.take = { rem, B, L1: L, L2: L * .92, fin: false, nexted: false, pushed: false };
+  const Hrest = { x: B.x - (S.L1 + S.L2) * .72, y: B.y + .8 * rem };
+  const lift = 1.5 * rem, arc = 1.7 * rem;
+  const T_REACH = 760, T_GRAB = 980, T_LIFT = 1580, T_MOVE = 2700, T_SET = 3060, T_REL = 3300, T_NEXT = 3380, T_RET = 4000;
+  const t0 = performance.now(); let prev = G0, last = 0, th = 0;
+  svg.style.display = 'block';
+  const finalize = () => {
+    if (S.fin) return; S.fin = true; PR.take = null;
+    tf(Gs, sP, 0); it.classList.add('parked');
+    it._st = { tf, Gs, sP, W };
+    svg.style.display = 'none';
+    if (!S.nexted) { S.nexted = true; done(); }
+  };
+  const frame = () => {
+    if (S.fin) return;
+    const t = performance.now() - t0, dt = Math.max(1, t - last); last = t;
+    // مێدالیای پێشوو (کە لای ڕاستە) دەڕوات تا شوێن بۆ ئەمە چۆڵ بێت
+    if (t >= T_LIFT && !S.pushed) {
+      S.pushed = true;
+      root.querySelectorAll('.p3-item.parked').forEach(old => {
+        if (old === it || !old._st) return; const st = old._st;
+        old.style.transition = 'transform .85s cubic-bezier(.4,0,.8,.5), opacity .85s'; old.style.opacity = '0';
+        st.tf({ x: st.Gs.x + st.W * .36, y: st.Gs.y }, st.sP, 4); setTimeout(() => old.remove(), 950);
+      });
+    }
+    let g = G0, s = sb, hand, open = 1;
+    if (t < T_GRAB) {
+      const u = p3ease(t / T_REACH);
+      hand = { x: p3lerp(Hrest.x, G0.x, u), y: p3lerp(Hrest.y, G0.y, u) - Math.sin(Math.PI * u) * 1.6 * rem };
+      open = 1 - .85 * p3ease((t - T_REACH) / (T_GRAB - T_REACH));
+    } else if (t < T_LIFT) {
+      const u = p3ease((t - T_GRAB) / (T_LIFT - T_GRAB)); g = { x: G0.x, y: G0.y - lift * u }; hand = g; open = .15;
+    } else if (t < T_MOVE) {
+      const e = p3ease((t - T_LIFT) / (T_MOVE - T_LIFT)), y0 = G0.y - lift, y1 = Gs.y - .5 * rem;
+      g = { x: p3lerp(G0.x, Gs.x, e), y: p3lerp(y0, y1, e) - Math.sin(Math.PI * e) * arc }; s = p3lerp(sb, sP, e); hand = g; open = .15;
+    } else if (t < T_REL) {
+      const e = p3ease((t - T_MOVE) / (T_SET - T_MOVE));
+      g = { x: Gs.x, y: p3lerp(Gs.y - .5 * rem, Gs.y, e) }; s = sP; hand = g;
+      open = t < T_SET ? .15 : .15 + .85 * p3ease((t - T_SET) / (T_REL - T_SET));
+      if (t >= T_SET && !it.classList.contains('parked')) it.classList.add('parked');
+    } else {
+      const u = p3ease((t - T_REL) / (T_RET - T_REL)); g = Gs; s = sP;
+      hand = { x: p3lerp(Gs.x, Hrest.x, u), y: p3lerp(Gs.y, Hrest.y, u) - Math.sin(Math.PI * u) * 1.6 * rem };
+    }
+    // مێدالیاکە وەک شتێکی هەڵواسراو لە کاتی جووڵەدا لار دەبێتەوە
+    const vx = (g.x - prev.x) / dt, target = t < T_MOVE ? clamp(vx * 85, -16, 16) : 0; prev = g;
+    th += (target - th) * .14; tf(g, s, th + (t > T_SET && t < T_SET + 600 ? Math.sin((t - T_SET) * .03) * 2.2 * (1 - (t - T_SET) / 600) : 0));
+    p3ArmDraw(S, hand.x, hand.y, open);
+    if (t >= T_NEXT && !S.nexted) { S.nexted = true; done(); }
+    if (t >= T_RET) finalize(); else PR.rafT = requestAnimationFrame(frame);
+  };
+  PR.timers.push(setTimeout(() => { if (!S.fin) finalize(); }, 7000)); // ئەگەر پەڕەکە لە پاشبنەمادا بوو
+  PR.rafT = requestAnimationFrame(frame);
+}
 function nextPrint3D() {
   const job = PR.queue.shift(); PR.busy = true; updatePrintInfo();
   $('pidle').style.display = 'none'; $('p3-idle').style.display = 'none';
   const T = (fn, ms) => PR.timers.push(setTimeout(fn, ms));
   const items = $('p3-items');
   // پرێنتی پێشوو بەرەو ڕاست دەخزێت و دەڕوات
-  items.querySelectorAll('.p3-item').forEach(old => { old.classList.add('out'); T(() => old.remove(), 900); });
+  items.querySelectorAll('.p3-item:not(.parked)').forEach(old => { old.classList.add('out'); T(() => old.remove(), 900); });
   const it = h('div', 'p3-item printing t' + job.tier), body = h('div', 'p3-body');
   const coin = h('div', 'p3-coin'), face = h('div', 'p3-face');
   face.appendChild(h('b', 'p3-ini', (Array.from(job.name)[0] || '?').toUpperCase()));
@@ -1850,7 +1980,7 @@ function nextPrint3D() {
   const scan = h('i', 'p3-scan'); body.appendChild(scan);
   if (job.tier >= 2) it.appendChild(h('div', 'p3-stamp', job.tier === 3 ? 'VIP' : 'BIG'));
   items.appendChild(it);
-  const dur = PRINT.dur[job.tier], hold = PRINT.hold[job.tier];
+  const dur = PRINT.dur[job.tier], hold = Math.max(500, PRINT.hold[job.tier] - 500);
   const rr = $('p3d').getBoundingClientRect(), br = body.getBoundingClientRect();
   PR.p3 = { item: it, body, scan, t0: performance.now(), dur,
     cx: ((br.left + br.width / 2) - rr.left) / rr.width * 100, top: br.top - rr.top, h: br.height, hl: body.offsetHeight,
@@ -1865,13 +1995,13 @@ function nextPrint3D() {
     if (job.tier === 3) T(() => { startConfetti(); SFX.fanfare(); }, 650); else if (job.tier === 2) T(() => SFX.go(), 650);
     p3Mini(job);
   }, dur);
-  T(() => { if (job.tier === 3) stopConfetti(); PR.busy = false; nextPrint(); }, dur + hold + (job.tier >= 2 ? 700 : 0));
+  T(() => { if (job.tier === 3) stopConfetti(); p3Take(it, job.tier, () => { PR.busy = false; nextPrint(); }); }, dur + hold + (job.tier >= 2 ? 700 : 0));
 }
 function stopPrint() {
   PR.timers.forEach(clearTimeout); PR.timers = []; PR.queue = []; PR.busy = false; PR.eng = new Map();
   $('pstrip').innerHTML = ''; document.querySelectorAll('#pcurl .pm').forEach(m => m.innerHTML = ''); $('pgal').innerHTML = ''; $('pidle').style.display = '';
   $('printer').classList.remove('busy'); updatePrintInfo();
-  cancelAnimationFrame(PR.raf); PR.p3 = null;
+  cancelAnimationFrame(PR.raf); PR.p3 = null; cancelAnimationFrame(PR.rafT); PR.take = null; if ($('p3-arm')) $('p3-arm').style.display = 'none';
   if ($('p3-items')) { $('p3-items').innerHTML = ''; $('p3-rail').innerHTML = ''; $('p3-idle').style.display = ''; p3Rest(); }
 }
 function openPrint() {
@@ -1995,6 +2125,76 @@ const DATA = {
   word: WORD_BUILTIN.map(([w, c]) => mkWord(w, c)),
   emoji: EMOJI_BUILTIN.map(([e, a, c]) => mkEmoji(e, a, c))
 };
+
+// مەتەڵی ئیمۆجی (شێوازی نوێ): هەموو ئیمۆجییەکان پێکەوە یەک مانا دەدەن؛ بە تەنیا یەک ئیمۆجی وەڵامەکە ناداتەوە
+// (دووتا یان زیاتر ئیمۆجی؛ وەڵامی یەکەم لە ڕیزەکەدا ئەوەیە کە لە کاتی ئاشکراکردندا نیشان دەدرێت)
+const EMOJI_V2 = [
+  ['📺📰',['هەواڵی تەلەفزیۆن','هەواڵی تەلەفیزیۆن','هەواڵی تەلەفزیۆنی','هەواڵ تەلەفزیۆن','هەواڵ تەلەفیزیۆن'],'ژیان'],
+  ['📱🔋',['شەحنی مۆبایل','پاتری مۆبایل','بەتەری مۆبایل','شەحن کردنی مۆبایل','شەحنکردنی مۆبایل'],'تەکنەلۆژیا'],
+  ['📱📶',['ئینتەرنێتی مۆبایل','نێتی مۆبایل','ئینتەرنێتی موبایل','داتای مۆبایل'],'تەکنەلۆژیا'],
+  ['💻🌐',['ئینتەرنێت','ئینتەرنێت','نێت','وایفای'],'تەکنەلۆژیا'],
+  ['🎮🕹️',['یاری ئەلیکترۆنی','یاری ڤیدیۆ','یاری مۆبایل','یاری کۆمپیوتەر','گەیم'],'تەکنەلۆژیا'],
+  ['🧊☕',['قاوەی سارد','قاوە ساردە','ئایس کۆفی'],'خواردنەوە'],
+  ['🍵🍬',['چایی شیرین','چای شیرین','چایی شەکر','چا شیرین'],'خواردنەوە'],
+  ['🥛☕',['شیرقاوە','قاوەی شیر','شیر و قاوە','لاتێ'],'خواردنەوە'],
+  ['☕🍰',['قاوە و کێک','قاوە کێک','کێک و قاوە'],'خواردن'],
+  ['🍞🧀',['نان و پەنیر','نان پەنیر','نانی پەنیر','پەنیر و نان'],'خواردن'],
+  ['🍯🍞',['نان و هەنگوین','نان هەنگوین','هەنگوین و نان'],'خواردن'],
+  ['🌾🔥🍞',['نانی تەنوور','نانی گەنم','نانەوایی','نانی گەرم'],'خواردن'],
+  ['🍚🍗',['برنج و مریشک','مریشک و برنج','برنج مریشک'],'خواردن'],
+  ['🍅🧅🥒🥗',['زەڵاتە','سەلاتە','سەلەتە','زەلاتە','زەڵاتە'],'خواردن'],
+  ['🍇🍃🍚',['دۆڵمە','دۆلمە','یاپراخ','دولمە','یاپراغ'],'خواردن'],
+  ['🥩🔥',['کەباب','گۆشتی برژاو','برژاو','گۆشت برژاو'],'خواردن'],
+  ['🐟🔥🍋',['ماسی برژاو','ماسی سوورکراوە','ماسی سووراوە','ماسی برژاو'],'خواردن'],
+  ['🌽🔥',['گەنمەشامی برژاو','گەنمەشامی کوڵاو','گەنمەشامی سووراوە','گەنمەشامی گەرم'],'خواردن'],
+  ['🐔🥚',['هێلکەی مریشک','هێلکە مریشک','هێلکەی ماڵی'],'خواردن'],
+  ['🐄🥛',['شیری مانگا','شیر مانگا','شیری ماڵات'],'خواردن'],
+  ['👶🍼',['شیری منداڵ','شیرەی منداڵ','شیر منداڵ','شیری مناڵ'],'ژیان'],
+  ['👶🛏️',['لانکە','لانکی منداڵ','لانکەی منداڵ','جێگای منداڵ'],'ژیان'],
+  ['🧒🎒',['کیفی قوتابی','جانتای قوتابی','جانتای قوتابخانە','کیفی قوتابخانە','جانتای خوێندن'],'خوێندن'],
+  ['✏️📓',['قەڵەم و دەفتەر','دەفتەر و قەڵەم','دەفتەر قەڵەم','قەڵەم دەفتەر'],'خوێندن'],
+  ['🏫🚌',['پاسی قوتابخانە','پاسی قوتابیان','پاسی خوێندنگە','پاسی قوتابی'],'خوێندن'],
+  ['🎓📚',['زانکۆ','کۆلێژ','خوێندنی بەرز','زانکۆ و کۆلێژ'],'خوێندن'],
+  ['🧑‍🏫📝',['تاقیکردنەوە','ئیمتیحان','تاقی کردنەوە','تاقیکردنەوەی قوتابخانە'],'خوێندن'],
+  ['🔍📖',['فەرهەنگ','وشەنامە','قاموس','فەرھەنگ'],'خوێندن'],
+  ['🧩🧠',['مەتەڵ','پازڵ','پەزڵ','مەتەل'],'یاری'],
+  ['♟️🧠',['شەترەنج','چێس','چەس'],'یاری'],
+  ['🎬🍿',['سینەما','فیلم','سینەما و پۆپکۆرن','سینەمای'],'ژیان'],
+  ['🥁🎺',['دەهۆڵ و زۆڕنا','زۆڕنا و دەهۆڵ','دەهۆڵ زۆڕنا','زۆڕنا دەهۆڵ','دەهۆڵ و زورنا'],'هونەر'],
+  ['💃🕺',['هەڵپەڕکێ','سەما','سەماکردن','هەڵپەرکێ','هەڵپەڕین'],'هونەر'],
+  ['🎤🎶🧑‍🤝‍🧑',['کۆنسێرت','ئاهەنگ','حەفلە','ئاهەنگی گۆرانی'],'هونەر'],
+  ['🔥🌸🎉',['نەورۆز','جەژنی نەورۆز','جەژنی نەوروز'],'جەژن'],
+  ['💍👰🤵',['زەماوەند','هاوسەرگیری','شایی','بووک و زاوا','زاوا و بووک'],'بۆنە'],
+  ['🎂🕯️🎈',['ڕۆژی لەدایکبوون','جەژنی لەدایکبوون','لەدایکبوون','ڕۆژی لەدایک بوون'],'بۆنە'],
+  ['🌙🍽️🕌',['ئیفتار','ئیفتاری ڕەمەزان','ئێوارانی ڕەمەزان','نانی ئیفتار'],'بۆنە'],
+  ['🏆🌍⚽',['جامی جیهان','کاسی جیهان','جامی جیهانی','مۆندیال','جامی جیهان'],'وەرزش'],
+  ['⚽👟',['پێڵاوی تۆپی پێ','پێڵاوی فوتبۆڵ','پێلاوی تۆپی پێ','پێڵاوی یاری'],'وەرزش'],
+  ['⚽🧤',['دەروازەوان','پاسەوانی گۆڵ','گۆڵکیپەر','پاسەوانی دەروازە'],'وەرزش'],
+  ['🎣🐟',['ماسیگرتن','ماسی گرتن','ماسیگر','سەیادی ماسی'],'وەرزش'],
+  ['🏔️⛷️',['سکی','بەفرسواری','سکیکردن','سکی کردن'],'وەرزش'],
+  ['🎯🏹',['تیرهاوێژی','تیرهاویشتن','تیر هاوێژی','ئاماجگرتن'],'وەرزش'],
+  ['🦷👨‍⚕️',['دکتۆری ددان','پزیشکی ددان','ددانساز','دکتۆر ددان'],'پیشە'],
+  ['👁️👨‍⚕️',['دکتۆری چاو','پزیشکی چاو','دکتۆر چاو','چاوپزیشک'],'پیشە'],
+  ['🚗🔧',['میکانیک','چاککردنەوەی ئۆتۆمبێل','چاککردنەوەی سەیارە','تەعمیری سەیارە','میکانیکی سەیارە'],'پیشە'],
+  ['🚒🔥',['ئاگرکوژێنەوە','ئاگر کوژێنەوە','ئاگرکوژەنەوە','فریاکەوتنی ئاگر'],'پیشە'],
+  ['✈️🏢',['فڕۆکەخانە','مەتار','فرۆکەخانە','فڕۆکە خانە'],'شوێن'],
+  ['🚂🏢',['وێستگەی شەمەندەفەر','وێستگەی شەمەندەفەر','وێستگە','گەراجی شەمەندەفەر'],'شوێن'],
+  ['🚗🅿️',['پارکینگ','شوێنی ڕاگرتنی ئۆتۆمبێل','شوێنی پارک','پارک'],'شوێن'],
+  ['💰🏦',['بانک','بانکی','بانکی پارە'],'شوێن'],
+  ['🌳🍎',['باخی میوە','باخ','باخچەی میوە','باخی سێو'],'شوێن'],
+  ['🏠🔑🚪',['کلیلی ماڵ','کلیلی دەرگا','کلیلی ماڵەوە','کلیل و دەرگا'],'ناو ماڵ'],
+  ['🧳🏖️✈️',['گەشتی هاوین','سەفەری هاوین','گەشتی دەریا','گەشتی دەرەوە','گەشتی دەرەوەی وڵات'],'ژیان'],
+  ['❄️🏔️',['بەفری چیا','چیای بەفراوی','چیای بەفر','بەفر و چیا'],'سروشت'],
+  ['🌧️🌱',['بەهار','باران و سەوزایی','بەهاری سەوز','باران و بەهار'],'سروشت'],
+  ['☀️🌡️',['گەرما','گەرمای هاوین','پلەی گەرمی','گەرماو'],'سروشت'],
+  ['🧊🌡️',['سەرما','سەرمای زستان','ساردی','سەرماوسۆڵە'],'سروشت'],
+  ['🌫️🏔️',['تەم','تەمومژ','تەم و مژ','هەوری چیا'],'سروشت'],
+  ['⚡🌧️',['هەورەتریشقە','هەور و تریشقە','هەورە تریشقە','تریشقە و باران'],'سروشت'],
+  ['🌪️🏠',['گێژەڵوکە','گەردەلوول','گێژەڵووکە','گەردەلول','باڵانەوە'],'سروشت'],
+  ['🌅🐓',['بەیانی','بەرەبەیان','سپێدە','بەیانیان','هەڵهاتنی خۆر'],'سروشت'],
+  ['🌍🕊️',['ئاشتی','ئاشتی جیهان','ئاشتی و ئارامی','ئاشتیی جیهان'],'جیهان']
+];
+DATA.emoji = EMOJI_V2.map(([e, a, c]) => mkEmoji(e, a, c)); // شێوازی نوێ: هەموو ئیمۆجییەکان پێکەوە یەک مانا
 // داتای یارییەکان لە داتابەیسەوە دێت (uploader.html). ئەگەر کۆلێکشنێک هێشتا بەتاڵ بێت، داتای ئامادەی سەرەوە بەکاردێت.
 async function loadExtraData() {
   const grab = async (name, key, fn) => {
@@ -2009,6 +2209,7 @@ async function loadExtraData() {
     grab('emojis', 'emoji', d => d.emoji && d.answer ? mkEmoji(String(d.emoji), String(d.answer).split(/[,،]/), d.hint || d.category) : null),
     grab('truefalse', 'tf', d => { const s = d.statement || d.question; return s ? mkTF(String(s), d.correct === true || TF_YES.has(normKu(d.correct))) : null; })
   ]);
+  DATA.emoji = EMOJI_V2.map(([e, a, c]) => mkEmoji(e, a, c)); // مەتەڵی ئیمۆجی هەمیشە شێوازی نوێیە
 }
 const modeAvail = m => m === 'quiz' ? QUESTIONS.length : DATA[m] ? DATA[m].length : Infinity;
 
@@ -2024,6 +2225,8 @@ function pickFresh(pool, key, count, lsKey) {
   list.forEach(q => used.add(key(q))); LS.set(lsKey, [...used]);
   return list;
 }
+// پیتی «ه» و «ە» لە شاشەدا وەک یەک دەبینران؛ ئێستا «ه» بە شێوەی «ھ» نیشان دەدرێت تا جیاواز بن (وەڵامی بینەر هەر وەک خۆی دەژمێردرێت)
+const tileCh = L => (L === 'ه' || L === '\u0647') ? '\u06BE' : L;
 function scramble(word) {
   const a = Array.from(word); if (a.length < 2) return a;
   let s = a.slice();
@@ -2081,7 +2284,7 @@ function renderTextRound() {
   if (G.mode === 'word') {
     $('qtext').textContent = 'پیتەکان ڕێک بخەرەوە و وشەکە بنووسە';
     const t = h('div', 'tiles'); t.id = 'tiles';
-    cur.letters.forEach((L, i) => { const e = h('div', 'lt', L); e.style.animationDelay = (i * .06) + 's'; t.appendChild(e); });
+    cur.letters.forEach((L, i) => { const e = h('div', 'lt', tileCh(L)); e.style.animationDelay = (i * .06) + 's'; t.appendChild(e); });
     mp.append(t, Object.assign(h('div', 'mhint', 'ژمارەی پیتەکان: ' + kn(cur.letters.length)), { id:'mhint' }));
   } else {
     $('qtext').textContent = 'ئەم ئیمۆجییانە چی دەگەیەنن؟';
@@ -2112,7 +2315,7 @@ function textTick(el) {
 }
 function textReveal() {
   const cur = G.list[G.qi], n = G.answers.size, ans = G.mode === 'word' ? cur.word : cur.answers[0];
-  if (G.mode === 'word') { const t = $('tiles'); if (t) { t.innerHTML = ''; Array.from(cur.word).forEach((L, i) => { const e = h('div', 'lt ok', L); e.style.animationDelay = (i * .06) + 's'; t.appendChild(e); }); } }
+  if (G.mode === 'word') { const t = $('tiles'); if (t) { t.innerHTML = ''; Array.from(cur.word).forEach((L, i) => { const e = h('div', 'lt ok', tileCh(L)); e.style.animationDelay = (i * .06) + 's'; t.appendChild(e); }); } }
   const hn = $('mhint'); if (hn) hn.textContent = '✓ ' + ans;
   let first = null; G.answers.forEach((a, id) => { if (a.order === 0) first = id; });
   const sub = first ? '🥇 یەکەم: ' + pname(first) + ' (+' + kn(TEXT_PTS[0]) + ') · ' + kn(n) + ' کەس دۆزییانەوە' : 'کەس نەیدۆزییەوە 😮';
@@ -2218,7 +2421,7 @@ function tugExtra(ev, amt) {
 }
 function renderTugRound() {
   const mp = $('mpanel'); mp.innerHTML = '';
-  $('qtext').textContent = 'تیمەکەت ڕابکێشە! کۆمێنت، لایک و کۆین 🪢'; $('cat-t').textContent = 'گەڕی ' + kn(G.qi + 1) + ' لە ' + kn(G.list.length);
+  $('qtext').textContent = G.calm ? 'تیمەکەت ڕابکێشە! کۆمێنت و لایک 🪢' : 'تیمەکەت ڕابکێشە! کۆمێنت، لایک و کۆین 🪢'; $('cat-t').textContent = 'گەڕی ' + kn(G.qi + 1) + ' لە ' + kn(G.list.length);
   const teams = h('div', 'tteams');
   [['r', '🔴 سوور'], ['b', '🔵 شین']].forEach(([k, label], i) => {
     const t = h('div', 'tteam ' + k); t.id = 'tg-' + k;
@@ -2263,6 +2466,7 @@ function tugReveal() {
 function ptsLabel(frac) {
   if (isText()) return 'خاڵ: ' + kn(textPts(G.answers.size));
   if (G.mode === 'num') return 'خاڵ: ' + kn(curPts(frac) + NUM_BONUS);
+  if (G.mode === 'tug' && G.calm) return '💪 کۆمێنت و لایک = هێز';
   if (G.mode === 'tug') return '🪙 کۆین = ١٠ هێز';
   return 'خاڵ: ' + kn(curPts(frac));
 }
@@ -2466,7 +2670,7 @@ function renderStatus(el) {
   if (mode === 'hint') {
     const H = MODE_INFO[G.mode].hint;
     const ico = h('div', 'st-ic'); ico.appendChild(ic('fa-solid ' + H.icon));
-    const tx = h('div', 'st-txt'); tx.append(h('div', 'st-t', H.t), h('div', 'st-s', H.s));
+    const tx = h('div', 'st-txt'); tx.append(h('div', 'st-t', H.t), h('div', 'st-s', G.calm && G.mode === 'tug' ? 'کۆمێنت و لایک گوریسەکە ڕادەکێشن' : H.s));
     box.append(ico, tx);
     if (H.keys.length) { const keys = h('div', 'keys'); H.keys.forEach(([L, c]) => keys.appendChild(h('span', 'key ' + c, L))); box.appendChild(keys); }
   } else if (mode === 'feed') {
@@ -2670,6 +2874,15 @@ $('h-reset').addEventListener('click', resetGame);
 $('h-mute').addEventListener('change', e => { G.mute = e.target.checked; LS.set('quizMute', G.mute); applyVol(); });
 $('h-voiceoff').addEventListener('change', e => toggleVoiceOff(e.target.checked));
 $('h-mineoff').addEventListener('change', e => toggleMineOff(e.target.checked));
+
+// دۆخی ئارام: هەموو ئەو شتانەی ڕاستەوخۆ داوای دیاری یان کۆین دەکەن دەشاردرێنەوە یان دەگۆڕدرێن؛ سوپاسکردن لە دیاری و پرێنت وەک خۆی دەمێنێت
+function applyCalm() {
+  document.body.classList.toggle('calm', !!G.calm);
+  const swap = (el, calmHtml) => { if (!el) return; if (el.dataset.o == null) el.dataset.o = el.innerHTML; el.innerHTML = G.calm ? calmHtml : el.dataset.o; };
+  swap(document.querySelector('.pfree'), '💬 <b>١٠ کۆمێنت</b> یان <b>٥ شەیر</b> یان <b>١٠٠ لایک</b> = پرێنتی پرۆفایلەکەت');
+  ['pidle', 'p3-idle'].forEach(id => { const el = $(id); if (!el) return; const t = el.lastChild; if (!t || t.nodeType !== 3) return; if (el.dataset.o == null) el.dataset.o = t.textContent; t.textContent = G.calm ? 'وێنە و ناوی بەشداربووان لێرە پرێنت دەکرێت!' : el.dataset.o; });
+}
+$('h-calm').addEventListener('change', e => { G.calm = e.target.checked; LS.set('quizCalm', G.calm); applyCalm(); if (G.phase === 'question' || G.phase === 'reveal') G.statusSig = null; });
 $('h-print3d').addEventListener('change', e => { PR.fx3d = e.target.checked; LS.set('quizPrint3d', PR.fx3d); $('printer').classList.toggle('p3', PR.fx3d); });
 { const tb = $('h-talk'); ['pointerdown'].forEach(n => tb.addEventListener(n, e => { e.preventDefault(); setTalk(true); })); ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => tb.addEventListener(n, () => { if (!vrec) setTalk(false); })); }
 $('h-guide').addEventListener('change', e => document.body.classList.toggle('guide', e.target.checked));
@@ -2787,6 +3000,7 @@ function setDemo(on) {
   $('h-voiceoff').checked = G.voiceOff;
   $('h-mineoff').checked = G.mineOff;
   $('h-print3d').checked = PR.fx3d; $('printer').classList.toggle('p3', PR.fx3d);
+  $('h-calm').checked = G.calm; applyCalm();
   if (LS.get('quizSafeTop', false)) { $('h-top').checked = true; document.body.classList.add('safe-top'); }
   $('inp-count').value = G.count;
   renderBans(); renderAudioRows(); loadCustom(); renderVoiceRows(); loadVoiceCustom(); layout(); updateHost();
@@ -2841,7 +3055,7 @@ setInterval(() => {
     if (!chk.checked || G.paused || hideAt) return;
     if (!['countdown', 'question', 'reveal', 'final'].includes(G.phase)) return;
     if (now - last < EVERY * 1000) return;
-    const m = MSGS[idx++ % MSGS.length]; last = now; hideAt = now + SHOW * 1000;
+    let m = MSGS[idx++ % MSGS.length]; if (G.calm && m.e === '🪙') m = MSGS[idx++ % MSGS.length]; last = now; hideAt = now + SHOW * 1000;
     el.style.setProperty('--rgb', m.rgb); el.querySelector('.em').textContent = m.e; el.querySelector('.tx').textContent = m.t || MODE_INFO[G.mode].cta;
     el.classList.add('on');
   }, 500);
