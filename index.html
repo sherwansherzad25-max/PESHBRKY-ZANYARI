@@ -838,6 +838,71 @@ body{font-family:'Vazirmatn',system-ui,sans-serif}
 .p3-item.parked{z-index:3}
 /* دۆخی ئارام: نووسینەکانی داواکردنی دیاری و کۆین دەشاردرێنەوە */
 body.calm .giftbox,body.calm .ptiers{display:none!important}
+
+/* ---- ڕووکاری مۆدێرن بۆ پرێنتەری سێ-ڕەهەند: شووشەیی، نیۆن و نەرم (هەمان ئەندازە و جووڵە) ---- */
+#screen-print .ptitle{font-size:1.15rem;-webkit-text-fill-color:#fff;color:#fff;text-shadow:0 .12rem .9rem rgba(255,230,160,.55),0 .1rem .3rem rgba(90,20,110,.55)}
+#screen-print .pfree{border:1px solid rgba(255,255,255,.55);border-radius:2rem;color:#fff;font-size:.6rem;padding:.32rem .9rem;
+  background:linear-gradient(135deg,rgba(70,18,120,.62),rgba(150,40,130,.5));-webkit-backdrop-filter:blur(.5rem);backdrop-filter:blur(.5rem);
+  box-shadow:0 .35rem 1rem rgba(70,10,100,.35),inset 0 .08rem 0 rgba(255,255,255,.35)}
+#screen-print .pfree b{color:#ffe28a}
+#printer.p3{background:#1a0d3d;border-radius:1.2rem;box-shadow:0 .6rem 1.6rem rgba(40,5,80,.45),0 0 0 1px rgba(255,255,255,.25)}
+#printer.p3 .p3-wall{background:
+  radial-gradient(60% 38% at 50% 40%,rgba(255,110,190,.4),transparent 72%),
+  radial-gradient(50% 34% at 10% 6%,rgba(80,225,255,.3),transparent 72%),
+  radial-gradient(52% 40% at 96% 72%,rgba(143,125,255,.4),transparent 74%),
+  linear-gradient(180deg,#2c1366 0%,#3d1b7c 46%,#1b0c42 100%)}
+#printer.p3 .p3-wall::after{opacity:1;background:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.6px) 0 0/9px 9px}
+#printer.p3 .p3-post{width:.55rem;margin:0 .5rem;border-radius:9px;z-index:1;
+  background:linear-gradient(180deg,#ff9cc2,#a48bff 55%,#3ee6f2);box-shadow:0 0 .5rem rgba(160,130,255,.9),0 0 1.5rem rgba(143,125,255,.55)}
+#printer.p3 .p3-post::before{display:none}
+#printer.p3 .p3-top{height:.55rem;top:1.1rem;margin:0 .5rem;border-radius:9px;
+  background:linear-gradient(90deg,#3ee6f2,#8f7dff 50%,#ff4d8a);box-shadow:0 0 .5rem rgba(160,130,255,.9),0 0 1.6rem rgba(143,125,255,.6)}
+#printer.p3 .p3-top::after{display:none}
+#printer.p3 .p3-gan{height:1.15rem;border-radius:1rem;left:1.7rem;right:1.7rem;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.16));border:1px solid rgba(255,255,255,.6);
+  -webkit-backdrop-filter:blur(.4rem);backdrop-filter:blur(.4rem);box-shadow:0 .5rem 1.1rem rgba(10,0,40,.4),0 0 1rem rgba(143,125,255,.4),inset 0 .1rem 0 rgba(255,255,255,.7)}
+#printer.p3 .p3-gan::after{top:.42rem;height:.18rem;border-radius:9px;background:linear-gradient(90deg,#3ee6f2,#ff4d8a);opacity:.8}
+#printer.p3 .p3-cbody{border:0;border-radius:1rem;background:linear-gradient(180deg,#fff,#e2e1ff 55%,#b9b1f3);
+  box-shadow:0 .5rem 1.1rem rgba(10,0,40,.5),0 0 1.4rem rgba(255,110,190,.5),inset 0 -.2rem .4rem rgba(120,100,220,.35),inset 0 .12rem 0 #fff}
+#printer.p3 .p3-cbody::before{top:-.5rem;border-radius:.4rem .4rem 0 0;background:repeating-linear-gradient(90deg,#ffb3d4 0 .3rem,#8f7dff .3rem .5rem)}
+#printer.p3 .p3-fan{background:radial-gradient(circle,#150a35 0 28%,#3ee6f2 31%,#7a5cff 46%,#150a35 50%,#ff4d8a 55%,#150a35 62%);box-shadow:0 0 .8rem rgba(62,230,242,.7)}
+#printer.p3 .p3-fan::after{border-color:rgba(255,255,255,.7);border-top-color:transparent;border-bottom-color:transparent}
+#printer.p3 .p3-nz{background:linear-gradient(90deg,#d99a3a,#fff0b8 45%,#d99a3a);box-shadow:0 0 .6rem rgba(255,200,90,.8)}
+#printer.p3 .p3-cab path{stroke-width:.2rem;filter:drop-shadow(0 0 .3rem rgba(255,255,255,.55))}
+#printer.p3 .p3-bed::before{border-radius:.9rem .9rem 0 0;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.1));box-shadow:inset 0 .1rem 0 rgba(255,255,255,.7)}
+#printer.p3 .p3-bed::after{border-radius:0 0 .9rem .9rem;border-bottom:0;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(15,5,45,.7));
+  box-shadow:0 .2rem 0 #ff4d8a,0 .35rem 1.3rem rgba(255,77,138,.8)}
+#printer.p3 .p3-item{--wd1:#ffb347;--wd2:#ff4d8a}
+#printer.p3 .p3-item.t0{--wd1:#3ee6f2;--wd2:#8f7dff}
+#printer.p3 .p3-item.t2{--wd1:#ff9cc2;--wd2:#ff4d8a}
+#printer.p3 .p3-item.t3{--wd1:#c9a0ff;--wd2:#6a3cff}
+#printer.p3 .p3-coin{box-shadow:0 .4rem 1rem rgba(10,0,40,.5),0 0 1.6rem rgba(255,200,100,.5),inset 0 0 0 .16rem rgba(0,0,0,.22),inset 0 0 0 .3rem rgba(255,255,255,.5)}
+#printer.p3 .p3-plate{filter:drop-shadow(0 .5rem .6rem rgba(10,0,40,.45))}
+#printer.p3 .p3-card{border:0;border-radius:.9rem .9rem .35rem .35rem;background:linear-gradient(180deg,#fff,#efeaff);padding:.38rem .5rem .3rem}
+#printer.p3 .p3-name{color:#2b1257;font-size:.86rem}
+#printer.p3 .p3-pts{color:#2b1257}
+#printer.p3 .p3-pts.sm{color:#6a4a8c}
+#printer.p3 .p3-wood{height:.62rem;margin:0 -.5rem;border-radius:.7rem;background:linear-gradient(90deg,var(--wd1),var(--wd2));
+  box-shadow:0 0 .9rem var(--wd1),inset 0 .1rem 0 rgba(255,255,255,.6)}
+#printer.p3 .p3-scan{background:#fff;box-shadow:0 0 .6rem #fff,0 0 1.4rem #ff9cc2}
+#printer.p3 .p3-scr{border:1px solid rgba(255,255,255,.28);border-radius:1rem;-webkit-backdrop-filter:blur(.6rem);backdrop-filter:blur(.6rem);
+  background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(30,10,70,.55));box-shadow:0 .5rem 1.1rem rgba(10,0,40,.4),inset 0 .08rem 0 rgba(255,255,255,.4)}
+#printer.p3 .p3-scr div{color:#e4dcff}
+#printer.p3 .p3-scr b{color:#fff;text-shadow:0 0 .6rem #3ee6f2,0 0 1.2rem rgba(62,230,242,.6)}
+#printer.p3 .p3-idle{color:#fff;text-shadow:0 .1rem .8rem rgba(255,120,190,.8)}
+#printer.p3 .p3-idle i{color:#ffd0e6}
+#printer.p3 .p3-mini{box-shadow:0 .2rem .6rem rgba(10,0,40,.5),0 0 .8rem rgba(255,200,100,.5)}
+.p3-arm{filter:drop-shadow(0 .35rem .5rem rgba(10,0,40,.55))}
+.p3-arm .sd{stroke:#3a1a78}
+.p3-arm .sm{stroke:#f4f2ff}
+.p3-arm .sl{stroke:#a9f1ff;opacity:.95}
+.p3-arm .jd{fill:#3a1a78}
+.p3-arm .jm{fill:#fff;stroke:#ff4d8a;stroke-width:3}
+.p3-arm .jl{fill:#3ee6f2}
+.p3-arm .wr{fill:#fff;stroke:#8f7dff;stroke-width:2}
+.p3-arm .led{fill:#3ee6f2}
+.p3-arm .cd{stroke:#3a1a78}
+.p3-arm .cl{stroke:#fff}
 </style>
 </head>
 <body>
