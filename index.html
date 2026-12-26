@@ -1253,7 +1253,7 @@ body,button,input,select{font-family:'Cairo','Vazirmatn',system-ui,sans-serif}
   <label class="tg"><input type="checkbox" id="h-print3d"> پرێنتەری سێ-ڕەهەندی (ستایلی نوێ؛ بیکوژێنەوە بۆ کۆنەکە)</label>
   <label class="tg"><input type="checkbox" id="h-mute"> بێدەنگ کردنی هەموو دەنگەکان</label>
   <label class="tg"><input type="checkbox" id="h-voiceoff"> بێدەنگ کردنی دەنگە ئۆتۆماتیکییەکان — من خۆم قسە دەکەم (V)</label>
-  <label class="tg"><input type="checkbox" id="h-mineoff"> بێدەنگ کردنی دەنگی خۆم — ئەو نامانەی خۆم تۆمارم کردووە (M)</label>
+  <label class="tg"><input type="checkbox" id="h-mineoff"> بێدەنگ کردنی دەنگی خۆم — هەموو نامە دەنگییەکانی خۆم (M)</label>
   <div class="inl" style="margin:4px 0 6px"><button class="hb" id="h-talk" style="flex:1">🎤 قسە دەکەم — بیگرە (یان کلیلی T)</button></div>
   <label class="tg"><input type="checkbox" id="h-guide"> نیشاندانی ناوچە پارێزراوەکان (G)</label>
   <label class="tg"><input type="checkbox" id="h-top"> دابەزاندنی ناوەڕۆک (بۆ ئامێرە ٩:١٦ کە سەرەوە دادەپۆشێت)</label>
@@ -1544,7 +1544,7 @@ let customVoice = null;
 // ================= دەنگی نامە ئۆتۆماتیکییەکان: بێدەنگکردن، قەبارە، دەنگی خۆم =================
 const voiceCustom = {}; // ناوی فایل ← { url, name } : دەنگی خۆت کە لەم براوزەرە هەڵگیراوە
 // f = ناوی فایل: ئەگەر دەنگی خۆتی بۆ تۆمار کرابێت بە «دەنگی خۆم» دەژمێردرێت، ئەگەرنا بە دەنگی ئۆتۆماتیک
-const voiceVol = f => (G.mute || G.talk || ((f && voiceCustom[f]) ? G.mineOff : G.voiceOff)) ? 0 : clamp(G.vol.voice, 0, 1);
+const voiceVol = f => (G.mute || G.talk || G.mineOff || ((f && voiceCustom[f]) ? G.mineOff : G.voiceOff)) ? 0 : clamp(G.vol.voice, 0, 1);
 let voicePrev = null;
 function applyVoiceVol() {
   [customVoice, voicePrev].forEach(a => { if (a) { try { a.volume = voiceVol(a._f); } catch (e) {} } });
@@ -3168,6 +3168,14 @@ window.addEventListener('keydown', e => {
   else if (k === 'm' && !e.repeat) toggleMineOff();
   else if (k === 't') setTalk(true);
 });
+// کیبۆردی کوردی/عەرەبی: کلیلەکان (V M T H P G D R) بە پێی شوێنی کلیلەکە کار دەکەن نەک پیتی نووسراو
+['keydown', 'keyup'].forEach(type => window.addEventListener(type, e => {
+  if (!e.isTrusted || !e.code || !/^Key[A-Z]$/.test(e.code) || /^[\x00-\x7f]$/.test(e.key || '')) return;
+  if (typingTarget(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  (e.target || document.body).dispatchEvent(new KeyboardEvent(type, { key: e.code.slice(3).toLowerCase(), code: e.code, repeat: e.repeat, bubbles: true, cancelable: true }));
+}, true));
+
 window.addEventListener('keyup', e => { if (e.key.toLowerCase() === 't' && !vrec) setTalk(false); });
 window.addEventListener('blur', () => { if (!vrec) setTalk(false); });
 
