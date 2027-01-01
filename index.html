@@ -2295,6 +2295,15 @@ function openPrint() {
 const PT = { d: new Map(), a: 0, raf: 0, heat: .2, combo: 0, comboAt: 0, last: 0, t: 0, yaw: 0, vipT: new Map(), camQ: [],
   cam: { px: 0, py: 8, pz: 13.5, tx: 0, ty: 1.2, tz: 0 }, gift: { id: null, until: 0 }, cine: { at: 20, until: 0 }, R: 3, npc: null, cv: null, cx: null, W: 540, H: 960, F: 430, CY: .5 };
 const PT_MAX = 22;
+// گۆرانی هەڵپەرکێ: فایلی audio/halparke.mp3 ـ کە شایی دەست پێدەکات یەکسەر دەست پێدەکات و دووبارە دەبێتەوە
+const PT_SONG = { a: null };
+function ptSong(on) {
+  try {
+    if (!on) { if (PT_SONG.a) { PT_SONG.a.pause(); PT_SONG.a.currentTime = 0; } return; }
+    if (!PT_SONG.a) { PT_SONG.a = new Audio('audio/halparke.mp3'); PT_SONG.a.loop = true; PT_SONG.a.preload = 'auto'; PT_SONG.a.onerror = () => console.warn('audio/halparke.mp3 نەدۆزرایەوە'); }
+    PT_SONG.a.volume = clamp(G.mute ? 0 : G.vol.music, 0, 1); const pr = PT_SONG.a.play(); if (pr && pr.catch) pr.catch(() => {});
+  } catch (e) {}
+}
 const PT_SKIN = ['#f2c9a5', '#e8b98f', '#d9a070', '#c98f62'], PT_HAIR = ['#17110f', '#2a1a12', '#3a2416'];
 const PT_MEN = [['#c62828', '#a71d1d'], ['#e0a81c', '#c18a10'], ['#1c1c24', '#121218'], ['#d8c9a8', '#bfae88'], ['#6b4a2f', '#553a25'], ['#2e5d4a', '#214537'], ['#30406e', '#232f55']];
 const PT_WOM = ['#e6b422', '#c0396b', '#2a8f8f', '#7b3fa0', '#d97a1f', '#b3262e'];
@@ -2422,6 +2431,7 @@ function ptNpcs() {
 function ptFrame(t) {
   if (G.phase !== 'party') { PT.raf = 0; return; }
   const dt = Math.min(.05, (t - (PT.last || t)) / 1000); PT.last = t; PT.t += dt; const now = performance.now(), ct = PT.cam, g = PT.gift;
+  if (PT_SONG.a) PT_SONG.a.volume = clamp(G.mute ? 0 : G.vol.music, 0, 1);
   PT.heat = Math.max(.2, PT.heat - dt * .03); if (now - PT.comboAt > 5000 && PT.combo) { PT.combo = 0; $('pt-cn').textContent = '٠'; }
   // ڕیز و کامێرا
   if (g.id && (now > g.until || !PT.d.has(g.id))) g.id = null;
@@ -2512,7 +2522,7 @@ function ptSize() {
   cv.width = Math.round(PT.W * PT.dpr); cv.height = Math.round(PT.H * PT.dpr); PT.F = PT.W * .8; PT.CY = .54;
 }
 function stopParty() {
-  cancelAnimationFrame(PT.raf); PT.raf = 0; PT.vipT.forEach(clearTimeout); PT.vipT.clear(); PT.d.clear(); $('pt-fx').innerHTML = '';
+  ptSong(false); cancelAnimationFrame(PT.raf); PT.raf = 0; PT.vipT.forEach(clearTimeout); PT.vipT.clear(); PT.d.clear(); $('pt-fx').innerHTML = '';
   PT.combo = 0; PT.heat = .2; PT.camQ = []; PT.gift = { id: null, until: 0 }; $('pt-cn').textContent = '٠';
   $('pt-foot').textContent = 'هیچ کەسێک هێشتا نەهاتووە — یەکەمین کەس بە!';
 }
@@ -2523,7 +2533,7 @@ function openParty() {
   stopConfetti(); stopAll(); G.paused = false; $('pause-overlay').classList.remove('on');
   G.phase = 'party'; showScreen('screen-party');
   if (!PT.cv) { PT.cv = $('pt-cv'); PT.cx = PT.cv.getContext('2d'); }
-  ptSize(); PT.t = 0; PT.cine.at = 20; PT.yaw = 0; Object.assign(PT.cam, { px: 0, py: 6.6, pz: 13.4, tx: 0, ty: 1.3, tz: 0 }); PT.last = 0; PT.raf = requestAnimationFrame(ptFrame); updateHost();
+  ptSize(); PT.t = 0; PT.cine.at = 20; PT.yaw = 0; Object.assign(PT.cam, { px: 0, py: 6.6, pz: 13.4, tx: 0, ty: 1.3, tz: 0 }); PT.last = 0; PT.raf = requestAnimationFrame(ptFrame); ptSong(true); updateHost();
 }
 window.addEventListener('keydown', e => { const t = e.target; if (t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return; if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey) openParty(); });
 (function partyHostBtn() {
