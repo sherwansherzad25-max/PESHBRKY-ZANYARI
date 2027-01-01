@@ -2295,13 +2295,22 @@ function openPrint() {
 const PT = { d: new Map(), a: 0, raf: 0, heat: .2, combo: 0, comboAt: 0, last: 0, t: 0, yaw: 0, vipT: new Map(), camQ: [],
   cam: { px: 0, py: 8, pz: 13.5, tx: 0, ty: 1.2, tz: 0 }, gift: { id: null, until: 0 }, cine: { at: 20, until: 0 }, R: 3, npc: null, cv: null, cx: null, W: 540, H: 960, F: 430, CY: .5 };
 const PT_MAX = 22;
-// گۆرانی هەڵپەرکێ: فایلی audio/halparke.mp3 ـ کە شایی دەست پێدەکات یەکسەر دەست پێدەکات و دووبارە دەبێتەوە
-const PT_SONG = { a: null };
+// گۆرانییەکانی هەڵپەرکێ: audio/halparke_1.mp3 تا halparke_6.mp3 — بە ڕیز یەک لە دوای یەک دەڕۆن و دووبارە دەبنەوە
+const PT_SONG = { a: null, i: 0, on: false, fails: 0, N: 6 };
+function ptSongPlay() {
+  if (!PT_SONG.on) return;
+  if (PT_SONG.fails >= PT_SONG.N) return; // هیچ فایلێک نەدۆزرایەوە
+  const a = new Audio('audio/halparke_' + (PT_SONG.i % PT_SONG.N + 1) + '.mp3'); PT_SONG.a = a; a.preload = 'auto';
+  a.volume = clamp(G.mute ? 0 : G.vol.music, 0, 1);
+  a.onended = () => { PT_SONG.fails = 0; PT_SONG.i++; ptSongPlay(); };
+  a.onerror = () => { PT_SONG.fails++; PT_SONG.i++; ptSongPlay(); }; // فایلی نەبوو: دەچێتە سەر ئەوەی دوای
+  const pr = a.play(); if (pr && pr.catch) pr.catch(() => {});
+}
 function ptSong(on) {
   try {
-    if (!on) { if (PT_SONG.a) { PT_SONG.a.pause(); PT_SONG.a.currentTime = 0; } return; }
-    if (!PT_SONG.a) { PT_SONG.a = new Audio('audio/halparke.mp3'); PT_SONG.a.loop = true; PT_SONG.a.preload = 'auto'; PT_SONG.a.onerror = () => console.warn('audio/halparke.mp3 نەدۆزرایەوە'); }
-    PT_SONG.a.volume = clamp(G.mute ? 0 : G.vol.music, 0, 1); const pr = PT_SONG.a.play(); if (pr && pr.catch) pr.catch(() => {});
+    PT_SONG.on = on;
+    if (!on) { if (PT_SONG.a) { PT_SONG.a.onended = PT_SONG.a.onerror = null; PT_SONG.a.pause(); PT_SONG.a = null; } return; }
+    PT_SONG.fails = 0; PT_SONG.i = 0; if (PT_SONG.a) { PT_SONG.a.onended = PT_SONG.a.onerror = null; PT_SONG.a.pause(); } ptSongPlay();
   } catch (e) {}
 }
 const PT_SKIN = ['#f2c9a5', '#e8b98f', '#d9a070', '#c98f62'], PT_HAIR = ['#17110f', '#2a1a12', '#3a2416'];
