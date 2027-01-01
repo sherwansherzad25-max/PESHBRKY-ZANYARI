@@ -1109,10 +1109,16 @@ body,button,input,select{font-family:'Cairo','Vazirmatn',system-ui,sans-serif}
 .pt-d .hd .av{width:100%;height:100%;border-radius:50%;border:.14rem solid #fff;box-shadow:0 .2rem .6rem rgba(0,0,0,.5);overflow:hidden}
 .pt-d .hd .av img{width:100%;height:100%;object-fit:cover}
 .pt-d .hat{position:absolute;left:50%;top:-.62rem;width:2.3rem;height:.7rem;margin-left:-1.15rem;border-radius:.6rem .6rem .15rem .15rem;background:repeating-linear-gradient(90deg,#fff 0 .22rem,#c0392b .22rem .44rem);z-index:3;box-shadow:0 .1rem .3rem rgba(0,0,0,.4)}
-.pt-d .bd{position:relative;height:3.3rem;margin:0 .5rem;border-radius:1.1rem 1.1rem .5rem .5rem;background:linear-gradient(180deg,hsl(var(--c) 75% 58%),hsl(var(--c) 70% 34%));border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 .2rem .4rem rgba(255,255,255,.3),0 .3rem .6rem rgba(0,0,0,.35);animation:ptBob .5s ease-in-out infinite alternate;animation-delay:var(--dl)}
+.pt-d .bd{position:relative;height:3.3rem;margin:0 .5rem;border-radius:1.1rem 1.1rem .5rem .5rem;background:linear-gradient(180deg,hsl(var(--c) 75% 58%),hsl(var(--c) 70% 34%));border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 .2rem .4rem rgba(255,255,255,.3),0 .3rem .6rem rgba(0,0,0,.35);animation:ptStep 1s ease-in-out infinite}
 .pt-d .bd::before{content:"";position:absolute;left:-.55rem;right:-.55rem;top:.7rem;height:.5rem;border-radius:.5rem;background:repeating-linear-gradient(90deg,#ffd66b 0 .3rem,#ff7eb6 .3rem .6rem);opacity:.9}
 .pt-d .bd::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:1rem;border-radius:0 0 .4rem .4rem;background:rgba(0,0,0,.2)}
-@keyframes ptBob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-.3rem) rotate(3deg)}}
+@keyframes ptStep{0%{transform:translate(-.22rem,0) rotate(-6deg)}25%{transform:translate(-.05rem,-.38rem) rotate(-2deg)}50%{transform:translate(.22rem,0) rotate(6deg)}75%{transform:translate(.05rem,-.38rem) rotate(2deg)}100%{transform:translate(-.22rem,0) rotate(-6deg)}}
+.pt-arm{position:absolute;left:0;top:0;height:.22rem;border-radius:.2rem;transform-origin:0 50%;pointer-events:none;background:linear-gradient(90deg,#ffd66b,#ff7eb6,#ffd66b);box-shadow:0 0 .35rem rgba(255,190,90,.8)}
+.pt-d .hk{display:none;position:absolute;left:100%;top:-.2rem;margin-left:-.4rem;width:1.5rem;height:1.5rem;z-index:7;transform-origin:0 100%;animation:ptHk .55s ease-in-out infinite alternate}
+.pt-d.lead .hk{display:block}
+.pt-d .hk::before{content:"";position:absolute;inset:0;border-radius:.25rem .9rem .25rem .9rem;background:repeating-linear-gradient(45deg,#e74c3c 0 .25rem,#fff .25rem .5rem,#2ecc71 .5rem .75rem);box-shadow:0 .15rem .4rem rgba(0,0,0,.45)}
+@keyframes ptHk{from{transform:rotate(-28deg)}to{transform:rotate(32deg) translateY(-.25rem)}}
+.pt-d.lead .nm{max-width:8rem}.pt-d.lead .nm::before{content:"سەرخێل · "}
 .pt-d .nm{margin-top:.2rem;display:inline-block;max-width:5.4rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:.05rem .45rem;border-radius:99px;font-size:.6rem;font-weight:800;color:#fff;background:rgba(15,5,40,.7);border:1px solid rgba(255,255,255,.25)}
 .pt-d.vip .hd .av{border-color:#ffd66b;box-shadow:0 0 1rem #ffd66b,0 0 2rem rgba(255,180,60,.8)}
 .pt-d.vip .nm{background:linear-gradient(135deg,#ffd66b,#ff9f43);color:#3a1f00}
@@ -1248,10 +1254,10 @@ body,button,input,select{font-family:'Cairo','Vazirmatn',system-ui,sans-serif}
     <div class="pt-sky"><i class="pt-moon"></i><div id="pt-stars"></div></div>
     <div class="pt-hill h1"></div><div class="pt-hill h2"></div>
     <div class="pt-head">
-      <h2 class="gt pt-title">🔥 ئاهەنگی نەورۆز</h2>
-      <div class="pt-sub" id="pt-sub">کۆمێنتێک بنووسە و بێ بە بەشێک لە گەڕی گۆڤەند!</div>
+      <h2 class="gt pt-title">🔥 هەڵپەرکێی نەورۆز</h2>
+      <div class="pt-sub" id="pt-sub">کۆمێنتێک بنووسە و دەست بگرە بە هەڵپەرکێکەوە!</div>
     </div>
-    <div id="pt-combo"><b id="pt-cn">0</b><span>ئاهەنگگێڕ</span></div>
+    <div id="pt-combo"><b id="pt-cn">0</b><span>هەڵپەرکێکار</span></div>
     <div id="pt-arena">
       <div id="pt-glow"></div>
       <div id="pt-fire"><i class="lg l1"></i><i class="lg l2"></i><i class="fl f1"></i><i class="fl f2"></i><i class="fl f3"></i><i class="fl f4"></i><i class="fl f5"></i></div>
@@ -2338,9 +2344,9 @@ function partyEv(ev, kind, n) {
   let d = PT.d.get(id);
   if (!d) {
     const ar = ptArena();
-    const el = h('div', 'pt-d'); el.style.setProperty('--c', (PT.d.size * 47 + 20) % 360); el.style.setProperty('--dl', (-Math.random() * .5).toFixed(2) + 's');
+    const el = h('div', 'pt-d'); el.style.setProperty('--c', (PT.d.size * 47 + 20) % 360); 
     const hd = h('div', 'hd'); hd.appendChild(avatarEl({ id, name, avatar: ev.avatar }, 'av')); hd.appendChild(h('i', 'hat'));
-    el.append(hd, h('div', 'bd'), h('div', 'nm', name), h('div', 'bub'));
+    el.append(hd, h('i', 'hk'), h('div', 'bd'), h('div', 'nm', name), h('div', 'bub'));
     ar.appendChild(el);
     d = { id, el, th: Math.random() * 6.28, j: 0, vip: 0, bub: 0, born: performance.now() };
     PT.d.set(id, d);
@@ -2348,7 +2354,7 @@ function partyEv(ev, kind, n) {
       let old = null; PT.d.forEach(x => { if (x !== d && !x.vip && (!old || x.born < old.born)) old = x; });
       if (old) { old.el.remove(); PT.d.delete(old.id); }
     }
-    d.j = 1; $('pt-foot').textContent = '👥 ' + kn(PT.d.size) + ' کەس لە گەڕەکەدا سەما دەکەن';
+    d.j = 1; $('pt-foot').textContent = '👥 ' + kn(PT.d.size) + ' کەس لە هەڵپەرکێدان';
   }
   if (kind === 'c' && ev.comment) {
     const b = d.el.querySelector('.bub'); b.textContent = String(ev.comment).slice(0, 40); b.classList.add('on');
@@ -2386,14 +2392,25 @@ function ptFrame(t) {
   PT.heat = Math.max(.22, PT.heat - dt * .03); if (performance.now() - PT.comboAt > 5000 && PT.combo) { PT.combo = 0; $('pt-cn').textContent = '٠'; }
   PT.a += dt * (.3 + PT.heat * .7);
   const list = Array.from(PT.d.values()).sort((a, b) => a.born - b.born), n = list.length;
+  const pos = [];
   list.forEach((d, i) => {
+    d.el.classList.toggle('lead', i === 0 && n > 2);
     const target = PT.a + i * 6.2832 / n; let df = ((target - d.th + 9.4248) % 6.2832) - 3.1416; d.th += df * Math.min(1, dt * 3);
     const dep = (Math.sin(d.th) + 1) / 2, sc = (.52 + .42 * dep) * (d.vip ? 1.18 : 1);
     d.j = Math.max(0, d.j - dt * 1.6); const jump = Math.sin(Math.PI * d.j) * 42 * sc;
     const x = cx + rx * Math.cos(d.th), y = cy + ry * Math.sin(d.th) - jump;
     d.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%) scale(${sc.toFixed(3)})`;
     d.el.style.zIndex = Math.round(dep * 90) + (dep > .5 ? 10 : 0); d.el.style.opacity = (.7 + .3 * dep).toFixed(2);
+    pos.push({ x, y: y - d.el.offsetHeight * sc * .5, z: d.el.style.zIndex, th: d.th });
   });
+  // دەست گرتن: هێڵێک لە نێوان هەر دوو هەڵپەرکێکارێکی تەنیشت یەکدا
+  const ch = ar.querySelectorAll('.pt-arm'); for (let k = n > 2 ? n : 0; k < ch.length; k++) ch[k].remove();
+  if (n > 2) for (let k = 0; k < n; k++) {
+    let el = ar.querySelectorAll('.pt-arm')[k]; if (!el) { el = h('i', 'pt-arm'); ar.appendChild(el); }
+    const a = pos[k], b = pos[(k + 1) % n], dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
+    el.style.width = len.toFixed(1) + 'px'; el.style.zIndex = Math.max(1, Math.min(+a.z, +b.z));
+    el.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px) rotate(${Math.atan2(dy, dx).toFixed(3)}rad)`;
+  }
   const f = $('pt-fire'); f.style.setProperty('--h', PT.heat.toFixed(3)); $('pt-glow').style.setProperty('--h', PT.heat.toFixed(3));
   $('pt-mf').style.height = Math.round(PT.heat * 100) + '%';
   if (Math.random() < .08 + PT.heat * .25) ptSparks(1);
@@ -2401,19 +2418,19 @@ function ptFrame(t) {
 }
 function stopParty() {
   cancelAnimationFrame(PT.raf); PT.raf = 0; PT.vipT.forEach(clearTimeout); PT.vipT.clear();
-  PT.d.forEach(d => d.el.remove()); PT.d.clear(); PT.combo = 0; PT.heat = .3; $('pt-cn').textContent = '٠';
+  PT.d.forEach(d => d.el.remove()); PT.d.clear(); document.querySelectorAll('#pt-arena .pt-arm').forEach(e => e.remove()); PT.combo = 0; PT.heat = .3; $('pt-cn').textContent = '٠';
   $('pt-foot').textContent = 'هیچ کەسێک هێشتا نەهاتووە — یەکەمین کەس بە!';
 }
 function openParty() {
   if (G.phase === 'party') { stopParty(); G.phase = 'intro'; showScreen('screen-intro'); playPhaseAudio('intro'); updateHost(); return; }
   if (G.phase === 'print') { stopPrint(); stopConfetti(); }
-  else if (G.phase !== 'intro' && G.phase !== 'final' && !confirm('پێشبڕکێیەک بەردەوامە. دەتەوێت بچیتە سەر ئاهەنگی نەورۆز؟')) return;
+  else if (G.phase !== 'intro' && G.phase !== 'final' && !confirm('پێشبڕکێیەک بەردەوامە. دەتەوێت بچیتە سەر هەڵپەرکێی نەورۆز؟')) return;
   stopConfetti(); stopAll(); G.paused = false; $('pause-overlay').classList.remove('on');
   G.phase = 'party'; showScreen('screen-party'); PT.last = 0; PT.raf = requestAnimationFrame(ptFrame); updateHost();
 }
 window.addEventListener('keydown', e => { const t = e.target; if (t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return; if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey) openParty(); });
 (function partyHostBtn() {
-  const b = h('button', 'hb', '🔥 ئاهەنگی نەورۆز (N)'); b.style.margin = '.3rem 0'; b.addEventListener('click', () => { toggleHost(false); openParty(); });
+  const b = h('button', 'hb', '🔥 هەڵپەرکێی نەورۆز (N)'); b.style.margin = '.3rem 0'; b.addEventListener('click', () => { toggleHost(false); openParty(); });
   const lab = $('h-print3d').parentElement; lab.parentElement.insertBefore(b, lab);
 })();
 
