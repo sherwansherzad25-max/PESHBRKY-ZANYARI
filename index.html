@@ -1073,38 +1073,52 @@ body,button,input,select{font-family:'Cairo','Vazirmatn',system-ui,sans-serif}
 @keyframes p3giftIn{to{opacity:1;transform:translateX(-50%) scale(1)}}
 .p3-item.t1 .p3-coin{box-shadow:0 .4rem 1rem rgba(10,0,40,.5),0 0 1.8rem rgba(255,214,107,.8),inset 0 0 0 .16rem rgba(0,0,0,.22),inset 0 0 0 .3rem rgba(255,255,255,.6)}
 
-/* ===== ئاهەنگی نەورۆز ===== */
-#screen-party{overflow:hidden;background:linear-gradient(180deg,#0b0630 0%,#2a0f5c 38%,#7a2a6e 62%,#ff7a45 86%,#ffb347 100%)}
-.pt-sky{position:absolute;inset:0}
-#pt-stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 10%,#fff,transparent),radial-gradient(1px 1px at 30% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 8%,#fff,transparent),radial-gradient(1px 1px at 78% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 6%,#fff,transparent),radial-gradient(1px 1px at 66% 30%,#ffe9b0,transparent),radial-gradient(1px 1px at 20% 36%,#ffe9b0,transparent),radial-gradient(1.5px 1.5px at 44% 26%,#fff,transparent);animation:ptTw 3s ease-in-out infinite alternate}
-@keyframes ptTw{from{opacity:.55}to{opacity:1}}
-.pt-moon{position:absolute;left:12%;top:17%;width:3.2rem;height:3.2rem;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe6,#ffe9a8 60%,#f3c969);box-shadow:0 0 2.4rem rgba(255,236,170,.7)}
-.pt-hill{position:absolute;left:-10%;right:-10%;border-radius:50% 50% 0 0/100% 100% 0 0}
-.pt-hill.h1{bottom:26%;height:24%;background:linear-gradient(180deg,#3a1658,#22093d);opacity:.9}
-.pt-hill.h2{bottom:0;height:40%;background:linear-gradient(180deg,#4a1d3a,#1d0820 70%);border-radius:45% 45% 0 0/30% 30% 0 0}
+/* ===== شایی هەڵپەرکێ لە هۆڵی ئاهەنگ ===== */
+#screen-party{overflow:hidden;background:#1a0508}
+#pt-world{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.pt-wall{position:absolute;left:0;right:0;top:0;height:48%;background:linear-gradient(180deg,#3b0a12,#6d1320 60%,#4a0d17)}
+.pt-curt{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 1.1rem,rgba(255,255,255,.05) 1.1rem 1.9rem,rgba(0,0,0,0) 1.9rem 3rem);opacity:.9}
+.pt-arch{position:absolute;left:50%;bottom:0;width:17rem;height:15rem;margin-left:-8.5rem;border-radius:8.5rem 8.5rem 0 0;background:radial-gradient(ellipse at 50% 80%,#fff3c8,#f3d58a 45%,#c9973a);border:.35rem solid #e6b850;box-shadow:0 0 2.2rem rgba(255,210,110,.55),inset 0 0 2rem rgba(120,60,0,.35)}
+.pt-arch::after{content:"";position:absolute;inset:1.1rem;border-radius:8rem 8rem 0 0;border:.15rem dashed rgba(150,90,20,.5)}
+.pt-bulbs{position:absolute;left:0;right:0;top:.3rem;height:.6rem;background:radial-gradient(circle,#fff6b0 0 .2rem,transparent .28rem) 0 0/1.6rem .6rem repeat-x;filter:drop-shadow(0 0 .3rem #ffd66b);animation:ptBl 1.4s steps(2) infinite}
+@keyframes ptBl{50%{opacity:.55}}
+.pt-lamp{position:absolute;top:0;width:0;height:7rem}
+.pt-lamp::before{content:"";position:absolute;left:0;top:0;width:1px;height:3.6rem;background:#e6b850}
+.pt-lamp i{position:absolute;left:-2.4rem;top:3.4rem;width:4.8rem;height:2.6rem;border-radius:0 0 2.4rem 2.4rem;background:radial-gradient(ellipse at 50% 0%,#fff6c0,#ffd36b 55%,#b9842a);box-shadow:0 0 2.4rem 1rem rgba(255,214,110,.55)}
+.pt-floor{position:absolute;left:0;right:0;top:45%;bottom:0;background:linear-gradient(180deg,#2a0b10,#4b1218 35%,#2a0a0e)}
+.pt-dais{position:absolute;left:50%;top:30%;width:17rem;height:3rem;margin-left:-8.5rem;z-index:2}
+.pt-dais::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2.6rem;border-radius:50%;background:linear-gradient(180deg,#f0cf85,#b98634);box-shadow:0 .5rem 1rem rgba(0,0,0,.5)}
+.pt-couple{position:absolute;left:50%;bottom:1rem;margin-left:-5rem;width:10rem;height:10.5rem;transform:scale(.74);transform-origin:50% 100%}
+.pt-couple .bride,.pt-couple .groom{position:absolute;bottom:0;width:5rem;height:10.5rem;animation:ptSw 2s ease-in-out infinite alternate;transform-origin:50% 100%}
+.pt-couple .bride{left:0} .pt-couple .groom{right:0;animation-delay:-1s}
+@keyframes ptSw{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.pt-couple i{position:absolute;display:block}
+.bride .hair{left:1.05rem;top:0;width:2.9rem;height:3.6rem;border-radius:1.5rem 1.5rem 1rem 1rem;background:#3a1f14}
+.bride .hd2{left:1.35rem;top:.45rem;width:2.3rem;height:2.5rem;border-radius:50%;background:#f3cfae}
+.bride .veil{left:.3rem;top:-.1rem;width:4.4rem;height:10.2rem;border-radius:2.2rem 2.2rem .5rem .5rem;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.18));border:1px solid rgba(255,255,255,.5)}
+.bride .dress{left:.55rem;top:3.2rem;width:3.9rem;height:7.3rem;clip-path:polygon(33% 0,67% 0,100% 100%,0 100%);background:linear-gradient(180deg,#fff,#f0e7ff 60%,#d9cdf0);filter:drop-shadow(0 .2rem .3rem rgba(0,0,0,.3))}
+.bride .bq{left:1.7rem;top:4.7rem;width:1.5rem;height:1.2rem;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9ec4,#e0467f);box-shadow:.5rem .2rem 0 -.1rem #ff7eb6,-.4rem .25rem 0 -.1rem #ffd1e3}
+.groom .hair{left:1.25rem;top:0;width:2.5rem;height:1.6rem;border-radius:1.2rem 1.2rem .3rem .3rem;background:#17110f}
+.groom .hd2{left:1.3rem;top:.6rem;width:2.4rem;height:2.5rem;border-radius:50%;background:#e9bf9b;box-shadow:inset 0 -.55rem 0 -.2rem rgba(0,0,0,.35)}
+.groom .suit{left:.4rem;top:3.1rem;width:4.2rem;height:7.4rem;border-radius:1.2rem 1.2rem .3rem .3rem;background:linear-gradient(180deg,#2b2b36,#0f0f16)}
+.groom .shirt{left:1.85rem;top:3.2rem;width:1.3rem;height:3rem;clip-path:polygon(0 0,100% 0,50% 100%);background:#fff}
+.groom .fw{left:3.1rem;top:4.2rem;width:.8rem;height:.8rem;border-radius:50%;background:radial-gradient(circle,#ff5a6e,#c0142e)}
+#pt-arena{position:absolute;left:0;right:0;top:38%;bottom:5%;z-index:3}
+#pt-carpet{position:absolute;left:50%;top:50%;width:112%;height:74%;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side,#f7d98a 0 9%,transparent 9.5%),repeating-conic-gradient(from 0deg at 50% 50%,#1f4d3a 0 11.25deg,#1b2c57 11.25deg 22.5deg),#7a1220;
+  background-blend-mode:normal;box-shadow:0 0 0 .5rem #d4a23c,0 0 0 .8rem #7a1220,0 1rem 2rem rgba(0,0,0,.6)}
+#pt-carpet::after{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,220,130,.5),transparent 70%);border:.2rem solid rgba(255,214,107,.6)}
 .pt-head{position:absolute;left:0;right:0;top:4.2rem;text-align:center;z-index:120;pointer-events:none}
-.pt-title{font-size:2.3rem;font-weight:900;margin:0}
-.pt-sub{display:inline-block;margin-top:.45rem;padding:.2rem .9rem;border-radius:99px;font-size:.85rem;font-weight:800;color:#fff;background:rgba(20,8,50,.55);border:1px solid rgba(255,255,255,.25);-webkit-backdrop-filter:blur(.4rem);backdrop-filter:blur(.4rem)}
-#pt-combo{position:absolute;right:1.2rem;top:12.4rem;z-index:121;text-align:center;padding:.3rem .9rem;border-radius:1rem;color:#fff;background:linear-gradient(135deg,rgba(255,120,60,.85),rgba(255,60,120,.8));border:1px solid rgba(255,255,255,.5);box-shadow:0 0 1.4rem rgba(255,110,60,.6);transition:transform .2s}
-#pt-combo b{display:block;font-size:2.2rem;line-height:1;font-weight:900}
-#pt-combo span{font-size:.65rem;font-weight:800;opacity:.95}
+.pt-title{font-size:2.1rem;font-weight:900;margin:0}
+.pt-sub{display:inline-block;margin-top:.45rem;padding:.2rem .9rem;border-radius:99px;font-size:.82rem;font-weight:800;color:#fff;background:rgba(40,8,14,.6);border:1px solid rgba(255,214,107,.5);-webkit-backdrop-filter:blur(.4rem);backdrop-filter:blur(.4rem)}
+#pt-combo{position:absolute;right:1.1rem;top:12rem;z-index:121;text-align:center;padding:.3rem .9rem;border-radius:1rem;color:#fff;background:linear-gradient(135deg,rgba(255,120,60,.88),rgba(255,60,120,.82));border:1px solid rgba(255,255,255,.5);box-shadow:0 0 1.4rem rgba(255,110,60,.6)}
+#pt-combo b{display:block;font-size:2.1rem;line-height:1;font-weight:900}
+#pt-combo span{font-size:.62rem;font-weight:800}
 #pt-combo.pop{animation:ptPop .35s}
 @keyframes ptPop{50%{transform:scale(1.25)}}
-#pt-arena{position:absolute;left:0;right:0;top:27%;bottom:12%}
-#pt-glow{position:absolute;left:50%;top:62%;width:120%;height:46%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:1;
-  background:radial-gradient(closest-side,rgba(255,170,60,calc(.25 + var(--h,.3)*.55)),rgba(255,90,40,calc(var(--h,.3)*.25)) 55%,transparent)}
-#pt-fire{position:absolute;left:50%;top:62%;width:6.5rem;height:9rem;margin-left:-3.25rem;margin-top:-8.2rem;z-index:50;pointer-events:none;--h:.3;
-  transform-origin:50% 100%;transform:scale(calc(.75 + var(--h)*.85))}
-#pt-fire .lg{position:absolute;bottom:-.1rem;left:10%;width:80%;height:1rem;border-radius:.5rem;background:linear-gradient(#6b3a1a,#2b1309);box-shadow:0 .2rem .6rem rgba(0,0,0,.5)}
-#pt-fire .lg.l1{transform:rotate(-9deg)} #pt-fire .lg.l2{transform:rotate(9deg);bottom:.35rem;left:14%;width:72%}
-#pt-fire .fl{position:absolute;bottom:.5rem;left:50%;border-radius:50% 50% 45% 45%/70% 70% 30% 30%;transform-origin:50% 100%;filter:blur(.08rem);mix-blend-mode:screen;animation:ptFl .9s ease-in-out infinite alternate}
-#pt-fire .f1{width:4.6rem;height:7.2rem;margin-left:-2.3rem;background:linear-gradient(0deg,#ff3d00,#ff9100 55%,rgba(255,200,0,.2))}
-#pt-fire .f2{width:3.4rem;height:5.8rem;margin-left:-2.9rem;background:linear-gradient(0deg,#ff5a00,#ffb300 60%,rgba(255,230,120,.2));animation-delay:-.3s;animation-duration:.7s}
-#pt-fire .f3{width:3.4rem;height:6.2rem;margin-left:-.5rem;background:linear-gradient(0deg,#ff4500,#ffa000 60%,rgba(255,230,120,.2));animation-delay:-.55s;animation-duration:.8s}
-#pt-fire .f4{width:2.6rem;height:4.6rem;margin-left:-1.3rem;background:linear-gradient(0deg,#ffd000,#fff3a0 70%,rgba(255,255,255,.1));animation-delay:-.2s;animation-duration:.6s}
-#pt-fire .f5{width:1.6rem;height:3rem;margin-left:-.8rem;background:linear-gradient(0deg,#fff6c0,#fff);animation-duration:.5s}
-@keyframes ptFl{0%{transform:scale(.92,.9) skewX(-4deg)}100%{transform:scale(1.06,1.12) skewX(5deg)}}
+.pt-foot{position:absolute;left:0;right:0;bottom:1.2rem;text-align:center;z-index:121;font-size:.8rem;font-weight:800;color:#fff;text-shadow:0 .1rem .5rem rgba(0,0,0,.7)}
 .pt-d{position:absolute;left:0;top:0;width:4.6rem;pointer-events:none;will-change:transform;text-align:center}
+.pt-d .nm{display:inline-block;max-width:7.2rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:.15rem;padding:.08rem .55rem;border-radius:99px;font-size:.66rem;font-weight:900;color:#fff;background:rgba(20,4,8,.78);border:1px solid rgba(255,255,255,.35);position:relative;z-index:4}
 .pt-d .hd{position:relative;width:2.5rem;height:2.5rem;margin:0 auto -.35rem;z-index:2}
 .pt-d .hd .av{width:100%;height:100%;border-radius:50%;border:.14rem solid #fff;box-shadow:0 .2rem .6rem rgba(0,0,0,.5);overflow:hidden}
 .pt-d .hd .av img{width:100%;height:100%;object-fit:cover}
@@ -1114,22 +1128,20 @@ body,button,input,select{font-family:'Cairo','Vazirmatn',system-ui,sans-serif}
 .pt-d .bd::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:1rem;border-radius:0 0 .4rem .4rem;background:rgba(0,0,0,.2)}
 @keyframes ptStep{0%{transform:translate(-.22rem,0) rotate(-6deg)}25%{transform:translate(-.05rem,-.38rem) rotate(-2deg)}50%{transform:translate(.22rem,0) rotate(6deg)}75%{transform:translate(.05rem,-.38rem) rotate(2deg)}100%{transform:translate(-.22rem,0) rotate(-6deg)}}
 .pt-arm{position:absolute;left:0;top:0;height:.22rem;border-radius:.2rem;transform-origin:0 50%;pointer-events:none;background:linear-gradient(90deg,#ffd66b,#ff7eb6,#ffd66b);box-shadow:0 0 .35rem rgba(255,190,90,.8)}
-.pt-d .hk{display:none;position:absolute;left:100%;top:-.2rem;margin-left:-.4rem;width:1.5rem;height:1.5rem;z-index:7;transform-origin:0 100%;animation:ptHk .55s ease-in-out infinite alternate}
+.pt-d .hk{display:none;position:absolute;left:100%;top:1.5rem;margin-left:-.4rem;width:1.5rem;height:1.5rem;z-index:7;transform-origin:0 100%;animation:ptHk .55s ease-in-out infinite alternate}
 .pt-d.lead .hk{display:block}
 .pt-d .hk::before{content:"";position:absolute;inset:0;border-radius:.25rem .9rem .25rem .9rem;background:repeating-linear-gradient(45deg,#e74c3c 0 .25rem,#fff .25rem .5rem,#2ecc71 .5rem .75rem);box-shadow:0 .15rem .4rem rgba(0,0,0,.45)}
 @keyframes ptHk{from{transform:rotate(-28deg)}to{transform:rotate(32deg) translateY(-.25rem)}}
-.pt-d.lead .nm{max-width:8rem}.pt-d.lead .nm::before{content:"سەرخێل · "}
-.pt-d .nm{margin-top:.2rem;display:inline-block;max-width:5.4rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:.05rem .45rem;border-radius:99px;font-size:.6rem;font-weight:800;color:#fff;background:rgba(15,5,40,.7);border:1px solid rgba(255,255,255,.25)}
 .pt-d.vip .hd .av{border-color:#ffd66b;box-shadow:0 0 1rem #ffd66b,0 0 2rem rgba(255,180,60,.8)}
-.pt-d.vip .nm{background:linear-gradient(135deg,#ffd66b,#ff9f43);color:#3a1f00}
-.pt-d.vip::before{content:"👑";position:absolute;left:50%;top:-1.7rem;margin-left:-.7rem;font-size:1.3rem;z-index:5;filter:drop-shadow(0 0 .4rem #ffd66b)}
-.pt-d .bub{position:absolute;left:50%;bottom:100%;margin-bottom:.2rem;transform:translateX(-50%) scale(.6);opacity:0;width:max-content;min-width:2rem;max-width:6.4rem;padding:.15rem .5rem;border-radius:.8rem;background:#fff;color:#22093d;font-size:.62rem;font-weight:800;line-height:1.3;transition:.25s;white-space:normal;word-break:break-word;box-shadow:0 .3rem .8rem rgba(0,0,0,.4);z-index:6}
+.pt-d.vip .nm{background:linear-gradient(135deg,#ffd66b,#ff9f43);color:#3a1f00;border-color:#fff}
+.pt-d.vip::before{content:"👑";position:absolute;left:50%;top:.55rem;margin-left:-.7rem;font-size:1.2rem;z-index:8;filter:drop-shadow(0 0 .4rem #ffd66b)}
+.pt-d.spot::after{content:"";position:absolute;left:50%;bottom:-1.2rem;width:10rem;height:3.4rem;margin-left:-5rem;border-radius:50%;background:radial-gradient(closest-side,rgba(255,225,130,.95),rgba(255,200,80,.35) 60%,transparent);z-index:-1}
+.pt-d .bub{position:absolute;left:50%;bottom:100%;margin-bottom:.3rem;transform:translateX(-50%) scale(.6);opacity:0;width:max-content;min-width:2rem;max-width:6.4rem;padding:.15rem .5rem;border-radius:.8rem;background:#fff;color:#22093d;font-size:.62rem;font-weight:800;line-height:1.3;transition:.25s;white-space:normal;word-break:break-word;box-shadow:0 .3rem .8rem rgba(0,0,0,.4);z-index:9}
 .pt-d .bub.on{opacity:1;transform:translateX(-50%) scale(1)}
-#pt-meter{position:absolute;left:1rem;top:13rem;width:.7rem;height:9rem;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);z-index:121;overflow:visible}
-#pt-meter i{position:absolute;left:0;right:0;bottom:0;height:30%;border-radius:99px;background:linear-gradient(0deg,#ff3d00,#ffd000);box-shadow:0 0 .8rem #ff7a00;transition:height .3s}
-#pt-meter span{position:absolute;left:50%;top:-1.5rem;transform:translateX(-50%);font-size:1.1rem}
-.pt-foot{position:absolute;left:0;right:0;bottom:1.2rem;text-align:center;z-index:121;font-size:.8rem;font-weight:800;color:#fff;text-shadow:0 .1rem .5rem rgba(0,0,0,.6)}
-.pt-sp{position:absolute;width:.35rem;height:.35rem;border-radius:50%;pointer-events:none;z-index:200;background:#ffd66b;box-shadow:0 0 .5rem #ff9f43}
+.pt-sp,.pt-cf{position:absolute;pointer-events:none;z-index:200}
+.pt-sp{width:.35rem;height:.35rem;border-radius:50%;background:#ffd66b;box-shadow:0 0 .5rem #ff9f43}
+.pt-cf{width:.5rem;height:.8rem;border-radius:.1rem}
+.pt-hr{position:absolute;pointer-events:none;z-index:200;font-size:1.1rem}
 </style>
 </head>
 <body>
@@ -1249,20 +1261,23 @@ body,button,input,select{font-family:'Cairo','Vazirmatn',system-ui,sans-serif}
   </div>
 
 
-  <!-- ================= ئاهەنگی نەورۆز (ئاگر و گەڕی گۆڤەند) ================= -->
+  <!-- ================= شایی هەڵپەرکێ لە هۆڵی ئاهەنگ (بوک و زاوا) ================= -->
   <div id="screen-party" class="screen">
-    <div class="pt-sky"><i class="pt-moon"></i><div id="pt-stars"></div></div>
-    <div class="pt-hill h1"></div><div class="pt-hill h2"></div>
+    <div id="pt-world">
+      <div class="pt-wall"><div class="pt-curt"></div><div class="pt-arch"></div><div class="pt-bulbs"></div>
+        <div class="pt-lamp" style="left:18%"><i></i></div><div class="pt-lamp" style="left:50%"><i></i></div><div class="pt-lamp" style="left:82%"><i></i></div></div>
+      <div class="pt-floor"></div>
+      <div class="pt-dais"><div class="pt-couple">
+        <div class="bride"><i class="veil"></i><i class="hair"></i><i class="hd2"></i><i class="dress"></i><i class="bq"></i></div>
+        <div class="groom"><i class="hair"></i><i class="hd2"></i><i class="suit"></i><i class="shirt"></i><i class="fw"></i></div>
+      </div></div>
+      <div id="pt-arena"><div id="pt-carpet"></div></div>
+    </div>
     <div class="pt-head">
-      <h2 class="gt pt-title">🔥 هەڵپەرکێی نەورۆز</h2>
-      <div class="pt-sub" id="pt-sub">کۆمێنتێک بنووسە و دەست بگرە بە هەڵپەرکێکەوە!</div>
+      <h2 class="gt pt-title">💍 شایی هەڵپەرکێ</h2>
+      <div class="pt-sub" id="pt-sub">کۆمێنتێک بنووسە و ناوت لەسەر سەرت دەردەکەوێت!</div>
     </div>
     <div id="pt-combo"><b id="pt-cn">0</b><span>هەڵپەرکێکار</span></div>
-    <div id="pt-arena">
-      <div id="pt-glow"></div>
-      <div id="pt-fire"><i class="lg l1"></i><i class="lg l2"></i><i class="fl f1"></i><i class="fl f2"></i><i class="fl f3"></i><i class="fl f4"></i><i class="fl f5"></i></div>
-    </div>
-    <div id="pt-meter"><i id="pt-mf"></i><span>🔥</span></div>
     <div class="pt-foot" id="pt-foot">هیچ کەسێک هێشتا نەهاتووە — یەکەمین کەس بە!</div>
   </div>
 
@@ -2330,10 +2345,12 @@ function openPrint() {
 }
 
 
+
 // =====================================================================
-//  ئاهەنگی نەورۆز: هەر بینەرێک دەبێتە سەمازانێک لە گەڕی گۆڤەند بە دەوری ئاگردا
+//  شایی هەڵپەرکێ لە هۆڵی ئاهەنگ: بوک و زاوا، خەڵک دەست دەگرن و هەڵدەپەڕن
+//  ناوی هەر کەس لەسەر سەری دەردەکەوێت؛ کەسێک کۆین بنێرێت کامێرا دێتە سەری
 // =====================================================================
-const PT = { d: new Map(), a: 0, raf: 0, heat: .3, combo: 0, comboAt: 0, last: 0, vipT: new Map() };
+const PT = { d: new Map(), a: 0, raf: 0, heat: .2, combo: 0, comboAt: 0, last: 0, vipT: new Map(), camQ: [], cam: { k: 1, tx: 0, ty: 0, id: null, until: 0 } };
 const PT_MAX = 22;
 function ptArena() { return $('pt-arena'); }
 function partyEv(ev, kind, n) {
@@ -2343,12 +2360,11 @@ function partyEv(ev, kind, n) {
   if (isBanned(id, name)) return;
   let d = PT.d.get(id);
   if (!d) {
-    const ar = ptArena();
-    const el = h('div', 'pt-d'); el.style.setProperty('--c', (PT.d.size * 47 + 20) % 360); 
+    const el = h('div', 'pt-d'); el.style.setProperty('--c', (PT.d.size * 47 + 20) % 360);
     const hd = h('div', 'hd'); hd.appendChild(avatarEl({ id, name, avatar: ev.avatar }, 'av')); hd.appendChild(h('i', 'hat'));
-    el.append(hd, h('i', 'hk'), h('div', 'bd'), h('div', 'nm', name), h('div', 'bub'));
-    ar.appendChild(el);
-    d = { id, el, th: Math.random() * 6.28, j: 0, vip: 0, bub: 0, born: performance.now() };
+    el.append(h('div', 'nm', name), hd, h('i', 'hk'), h('div', 'bd'), h('div', 'bub'));
+    ptArena().appendChild(el);
+    d = { id, el, th: Math.random() * 6.28, j: 0, vip: 0, bub: 0, born: performance.now(), x: 0, y: 0 };
     PT.d.set(id, d);
     if (PT.d.size > PT_MAX) { // کۆنترین کەس دەڕوات
       let old = null; PT.d.forEach(x => { if (x !== d && !x.vip && (!old || x.born < old.born)) old = x; });
@@ -2360,24 +2376,31 @@ function partyEv(ev, kind, n) {
     const b = d.el.querySelector('.bub'); b.textContent = String(ev.comment).slice(0, 40); b.classList.add('on');
     clearTimeout(d.bub); d.bub = setTimeout(() => b.classList.remove('on'), 3200); d.j = Math.max(d.j, .7);
   }
-  if (kind === 'l') d.j = 1;
-  if (kind === 'g') { d.vip = 1; d.el.classList.add('vip'); d.j = 1; clearTimeout(PT.vipT.get(id)); PT.vipT.set(id, setTimeout(() => { d.vip = 0; d.el.classList.remove('vip'); }, 25000)); ptFirework(); if (n >= 30) { ptFirework(); ptFirework(); } }
-  if (kind === 's') { ptSparks(10); }
-  PT.heat = Math.min(1, PT.heat + (kind === 'g' ? .25 + Math.min(.4, n / 200) : kind === 'c' ? .07 : kind === 's' ? .1 : .01 * Math.min(n, 10)));
-  const now = performance.now(); PT.combo = (now - PT.comboAt < 5000 ? PT.combo : 0) + (kind === 'l' ? 1 : 1); PT.comboAt = now;
+  if (kind === 'l') { d.j = 1; ptHeart(d); }
+  if (kind === 'g') {
+    d.vip = 1; d.el.classList.add('vip'); d.j = 1; clearTimeout(PT.vipT.get(id));
+    PT.vipT.set(id, setTimeout(() => { d.vip = 0; d.el.classList.remove('vip'); }, 25000));
+    ptConfetti(26 + Math.min(40, n)); ptFirework(); if (n >= 30) { ptFirework(); ptFirework(); }
+    if (PT.cam.id !== id && !PT.camQ.some(q => q.id === id)) PT.camQ.push({ id, dur: Math.min(7000, 3800 + n * 25) }); // کامێرا دێتە سەری
+  }
+  if (kind === 's') ptConfetti(14);
+  PT.heat = Math.min(1, PT.heat + (kind === 'g' ? .3 : kind === 'c' ? .08 : .04));
+  const now = performance.now(); PT.combo = (now - PT.comboAt < 5000 ? PT.combo : 0) + 1; PT.comboAt = now;
   $('pt-cn').textContent = kn(PT.combo); const cb = $('pt-combo'); cb.classList.remove('pop'); void cb.offsetWidth; cb.classList.add('pop');
-  ptSparks(kind === 'g' ? 16 : 5);
 }
-function ptSparks(k) {
-  const ar = ptArena(), r = ar.getBoundingClientRect(), sc = r.width / ar.offsetWidth || 1;
+function ptHeart(d) {
+  const ar = ptArena(), e = h('span', 'pt-hr', '❤️'); e.style.left = d.x + 'px'; e.style.top = (d.y - 60) + 'px'; ar.appendChild(e);
+  e.animate([{ transform: 'translate(-50%,0) scale(.6)', opacity: 1 }, { transform: 'translate(-50%,-70px) scale(1.2)', opacity: 0 }], { duration: 1100, easing: 'ease-out' }).onfinish = () => e.remove();
+}
+function ptConfetti(k) {
+  const w = $('pt-world'), W = w.clientWidth, cols = ['#ffd66b', '#ff7eb6', '#5eead4', '#a78bfa', '#ff5a6e', '#fff'];
   for (let i = 0; i < k; i++) {
-    const sp = h('i', 'pt-sp'); sp.style.left = (48 + Math.random() * 4) + '%'; sp.style.top = '55%'; ar.appendChild(sp);
-    const dx = (Math.random() - .5) * 90, dy = -80 - Math.random() * 120;
-    sp.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(.2)`, opacity: 0 }], { duration: 900 + Math.random() * 700, easing: 'ease-out' }).onfinish = () => sp.remove();
+    const c = h('i', 'pt-cf'); c.style.left = (Math.random() * W) + 'px'; c.style.top = '-20px'; c.style.background = cols[i % cols.length]; w.appendChild(c);
+    c.animate([{ transform: 'translateY(0) rotate(0)', opacity: 1 }, { transform: `translate(${(Math.random() - .5) * 120}px,${w.clientHeight * .9}px) rotate(${Math.random() * 720}deg)`, opacity: .9 }], { duration: 2200 + Math.random() * 1600, easing: 'ease-in', delay: Math.random() * 500 }).onfinish = () => c.remove();
   }
 }
 function ptFirework() {
-  const ar = ptArena(), cx = 15 + Math.random() * 70, cy = 2 + Math.random() * 30, hu = (Math.random() * 360) | 0;
+  const ar = ptArena(), cx = 15 + Math.random() * 70, cy = -10 + Math.random() * 15, hu = (Math.random() * 360) | 0;
   try { SFX.go(); } catch (e) {}
   for (let i = 0; i < 22; i++) {
     const sp = h('i', 'pt-sp'); sp.style.left = cx + '%'; sp.style.top = cy + '%'; sp.style.background = `hsl(${hu + i * 6} 100% 65%)`; sp.style.boxShadow = `0 0 .6rem hsl(${hu} 100% 60%)`; ar.appendChild(sp);
@@ -2388,22 +2411,26 @@ function ptFirework() {
 function ptFrame(t) {
   if (G.phase !== 'party') { PT.raf = 0; return; }
   const dt = Math.min(.05, (t - (PT.last || t)) / 1000); PT.last = t;
-  const ar = ptArena(), W = ar.clientWidth, Hh = ar.clientHeight, cx = W / 2, cy = Hh * .62, rx = W * .36, ry = Hh * .13;
-  PT.heat = Math.max(.22, PT.heat - dt * .03); if (performance.now() - PT.comboAt > 5000 && PT.combo) { PT.combo = 0; $('pt-cn').textContent = '٠'; }
-  PT.a += dt * (.3 + PT.heat * .7);
-  const list = Array.from(PT.d.values()).sort((a, b) => a.born - b.born), n = list.length;
-  const pos = [];
+  const ar = ptArena(), W = ar.clientWidth, Hh = ar.clientHeight, cx = W / 2, cy = Hh * .5, rx = W * .4, ry = Hh * .2, now = performance.now();
+  PT.heat = Math.max(.2, PT.heat - dt * .03); if (now - PT.comboAt > 5000 && PT.combo) { PT.combo = 0; $('pt-cn').textContent = '٠'; }
+  // کامێرا: ئەگەر کەسێک کۆینی ناردبێت نزیکی دەکاتەوە
+  const cam = PT.cam;
+  if (cam.id && (now > cam.until || !PT.d.has(cam.id))) { const o = PT.d.get(cam.id); if (o) o.el.classList.remove('spot'); cam.id = null; }
+  if (!cam.id && PT.camQ.length) { const q = PT.camQ.shift(); if (PT.d.has(q.id)) { cam.id = q.id; cam.until = now + q.dur; PT.d.get(q.id).el.classList.add('spot'); } }
+  PT.a += dt * (.28 + PT.heat * .5) * (cam.id ? .35 : 1);
+  const list = Array.from(PT.d.values()).sort((a, b) => a.born - b.born), n = list.length, pos = [];
   list.forEach((d, i) => {
     d.el.classList.toggle('lead', i === 0 && n > 2);
     const target = PT.a + i * 6.2832 / n; let df = ((target - d.th + 9.4248) % 6.2832) - 3.1416; d.th += df * Math.min(1, dt * 3);
-    const dep = (Math.sin(d.th) + 1) / 2, sc = (.52 + .42 * dep) * (d.vip ? 1.18 : 1);
+    const dep = (Math.sin(d.th) + 1) / 2, big = d.id === cam.id, sc = (.56 + .44 * dep) * (d.vip ? 1.12 : 1) * (big ? 1.15 : 1);
     d.j = Math.max(0, d.j - dt * 1.6); const jump = Math.sin(Math.PI * d.j) * 42 * sc;
-    const x = cx + rx * Math.cos(d.th), y = cy + ry * Math.sin(d.th) - jump;
-    d.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%) scale(${sc.toFixed(3)})`;
-    d.el.style.zIndex = Math.round(dep * 90) + (dep > .5 ? 10 : 0); d.el.style.opacity = (.7 + .3 * dep).toFixed(2);
-    pos.push({ x, y: y - d.el.offsetHeight * sc * .5, z: d.el.style.zIndex, th: d.th });
+    const x = cx + rx * Math.cos(d.th), y = cy + ry * Math.sin(d.th);
+    d.x = x; d.y = y; d.sc = sc;
+    d.el.style.transform = `translate(${x.toFixed(1)}px,${(y - jump).toFixed(1)}px) translate(-50%,-100%) scale(${sc.toFixed(3)})`;
+    d.el.style.zIndex = big ? 300 : Math.round(dep * 90) + (dep > .5 ? 10 : 0); d.el.style.opacity = big ? 1 : (.78 + .22 * dep).toFixed(2);
+    pos.push({ x, y: y - d.el.offsetHeight * sc * .3 - jump, z: d.el.style.zIndex });
   });
-  // دەست گرتن: هێڵێک لە نێوان هەر دوو هەڵپەرکێکارێکی تەنیشت یەکدا
+  // دەست گرتن
   const ch = ar.querySelectorAll('.pt-arm'); for (let k = n > 2 ? n : 0; k < ch.length; k++) ch[k].remove();
   if (n > 2) for (let k = 0; k < n; k++) {
     let el = ar.querySelectorAll('.pt-arm')[k]; if (!el) { el = h('i', 'pt-arm'); ar.appendChild(el); }
@@ -2411,26 +2438,30 @@ function ptFrame(t) {
     el.style.width = len.toFixed(1) + 'px'; el.style.zIndex = Math.max(1, Math.min(+a.z, +b.z));
     el.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px) rotate(${Math.atan2(dy, dx).toFixed(3)}rad)`;
   }
-  const f = $('pt-fire'); f.style.setProperty('--h', PT.heat.toFixed(3)); $('pt-glow').style.setProperty('--h', PT.heat.toFixed(3));
-  $('pt-mf').style.height = Math.round(PT.heat * 100) + '%';
-  if (Math.random() < .08 + PT.heat * .25) ptSparks(1);
+  // جوڵەی کامێرا (نەرم)
+  const w = $('pt-world'), Ws = w.clientWidth, Hs = w.clientHeight, tgt = cam.id ? PT.d.get(cam.id) : null;
+  let k = 1, tx = 0, ty = 0;
+  if (tgt) { k = 2.2; const wx = tgt.x, wy = tgt.y + ar.offsetTop; tx = Ws / 2 - k * wx; ty = Hs * .64 - k * wy; tx = Math.max(Ws * (1 - k), Math.min(0, tx)); ty = Math.max(Hs * (1 - k), Math.min(0, ty)); }
+  const f = Math.min(1, dt * 3.5); cam.k += (k - cam.k) * f; cam.tx += (tx - cam.tx) * f; cam.ty += (ty - cam.ty) * f;
+  w.style.transform = `translate(${cam.tx.toFixed(1)}px,${cam.ty.toFixed(1)}px) scale(${cam.k.toFixed(3)})`;
   PT.raf = requestAnimationFrame(ptFrame);
 }
 function stopParty() {
   cancelAnimationFrame(PT.raf); PT.raf = 0; PT.vipT.forEach(clearTimeout); PT.vipT.clear();
-  PT.d.forEach(d => d.el.remove()); PT.d.clear(); document.querySelectorAll('#pt-arena .pt-arm').forEach(e => e.remove()); PT.combo = 0; PT.heat = .3; $('pt-cn').textContent = '٠';
+  PT.d.forEach(d => d.el.remove()); PT.d.clear(); document.querySelectorAll('#pt-arena .pt-arm').forEach(e => e.remove());
+  PT.combo = 0; PT.heat = .2; PT.camQ = []; PT.cam = { k: 1, tx: 0, ty: 0, id: null, until: 0 }; $('pt-world').style.transform = ''; $('pt-cn').textContent = '٠';
   $('pt-foot').textContent = 'هیچ کەسێک هێشتا نەهاتووە — یەکەمین کەس بە!';
 }
 function openParty() {
   if (G.phase === 'party') { stopParty(); G.phase = 'intro'; showScreen('screen-intro'); playPhaseAudio('intro'); updateHost(); return; }
   if (G.phase === 'print') { stopPrint(); stopConfetti(); }
-  else if (G.phase !== 'intro' && G.phase !== 'final' && !confirm('پێشبڕکێیەک بەردەوامە. دەتەوێت بچیتە سەر هەڵپەرکێی نەورۆز؟')) return;
+  else if (G.phase !== 'intro' && G.phase !== 'final' && !confirm('پێشبڕکێیەک بەردەوامە. دەتەوێت بچیتە سەر شایی هەڵپەرکێ؟')) return;
   stopConfetti(); stopAll(); G.paused = false; $('pause-overlay').classList.remove('on');
   G.phase = 'party'; showScreen('screen-party'); PT.last = 0; PT.raf = requestAnimationFrame(ptFrame); updateHost();
 }
 window.addEventListener('keydown', e => { const t = e.target; if (t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return; if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey) openParty(); });
 (function partyHostBtn() {
-  const b = h('button', 'hb', '🔥 هەڵپەرکێی نەورۆز (N)'); b.style.margin = '.3rem 0'; b.addEventListener('click', () => { toggleHost(false); openParty(); });
+  const b = h('button', 'hb', '💍 شایی هەڵپەرکێ (N)'); b.style.margin = '.3rem 0'; b.addEventListener('click', () => { toggleHost(false); openParty(); });
   const lab = $('h-print3d').parentElement; lab.parentElement.insertBefore(b, lab);
 })();
 
