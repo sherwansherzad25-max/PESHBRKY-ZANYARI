@@ -2566,7 +2566,7 @@ function ptFrame(t) {
   };
   for (let i = 0; i < M; i++) { const d = i < n ? list[i] : null; put(0, d || NP.fill[i - n], i, PT.Rin, Din, PT.th1, d); }
   for (let j = 0; j < 44; j++) put(1, NP.outer[j], j, 7.9, .95 / 7.9, PT.th2, null);
-  rings.forEach(rg => { for (let i = 0; i < rg.length - 1; i++) { const A = rg[i], B = rg[i + 1], a = prj(A.x, 1.02, A.z), b = prj(B.x, 1.02, B.z); if (a && b) items.push({ z: (a.z + b.z) / 2 + .01, draw() { const c = PT.cx; c.strokeStyle = '#ffd66b'; c.lineWidth = a.k * .07; c.lineCap = 'round'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); } }); } });
+  if (false) rings.forEach(rg => { for (let i = 0; i < rg.length - 1; i++) { const A = rg[i], B = rg[i + 1], a = prj(A.x, 1.02, A.z), b = prj(B.x, 1.02, B.z); if (a && b) items.push({ z: (a.z + b.z) / 2 + .01, draw() { const c = PT.cx; c.strokeStyle = '#ffd66b'; c.lineWidth = a.k * .07; c.lineCap = 'round'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); } }); } });
   items.sort((a, b) => b.z - a.z); items.forEach(it => it.draw());
   PT.raf = requestAnimationFrame(ptFrame);
 }
