@@ -1215,7 +1215,7 @@ body,button,input,select{font-family:'Cairo','Vazirmatn',system-ui,sans-serif}
     <div id="pt-fx"></div>
     <div class="pt-head">
       <h2 class="gt pt-title">💍 شایی هەڵپەرکێ</h2>
-      <div class="pt-sub" id="pt-sub">کۆمێنتێک بنووسە و ناوت لەسەر سەرت دەردەکەوێت!</div>
+      <div class="pt-sub" id="pt-sub">کۆمێنتێک بنووسە! بۆ کچ/کور «کچ» یان «کوڕ» بنووسە</div>
     </div>
     <div id="pt-combo"><b id="pt-cn">0</b><span>هەڵپەرکێکار</span></div>
     <div class="pt-foot" id="pt-foot">هیچ کەسێک هێشتا نەهاتووە — یەکەمین کەس بە!</div>
@@ -2292,9 +2292,10 @@ function openPrint() {
 //  بوک و زاوا، خەڵک بە جلی کوردی دەست دەگرن و هەڵدەپەڕن؛ کامێرا بەردەوام دەسوڕێتەوە.
 //  ناوی هەر کەس لەسەر سەری دەردەکەوێت؛ کەسێک کۆین بنێرێت کامێرا دێتە سەری.
 // =====================================================================
-const PT = { d: new Map(), a: 0, raf: 0, heat: .2, combo: 0, comboAt: 0, last: 0, t: 0, yaw: 0, vipT: new Map(), camQ: [],
-  cam: { px: 0, py: 8, pz: 13.5, tx: 0, ty: 1.2, tz: 0 }, gift: { id: null, until: 0 }, cine: { at: 20, until: 0 }, R: 3, npc: null, cv: null, cx: null, W: 540, H: 960, F: 430, CY: .5 };
-const PT_MAX = 22;
+const PT = { d: new Map(), raf: 0, heat: .2, combo: 0, comboAt: 0, last: 0, t: 0, yaw: 0, vipT: new Map(), camQ: [],
+  cam: { px: 0, py: 8, pz: 13.5, tx: 0, ty: 1.2, tz: 0 }, gift: { id: null, until: 0 }, cine: { at: 20, until: 0 }, npc: null, tr: null, cv: null, cx: null, W: 540, H: 960, F: 430, CY: .5,
+  gender: (() => { try { return JSON.parse(localStorage.getItem('ptGender') || '{}'); } catch (e) { return {}; } })() };
+const PT_MAX = 28, PT_SP = 1.45, PT_NPC = 18;
 // گۆرانییەکانی هەڵپەرکێ: audio/halparke_1.mp3 تا halparke_6.mp3 — بە ڕیز یەک لە دوای یەک دەڕۆن و دووبارە دەبنەوە
 const PT_SONG = { a: null, i: 0, on: false, fails: 0, N: 6 };
 function ptSongPlay() {
@@ -2314,13 +2315,31 @@ function ptSong(on) {
   } catch (e) {}
 }
 const PT_SKIN = ['#f2c9a5', '#e8b98f', '#d9a070', '#c98f62'], PT_HAIR = ['#17110f', '#2a1a12', '#3a2416'];
-const PT_MEN = [['#c62828', '#a71d1d'], ['#e0a81c', '#c18a10'], ['#1c1c24', '#121218'], ['#d8c9a8', '#bfae88'], ['#6b4a2f', '#553a25'], ['#2e5d4a', '#214537'], ['#30406e', '#232f55']];
-const PT_WOM = ['#e6b422', '#c0396b', '#2a8f8f', '#7b3fa0', '#d97a1f', '#b3262e'];
+const PT_MEN = [['#c62828', '#8e1c1c', '#1c1c24'], ['#e0a81c', '#a87a10', '#2a1a12'], ['#1c1c24', '#0e0e14', '#c62828'], ['#d8c9a8', '#a8976f', '#3a2416'], ['#6b4a2f', '#4a321e', '#e0a81c'], ['#2e7d5b', '#1f5a41', '#1c1c24'], ['#3a4f8f', '#283a70', '#d8c9a8']];
+const PT_WOM = ['#e6b422', '#c0396b', '#2a8f8f', '#7b3fa0', '#d97a1f', '#b3262e', '#2f6fb3'];
 function ptHash(id) { let x = 0; for (const c of String(id)) x = (x * 31 + c.codePointAt(0)) >>> 0; return x; }
-function ptOutfit(id) {
-  const hs = ptHash(id), f = hs % 2 === 1, sk = PT_SKIN[(hs >> 3) % 4], hr = PT_HAIR[(hs >> 5) % 3];
-  if (f) return { g: 'f', skin: sk, hair: hr, dress: PT_WOM[(hs >> 7) % PT_WOM.length] };
-  const m = PT_MEN[(hs >> 7) % PT_MEN.length]; return { g: 'm', skin: sk, hair: hr, shirt: m[0], pants: m[1], sash: ['#ffd66b', '#c0392b'] };
+const PT_SHC = new Map();
+function ptShade(hex, a) {
+  const key = hex + a; let v = PT_SHC.get(key); if (v) return v; const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255, f = a < 0 ? 0 : 255, q = Math.abs(a);
+  r = Math.round(r + (f - r) * q); g = Math.round(g + (f - g) * q); b = Math.round(b + (f - b) * q); v = '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1); PT_SHC.set(key, v); return v;
+}
+// ناسینەوەی کچ/کور: لە ناوەوە، یان لە کۆمێنتەوە («کچ» / «کور»)
+const PT_FN = ['شینە', 'لانە', 'ڕۆژین', 'بەهار', 'هانا', 'سارا', 'ژیلا', 'شیلان', 'نازدار', 'ئاڤین', 'ڤیان', 'ئەلا', 'ئایە', 'مەریەم', 'فاتیمە', 'زەینەب', 'ئامینە', 'ئەرینا', 'ڕێنا', 'شەیما', 'سەمەر', 'لەیلا', 'ناز', 'هیلین', 'پەروین', 'مینا', 'نەرمین', 'سەرگوڵ', 'shene', 'shina', 'lana', 'rojin', 'bahar', 'sara', 'hana', 'nazdar', 'avin', 'evin', 'viyan', 'layla', 'leila', 'zeynab', 'zainab', 'fatima', 'mariam', 'maryam', 'helin', 'hevi', 'parwin', 'shaima', 'samar', 'nawa', 'rena', 'mina', 'narmin', 'girl', 'queen', 'princess', 'miss', 'kch', 'kizh', 'kich', 'lady', 'hanna', 'ayah', 'nora', 'noor', 'sofia', 'lina', 'dina', 'aya'];
+const PT_MN = ['ئارام', 'ئاسۆ', 'هەڵۆ', 'کاروان', 'ڕێبین', 'ئەوات', 'دەستان', 'حەسەن', 'محەمەد', 'ئەحمەد', 'هاروون', 'هەڵمەت', 'ڕێگار', 'ڕێبوار', 'زیاد', 'کاک', 'میر', 'ئاغا', 'hassan', 'hasan', 'ahmad', 'ahmed', 'muhammad', 'mohammed', 'karwan', 'awat', 'dastan', 'aras', 'rebwar', 'twana', 'dana', 'ari', 'boy', 'king', 'mr', 'kur', 'kor', 'abu', 'mam', 'harun', 'haroon', 'halmat', 'hawre', 'kawa', 'karzan', 'sarkawt', 'muslim', 'aqeel', 'havand', 'karwan_x', 'gardy'];
+function ptGender(name, id) {
+  if (PT.gender[id]) return PT.gender[id];
+  const n = String(name).toLowerCase();
+  if (/(^|[^a-z])(girl|miss|queen|princess|lady|kch|kizh|kich)([^a-z]|$)|کچ|کیژ|خاتوو?ن|👸|👧|🌸|💃/.test(n)) return 'f';
+  if (/(^|[^a-z])(boy|mr|king|kur|kor|abu)([^a-z]|$)|کوڕ|کور|کاک|ئاغا|🤴|👦|🕺/.test(n)) return 'm';
+  if (PT_FN.some(w => n.includes(w))) return 'f';
+  if (PT_MN.some(w => n.includes(w))) return 'm';
+  return ptHash(id) % 2 ? 'f' : 'm';
+}
+function ptOutfit(id, name) {
+  const hs = ptHash(id), sk = PT_SKIN[(hs >>> 3) % 4], hr = PT_HAIR[(hs >>> 5) % 3], g = ptGender(name || id, id);
+  if (g === 'f') return { g, skin: sk, hair: hr, dress: PT_WOM[(hs >>> 7) % PT_WOM.length] };
+  const m = PT_MEN[(hs >>> 7) % PT_MEN.length];
+  return { g, skin: sk, hair: hr, shirt: m[0], pants: m[1], vest: m[2], sash: ['#ffd66b', '#c0392b'], turb: (hs >>> 9) % 2 ? '#c62828' : '#222' };
 }
 // ---------- سێ-ڕەهەند: کامێرا و پرۆژەکشن ----------
 function ptBasis() {
@@ -2338,146 +2357,192 @@ function ptPoly(pts, fill, stroke, lw) {
   if (!ok) return; c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 1; c.stroke(); }
 }
 function ptDisc(cx0, y, cz, r, fill, n) { const a = []; n = n || 40; for (let i = 0; i < n; i++) { const t = i / n * 6.2832; a.push([cx0 + r * Math.cos(t), y, cz + r * Math.sin(t)]); } ptPoly(a, fill); }
+// ---------- ڕێگای هەڵپەرکێ: هێڵێکی پێچاوپێچ (نەک بازنە) ----------
+function ptHeadPos(t) { return [6.8 * Math.sin(.15 * t) + 1.2 * Math.sin(.49 * t), 5.2 * Math.cos(.21 * t) + .9 * Math.sin(.37 * t)]; }
+function ptTrailStep(tr, dtp) {
+  tr.t += dtp; const p = ptHeadPos(tr.t), q = tr.pts[tr.pts.length - 1]; tr.L += Math.hypot(p[0] - q.x, p[1] - q.z); tr.pts.push({ x: p[0], z: p[1], l: tr.L });
+  if (tr.pts.length > 9000) tr.pts.splice(0, 3000);
+}
+function ptTrailAdvance(tr, dist) { let acc = 0; while (acc < dist) { const l0 = tr.L; ptTrailStep(tr, .01); acc += tr.L - l0; } }
+function ptTrailInit() { const p0 = ptHeadPos(-60); PT.tr = { t: -60, L: 0, pts: [{ x: p0[0], z: p0[1], l: 0 }] }; ptTrailAdvance(PT.tr, 120); }
+function ptAtRaw(sd) {
+  const tr = PT.tr, pts = tr.pts, target = tr.L - sd; let lo = 0, hi = pts.length - 1; if (target <= pts[0].l) return { x: pts[0].x, z: pts[0].z };
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (pts[m].l <= target) lo = m; else hi = m; }
+  const a = pts[lo], b = pts[hi], f = (target - a.l) / ((b.l - a.l) || 1); return { x: a.x + (b.x - a.x) * f, z: a.z + (b.z - a.z) * f };
+}
+function ptAt(sd) { const a = ptAtRaw(sd), b = ptAtRaw(sd - .6); let hx = b.x - a.x, hz = b.z - a.z; const l = Math.hypot(hx, hz) || 1; return { x: a.x, z: a.z, hx: hx / l, hz: hz / l }; }
 // ---------- کەسێک بە جلی کوردی ----------
-function ptPerson(x, y, s, o, ph, extra) {
-  const c = PT.cx, st = o.still ? 0 : Math.sin(ph), ex = extra || {};
-  const P = (pts, fill) => { c.beginPath(); pts.forEach((p, i) => { const X = x + p[0] * s, Y = y - p[1] * s; i ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.closePath(); c.fillStyle = fill; c.fill(); };
-  const E = (cx0, cy0, rx, ry, fill) => { c.beginPath(); c.ellipse(x + cx0 * s, y - cy0 * s, rx * s, ry * s, 0, 0, 6.2832); c.fillStyle = fill; c.fill(); };
-  const bob = (o.still ? 0 : Math.abs(st) * .06) + (ex.jump || 0); y -= bob * s;
-  c.save(); c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(x, y + bob * s, .5 * s, .14 * s, 0, 0, 6.2832); c.fill(); c.restore();
-  const sx = o.sit ? 0 : 1;
-  if (o.g === 'f') {
-    const w = o.bride ? .95 : .55, dr = o.dress;
-    if (o.bride) P([[-.3, 1.8], [.3, 1.8], [.62, .05], [-.62, .05]], 'rgba(255,255,255,.35)');
-    P([[-.22, 1.42], [.22, 1.42], [w + .06 * st * sx, .05], [-w + .06 * st * sx, .05]], dr);
-    P([[-w + .06 * st * sx, .05], [w + .06 * st * sx, .05], [w + .04 * st * sx, .16], [-w + .04 * st * sx, .16]], 'rgba(255,214,107,.85)');
-    P([[-.24, 1.46], [.24, 1.46], [.28, 1.12], [-.28, 1.12]], dr);
-    P([[-.12, 1.08], [.12, 1.08], [.14, .98], [-.14, .98]], '#ffd66b');
+function ptPerson(x, y, s, o, ph, ex) {
+  const c = PT.cx, st = o.still ? 0 : Math.sin(ph); ex = ex || {};
+  c.fillStyle = 'rgba(0,0,0,.34)'; c.beginPath(); c.ellipse(x, y, .5 * s, .14 * s, 0, 0, 6.2832); c.fill();
+  y -= ((o.still ? 0 : Math.abs(st) * .07) + (ex.jump || 0)) * s;
+  const lw = Math.max(.7, s * .016), sit = o.sit ? 0 : 1;
+  const P = (pts, fill) => { c.beginPath(); pts.forEach((p, i) => { const X = x + p[0] * s, Y = y - p[1] * s; i ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.closePath(); c.fillStyle = fill; c.fill(); c.strokeStyle = 'rgba(0,0,0,.32)'; c.lineWidth = lw; c.stroke(); };
+  const E = (cx0, cy0, rx, ry, fill, stk) => { c.beginPath(); c.ellipse(x + cx0 * s, y - cy0 * s, rx * s, ry * s, 0, 0, 6.2832); c.fillStyle = fill; c.fill(); if (stk) { c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = lw; c.stroke(); } };
+  const Gd = (x0, x1, col) => { const g = c.createLinearGradient(x + x0 * s, 0, x + x1 * s, 0); g.addColorStop(0, ptShade(col, .25)); g.addColorStop(.55, col); g.addColorStop(1, ptShade(col, -.32)); return g; };
+  const L = (x0, y0, x1, y1, col, w) => { c.beginPath(); c.moveTo(x + x0 * s, y - y0 * s); c.lineTo(x + x1 * s, y - y1 * s); c.strokeStyle = col; c.lineWidth = w * s; c.lineCap = 'round'; c.stroke(); };
+  const male = o.g === 'm', sl = male ? o.shirt : o.dress;
+  // دەست: شوێنی ناوەڕاست
+  const hxL = -.56 - .04 * st, hxR = .56 + .04 * st, hy = 1.02;
+  if (!male) {
+    if (o.bride) P([[-.3, 1.85], [.3, 1.85], [.78, .03], [-.78, .03]], 'rgba(255,255,255,.3)');
+    P([[-.2, 1.6], [.2, 1.6], [.2, 1.85], [-.2, 1.85]], o.hair); // قژی پشتەوە
+    P([[-.26, 1.3], [.26, 1.3], [(o.bride ? .8 : .64) + .07 * st * sit, .05], [-(o.bride ? .8 : .64) + .07 * st * sit, .05]], Gd(-.7, .7, o.dress));
+    P([[.02, 1.3], [.26, 1.3], [(o.bride ? .8 : .64) + .07 * st * sit, .05], [.3, .05]], ptShade(o.dress, -.18));
+    const hw = (o.bride ? .8 : .64);
+    P([[-hw + .07 * st * sit, .05], [hw + .07 * st * sit, .05], [hw + .05 * st * sit, .2], [-hw + .05 * st * sit, .2]], '#f4cf6a');
+    for (let k = -3; k <= 3; k++) E(k * .17 + .07 * st * sit, .29 + Math.abs(k) * .004, .025, .025, '#ffe08a');
+    P([[-.24, 1.54], [.24, 1.54], [.26, 1.22], [-.26, 1.22]], Gd(-.3, .3, ptShade(o.dress, .08)));
+    P([[-.28, 1.24], [.28, 1.24], [.28, 1.1], [-.28, 1.1]], '#f4cf6a');
   } else {
-    const L = (dx0, lf) => { P([[dx0 - .14, 1.02], [dx0 + .14, 1.02], [dx0 + .13 + lf.dx * .3, .12 + lf.l], [dx0 - .13 + lf.dx * .3, .12 + lf.l]], o.pants); E(dx0 + lf.dx * .3, .06 + lf.l, .13, .06, o.groom ? '#111' : '#efe6d0'); };
-    if (!o.sit) { L(-.15, { dx: .1 * st, l: Math.max(0, st) * .1 }); L(.15, { dx: -.1 * st, l: Math.max(0, -st) * .1 }); }
-    P([[-.3, 1.52], [.3, 1.52], [.27, 1.04], [-.27, 1.04]], o.shirt);
-    if (o.groom) { P([[-.07, 1.52], [.07, 1.52], [0, 1.15]], '#fff'); E(.17, 1.34, .05, .05, '#d8132c'); E(0, 1.5, .08, .04, '#111'); }
-    else { P([[-.31, 1.14], [.31, 1.14], [.31, .94], [-.31, .94]], o.sash[0]); P([[-.31, 1.04], [.31, 1.04], [.31, .97], [-.31, .97]], o.sash[1]); P([[-.1, 1.5], [.1, 1.5], [.02, 1.3]], 'rgba(0,0,0,.25)'); }
+    const lg = (d0, lf) => { P([[d0 - .17, 1.0], [d0 + .17, 1.0], [d0 + .11 + lf.dx * .3, .16 + lf.l], [d0 - .09 + lf.dx * .3, .16 + lf.l]], Gd(d0 - .2, d0 + .2, o.pants)); P([[d0 - .1 + lf.dx * .3, .21 + lf.l], [d0 + .11 + lf.dx * .3, .21 + lf.l], [d0 + .1 + lf.dx * .3, .14 + lf.l], [d0 - .09 + lf.dx * .3, .14 + lf.l]], ptShade(o.pants, -.4)); E(d0 + lf.dx * .3 + .04, .07 + lf.l, .15, .065, o.groom ? '#0b0b0b' : '#f3ead6', true); };
+    if (sit) { lg(-.17, { dx: .1 * st, l: Math.max(0, st) * .1 }); lg(.17, { dx: -.1 * st, l: Math.max(0, -st) * .1 }); P([[-.36, 1.04], [.36, 1.04], [.26, .62], [0, .5], [-.26, .62]], Gd(-.36, .36, o.pants)); L(-.12, .95, -.1, .62, 'rgba(0,0,0,.25)', .018); L(.12, .95, .1, .62, 'rgba(0,0,0,.25)', .018); }
+    P([[-.3, 1.54], [.3, 1.54], [.28, 1.06], [-.28, 1.06]], Gd(-.3, .3, o.shirt));
+    if (o.groom) { P([[-.09, 1.54], [.09, 1.54], [0, 1.15]], '#fff'); E(0, 1.5, .08, .04, '#111'); E(.17, 1.36, .05, .05, '#d8132c'); }
+    else {
+      P([[-.3, 1.54], [-.07, 1.54], [-.1, 1.06], [-.28, 1.06]], Gd(-.3, -.07, o.vest)); P([[.07, 1.54], [.3, 1.54], [.28, 1.06], [.1, 1.06]], Gd(.07, .3, o.vest));
+      L(-.07, 1.54, -.1, 1.08, '#ffd66b', .018); L(.07, 1.54, .1, 1.08, '#ffd66b', .018);
+      P([[-.32, 1.17], [.32, 1.17], [.32, .93], [-.32, .93]], o.sash[0]); for (let k = -3; k <= 3; k++) P([[k * .09 - .02, 1.17], [k * .09 + .04, 1.17], [k * .09 + .06, .93], [k * .09, .93]], o.sash[1]);
+      P([[.2, .95], [.36, .95], [.44, .58], [.28, .6]], o.sash[0]); L(.3, .6, .29, .5, '#ffd66b', .02); L(.36, .59, .37, .49, '#ffd66b', .02); L(.42, .58, .44, .48, '#ffd66b', .02);
+    }
   }
-  // دەستەکان
-  const sl = o.g === 'f' ? o.dress : o.shirt; c.lineCap = 'round'; c.strokeStyle = sl; c.lineWidth = .12 * s;
-  const arm = (side, hx, hy) => { c.beginPath(); c.moveTo(x + side * .3 * s, y - 1.46 * s); c.lineTo(x + hx * s, y - hy * s); c.stroke(); E(hx, hy, .05, .05, o.skin); };
-  if (ex.lead) { arm(1, .5, 2.0); arm(-1, -.5, 1.02); } else { arm(1, .52 + .05 * st, 1.02); arm(-1, -.52 - .05 * st, 1.02); }
-  if (ex.lead) { const wv = Math.sin(PT.t * 9) * .18; c.save(); c.translate(x + .5 * s, y - 2.02 * s); c.rotate(wv * 1.6); c.fillStyle = '#e74c3c'; c.fillRect(-.02 * s, -.3 * s, .14 * s, .3 * s); c.fillStyle = '#fff'; c.fillRect(.12 * s, -.3 * s, .12 * s, .3 * s); c.fillStyle = '#2ecc71'; c.fillRect(.24 * s, -.3 * s, .12 * s, .3 * s); c.restore(); }
+  // ئەستووری قۆڵەکان: قۆڵی پان بۆ جلی کوردی
+  const arm = (side, hx, hyy) => {
+    const sx0 = side * .3, sy0 = 1.47, wd = male ? .2 : .17;
+    P([[sx0, sy0 + .08], [sx0, sy0 - .08], [hx, hyy - wd * .6], [hx + (side > 0 ? .02 : -.02), hyy + wd * .6]], male ? Gd(-.3, .3, o.shirt) : ptShade(o.dress, .12));
+    if (!male) P([[hx - .13, hyy - .04], [hx + .13, hyy - .04], [hx + .07, hyy - .6], [hx - .07, hyy - .56]], 'rgba(255,255,255,.18)');
+    E(hx + side * .03, hyy - .02, .05, .055, o.skin, true);
+  };
+  if (ex.lead) { arm(1, .5, 2.0); arm(-1, hxL, hy); } else { arm(1, hxR, hy); arm(-1, hxL, hy); }
+  if (ex.lead) { const wv = Math.sin(PT.t * 9) * .2; c.save(); c.translate(x + .52 * s, y - 2.05 * s); c.rotate(wv * 1.5); c.fillStyle = '#e74c3c'; c.fillRect(-.03 * s, -.34 * s, .15 * s, .34 * s); c.fillStyle = '#fff'; c.fillRect(.12 * s, -.34 * s, .13 * s, .34 * s); c.fillStyle = '#2ecc71'; c.fillRect(.25 * s, -.34 * s, .13 * s, .34 * s); c.restore(); }
+  // مل
+  E(0, 1.56, .06, .08, ptShade(o.skin, -.12));
   // سەر
-  if (o.g === 'f') P([[-.17, 1.68], [.17, 1.68], [.2, 1.15], [-.2, 1.15]], o.hair);
-  E(0, 1.66, .15, .17, o.skin);
-  if (o.g === 'f') { c.beginPath(); c.arc(x, y - 1.7 * s, .17 * s, 3.3, 6.1); c.strokeStyle = o.hair; c.lineWidth = .08 * s; c.stroke(); P([[-.16, 1.79], [.16, 1.79], [.16, 1.74], [-.16, 1.74]], '#ffd66b'); if (o.bride) P([[-.2, 1.86], [.2, 1.86], [.28, 1.8], [-.28, 1.8]], '#fff'); }
-  else { c.beginPath(); c.arc(x, y - 1.71 * s, .16 * s, 3.2, 6.2); c.fillStyle = o.hair; c.fill(); E(0, 1.58, .08, .028, o.hair); }
-  c.fillStyle = '#222'; c.fillRect(x - .07 * s, y - 1.69 * s, .025 * s, .03 * s); c.fillRect(x + .045 * s, y - 1.69 * s, .025 * s, .03 * s);
+  if (!male) { c.beginPath(); c.arc(x, y - 1.71 * s, .2 * s, 2.9, 6.5); c.fillStyle = o.hair; c.fill(); }
+  const hg = c.createRadialGradient(x - .04 * s, y - 1.74 * s, .02 * s, x, y - 1.7 * s, .2 * s); hg.addColorStop(0, ptShade(o.skin, .3)); hg.addColorStop(1, o.skin);
+  c.beginPath(); c.ellipse(x, y - 1.7 * s, .165 * s, .19 * s, 0, 0, 6.2832); c.fillStyle = hg; c.fill(); c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = lw; c.stroke();
+  E(-.165, 1.68, .025, .04, o.skin, true); E(.165, 1.68, .025, .04, o.skin, true);
+  E(-.06, 1.72, .036, .022, '#fff'); E(.06, 1.72, .036, .022, '#fff'); E(-.06 + .005 * st, 1.72, .018, .02, '#2a1a12'); E(.06 + .005 * st, 1.72, .018, .02, '#2a1a12');
+  c.strokeStyle = o.hair; c.lineWidth = Math.max(1, s * .022); c.lineCap = 'round'; c.beginPath(); c.moveTo(x - .1 * s, y - 1.78 * s); c.lineTo(x - .03 * s, y - 1.79 * s); c.moveTo(x + .03 * s, y - 1.79 * s); c.lineTo(x + .1 * s, y - 1.78 * s); c.stroke();
+  c.strokeStyle = 'rgba(0,0,0,.3)'; c.lineWidth = lw; c.beginPath(); c.moveTo(x, y - 1.72 * s); c.lineTo(x - .012 * s, y - 1.66 * s); c.stroke();
+  c.beginPath(); c.arc(x, y - 1.63 * s, .05 * s, .25, 2.9); c.strokeStyle = male ? '#6a2a1a' : '#c2264a'; c.lineWidth = Math.max(1, s * .02); c.stroke();
+  if (male) {
+    c.fillStyle = o.hair; c.beginPath(); c.ellipse(x - .045 * s, y - 1.655 * s, .055 * s, .022 * s, .25, 0, 6.2832); c.ellipse(x + .045 * s, y - 1.655 * s, .055 * s, .022 * s, -.25, 0, 6.2832); c.fill();
+    if (o.groom) { c.beginPath(); c.arc(x, y - 1.74 * s, .17 * s, 3.3, 6.1); c.fill(); }
+    else { // جامانە
+      c.save(); c.beginPath(); c.ellipse(x, y - 1.89 * s, .22 * s, .13 * s, 0, 0, 6.2832); c.fillStyle = '#f5f0e6'; c.fill(); c.clip();
+      c.fillStyle = o.turb; for (let k = -3; k <= 3; k++) { c.beginPath(); c.moveTo(x + (k * .09 - .03) * s, y - 2.05 * s); c.lineTo(x + (k * .09 + .03) * s, y - 2.05 * s); c.lineTo(x + (k * .09 + .13) * s, y - 1.76 * s); c.lineTo(x + (k * .09 + .07) * s, y - 1.76 * s); c.fill(); }
+      c.restore(); c.beginPath(); c.ellipse(x, y - 1.89 * s, .22 * s, .13 * s, 0, 0, 6.2832); c.strokeStyle = 'rgba(0,0,0,.4)'; c.lineWidth = lw; c.stroke();
+      for (let k = 0; k < 4; k++) L(.2 + k * .015, 1.84, .26 + k * .02, 1.6, o.turb, .018);
+    }
+  } else {
+    c.beginPath(); c.arc(x, y - 1.74 * s, .18 * s, 3.2, 6.2); c.fillStyle = o.hair; c.fill();
+    L(-.18, 1.74, -.2, 1.15, o.hair, .07); L(.18, 1.74, .2, 1.15, o.hair, .07);
+    E(-.085, 1.6, .03, .02, 'rgba(255,105,140,.35)'); E(.085, 1.6, .03, .02, 'rgba(255,105,140,.35)');
+    c.beginPath(); c.arc(x, y - 1.83 * s, .16 * s, 3.25, 6.15); c.strokeStyle = '#f4cf6a'; c.lineWidth = Math.max(1.5, s * .035); c.stroke();
+    for (let k = -2; k <= 2; k++) E(k * .06, 1.85 - Math.abs(k) * .012, .016, .02, '#ffe08a');
+    c.beginPath(); c.arc(x, y - 1.5 * s, .1 * s, .3, 2.85); c.strokeStyle = '#f4cf6a'; c.lineWidth = Math.max(1, s * .02); c.stroke();
+    if (o.bride) { P([[-.2, 1.98], [.2, 1.98], [.13, 1.86], [-.13, 1.86]], '#f7e08a'); }
+  }
 }
 function ptTag(d, head, k) {
-  const c = PT.cx, fs = Math.max(10, Math.min(22, k * .34)), now = performance.now();
+  const c = PT.cx, fs = Math.max(12, Math.min(26, k * .4)), now = performance.now();
   c.font = '800 ' + fs + 'px Cairo,Vazirmatn,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-  const nm = d.name, tw = Math.min(c.measureText(nm).width, 150), bw = tw + fs * 1.3, bh = fs * 1.5, bx = head.x - bw / 2, by = head.y - bh - fs * .5;
-  c.fillStyle = d.vip ? '#ffd66b' : 'rgba(20,4,8,.82)'; c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 1;
+  const hasImg = d.img && d.img.complete && d.img.naturalWidth, nm = d.name, tw = Math.min(c.measureText(nm).width, 170), bh = fs * 1.6, bw = tw + bh * (hasImg ? 1.2 : .8), bx = head.x - bw / 2, by = head.y - bh - fs * .4;
+  c.fillStyle = d.vip ? '#ffd66b' : 'rgba(20,4,8,.86)'; c.strokeStyle = d.vip ? '#fff' : (d.o.g === 'f' ? '#ff9ec4' : '#8ecbff'); c.lineWidth = 1.6;
   c.beginPath(); c.roundRect(bx, by, bw, bh, bh / 2); c.fill(); c.stroke();
-  if (d.img && d.img.complete && d.img.naturalWidth) { c.save(); c.beginPath(); c.arc(bx + bh / 2, by + bh / 2, bh / 2 - 2, 0, 6.2832); c.clip(); c.drawImage(d.img, bx + 2, by + 2, bh - 4, bh - 4); c.restore(); }
-  c.fillStyle = d.vip ? '#3a1f00' : '#fff'; c.fillText(nm, head.x + (d.img && d.img.naturalWidth ? bh * .35 : 0), by + bh / 2 + 1, 150);
-  if (d.vip) { c.font = (fs * 1.5) + 'px sans-serif'; c.fillText('👑', head.x, by - fs * .4); }
+  if (hasImg) { c.save(); c.beginPath(); c.arc(bx + bh / 2, by + bh / 2, bh / 2 - 2, 0, 6.2832); c.clip(); c.drawImage(d.img, bx + 2, by + 2, bh - 4, bh - 4); c.restore(); }
+  c.fillStyle = d.vip ? '#3a1f00' : '#fff'; c.fillText(nm, head.x + (hasImg ? bh * .45 : 0), by + bh / 2 + 1, 170);
+  if (d.vip) { c.font = (fs * 1.6) + 'px sans-serif'; c.fillText('👑', head.x, by - fs * .5); }
   if (d.bubText && now < d.bubUntil) {
-    c.font = '800 ' + (fs * .9) + 'px Cairo,Vazirmatn,sans-serif'; const w = Math.min(c.measureText(d.bubText).width, 130) + fs, h2 = fs * 1.5, yy = by - h2 - fs * (d.vip ? 1.5 : .3);
-    c.fillStyle = '#fff'; c.beginPath(); c.roundRect(head.x - w / 2, yy, w, h2, h2 / 2); c.fill(); c.fillStyle = '#22093d'; c.fillText(d.bubText, head.x, yy + h2 / 2 + 1, 130);
+    c.font = '800 ' + (fs * .95) + 'px Cairo,Vazirmatn,sans-serif'; const w = Math.min(c.measureText(d.bubText).width, 150) + fs * 1.1, h2 = fs * 1.6, yy = by - h2 - fs * (d.vip ? 1.6 : .3);
+    c.fillStyle = '#fff'; c.beginPath(); c.roundRect(head.x - w / 2, yy, w, h2, h2 / 2); c.fill(); c.fillStyle = '#22093d'; c.fillText(d.bubText, head.x, yy + h2 / 2 + 1, 150);
   }
 }
 // ---------- هۆڵ ----------
-function ptHall(t) {
+function ptHall() {
   const c = PT.cx, W = PT.W, H = PT.H;
   c.fillStyle = '#12040a'; c.fillRect(0, 0, W, H);
   ptDisc(0, 0, 0, 17.4, '#4c6a8e', 72); ptDisc(0, 0, 0, 13.5, '#587899', 72);
-  // دیوار: پەردەی سوور
   const N = 96, RW = 17.2;
   for (let i = 0; i < N; i++) {
     const a0 = i / N * 6.2832, a1 = (i + 1) / N * 6.2832, x0 = RW * Math.sin(a0), z0 = RW * Math.cos(a0), x1 = RW * Math.sin(a1), z1 = RW * Math.cos(a1);
     ptPoly([[x0, 0, z0], [x1, 0, z1], [x1, 8.5, z1], [x0, 8.5, z0]], i % 3 === 0 ? '#5a0d18' : i % 3 === 1 ? '#7d1524' : '#6a1120');
     ptPoly([[x0, 7.6, z0], [x1, 7.6, z1], [x1, 8.5, z1], [x0, 8.5, z0]], '#d4a23c');
   }
-  // ئاڵای کوردستان
   for (let f = 0; f < 6; f++) {
     const a = (f / 6 + .08) * 6.2832, x = 17 * Math.sin(a), z = 17 * Math.cos(a), tx = Math.cos(a), tz = -Math.sin(a), w = 1.6, h = 1.05;
     const P3 = (u, v) => [x + tx * u, 6.6 + v, z + tz * u];
     ptPoly([P3(-w / 2, h), P3(w / 2, h), P3(w / 2, h / 3), P3(-w / 2, h / 3)], '#d9202e'); ptPoly([P3(-w / 2, h / 3), P3(w / 2, h / 3), P3(w / 2, -h / 3), P3(-w / 2, -h / 3)], '#fff'); ptPoly([P3(-w / 2, -h / 3), P3(w / 2, -h / 3), P3(w / 2, -h), P3(-w / 2, -h)], '#1e9e4a');
     const q = prj(x, 6.6, z); if (q) { c.beginPath(); c.arc(q.x, q.y, .22 * q.k, 0, 6.2832); c.fillStyle = '#ffd21f'; c.fill(); }
   }
-  // قالیچەی گەورە
   ptDisc(0, 0, 0, 9.1, '#d4a23c', 72); ptDisc(0, 0, 0, 8.8, '#7a1220', 72); ptDisc(0, 0, 0, 7.1, '#1b2c57', 72); ptDisc(0, 0, 0, 6.8, '#9b1c2a', 72);
   for (let i = 0; i < 28; i++) { const a = i / 28 * 6.2832, r = 7.95, ca = Math.cos(a), sa = Math.sin(a); ptPoly([[(r + .55) * ca, 0, (r + .55) * sa], [r * ca - .3 * sa, 0, r * sa + .3 * ca], [(r - .55) * ca, 0, (r - .55) * sa], [r * ca + .3 * sa, 0, r * sa - .3 * ca]], '#e9c15a'); }
   for (let i = 0; i < 16; i++) { const a = i / 16 * 6.2832 + (i % 2 ? .05 : 0), big = i % 2 === 0, r1 = big ? 5.2 : 3.6; ptPoly([[0, 0, 0], [1.2 * Math.cos(a - .32), 0, 1.2 * Math.sin(a - .32)], [r1 * Math.cos(a), 0, r1 * Math.sin(a)], [1.2 * Math.cos(a + .32), 0, 1.2 * Math.sin(a + .32)]], big ? '#2d6a4a' : '#e9d9a8'); }
   ptDisc(0, 0, 0, 1.3, '#e0a82a', 32); ptDisc(0, 0, 0, .8, '#1b2c57', 24);
 }
-function ptTable(ang, R, sc) {
+function ptTable(ang, R) {
   const x = R * Math.sin(ang), z = R * Math.cos(ang), q = prj(x, .8, z); if (!q) return null;
   return { z: q.z, draw() {
     ptDisc(x, .78, z, 1.05, '#f4ecd8', 20); ptDisc(x, .8, z, .5, '#c0392b', 14);
-    for (let g = 0; g < 4; g++) { const ga = ang + .5 + g * 1.57, gx = x + 1.45 * Math.sin(ga), gz = z + 1.45 * Math.cos(ga), p = prj(gx, 0, gz); if (p) ptPerson(p.x, p.y, p.k * .88, ptOutfit('t' + Math.round(ang * 10) + g), 0, { }); }
+    for (let g = 0; g < 4; g++) { const ga = ang + .5 + g * 1.57, gx = x + 1.45 * Math.sin(ga), gz = z + 1.45 * Math.cos(ga), p = prj(gx, 0, gz); if (p) { const o = ptOutfit('t' + Math.round(ang * 10) + g); o.still = true; ptPerson(p.x, p.y, p.k * .88, o, 0, {}); } }
   } };
 }
 function ptStage() {
   const sz = -13.4; return [{ z: prj(0, 2, sz - 2.6) ? prj(0, 2, sz - 2.6).z + 5 : 99, draw() {
-    // دەروازەی زێڕین
     const az = sz - 3; const A = [[-4.2, 0, az], [-4.2, 4.6, az]]; for (let i = 0; i <= 24; i++) { const t = Math.PI - i / 24 * Math.PI; A.push([4.2 * Math.cos(t), 4.6 + 4.2 * Math.sin(t), az]); } A.push([4.2, 0, az]);
     ptPoly(A, '#c9973a'); const B = A.map(p => [p[0] * .86, p[1] * .9 + .4, p[2] + .05]); ptPoly(B, '#f6df9c');
     ptPoly([[-3, 0, az + .05], [3, 0, az + .05], [3, 2.2, az + .05], [-3, 2.2, az + .05]], '#e9d6a6');
-    // دۆشەک و تەخت
     ptDisc(0, .28, sz, 3.2, '#b98634', 40); ptDisc(0, .3, sz, 2.9, '#7a1220', 40);
   } }, (() => { const q = prj(0, 0, sz); if (!q) return null; return { z: q.z, draw() {
     const p = prj(0, .3, sz); if (!p) return; const s = p.k * 1.15;
     ptPerson(p.x - 1.0 * p.k, p.y, s, { g: 'f', bride: true, skin: '#f2c9a5', hair: '#2a1a12', dress: '#fbfbff', still: true }, 0, {});
-    ptPerson(p.x + 1.0 * p.k, p.y, s, { g: 'm', groom: true, skin: '#e8b98f', hair: '#17110f', shirt: '#14141c', pants: '#14141c', sash: ['#111', '#111'], still: true }, 0, {});
+    ptPerson(p.x + 1.0 * p.k, p.y, s, { g: 'm', groom: true, skin: '#e8b98f', hair: '#17110f', shirt: '#14141c', pants: '#14141c', vest: '#14141c', sash: ['#111', '#111'], turb: '#111', still: true }, 0, {});
   } }; })()].filter(Boolean);
 }
 function ptNpcs() {
-  if (!PT.npc) { PT.npc = []; for (let i = 0; i < 26; i++) { const id = 'npc' + i, o = ptOutfit(id); o.npc = true; PT.npc.push({ o, th: i / 26 * 6.2832 }); } }
+  if (!PT.npc) { PT.npc = []; for (let i = 0; i < PT_NPC; i++) PT.npc.push({ o: ptOutfit('npc' + i * 7, ''), s: i * PT_SP + 30 }); }
   return PT.npc;
 }
-// ---------- هەر فەرمێک: فریم ----------
+// ---------- فریم ----------
 function ptFrame(t) {
   if (G.phase !== 'party') { PT.raf = 0; return; }
   const dt = Math.min(.05, (t - (PT.last || t)) / 1000); PT.last = t; PT.t += dt; const now = performance.now(), ct = PT.cam, g = PT.gift;
   if (PT_SONG.a) PT_SONG.a.volume = clamp(G.mute ? 0 : G.vol.music, 0, 1);
   PT.heat = Math.max(.2, PT.heat - dt * .03); if (now - PT.comboAt > 5000 && PT.combo) { PT.combo = 0; $('pt-cn').textContent = '٠'; }
-  // ڕیز و کامێرا
   if (g.id && (now > g.until || !PT.d.has(g.id))) g.id = null;
   if (!g.id && PT.camQ.length) { const q = PT.camQ.shift(); if (PT.d.has(q.id)) { g.id = q.id; g.until = now + q.dur; } }
   const list = Array.from(PT.d.values()).sort((a, b) => a.born - b.born), n = list.length;
-  PT.a += dt * (.26 + PT.heat * .35) * (g.id ? .3 : 1);
-  const Rt = Math.max(2.6, Math.min(5.4, 1.3 + n * .2)); PT.R += (Rt - PT.R) * Math.min(1, dt * 2);
+  ptTrailAdvance(PT.tr, dt * (1.0 + PT.heat * .5) * (g.id ? .35 : 1));
   PT.yaw += dt * .1; let goal;
-  if (g.id) { const d = PT.d.get(g.id), px = d.wx || 0, pz = d.wz || 0, l = Math.hypot(px, pz) || 1; goal = { px: px - px / l * 5.4, py: 1.9, pz: pz - pz / l * 5.4, tx: px, ty: 1.35, tz: pz }; }
+  if (g.id) { const d = PT.d.get(g.id); goal = { px: d.wx + d.hx * 4.6 + d.hz * 1.2, py: 1.9, pz: d.wz + d.hz * 4.6 - d.hx * 1.2, tx: d.wx, ty: 1.35, tz: d.wz }; }
   else if (PT.t > PT.cine.at && PT.t < PT.cine.at + 5) goal = { px: 1.2, py: 1.9, pz: -7.6, tx: 0, ty: 1.3, tz: -13.4 };
   else { if (PT.t >= PT.cine.at + 5) PT.cine.at = PT.t + 22 + Math.random() * 10; goal = { px: 13.4 * Math.sin(PT.yaw), py: 6.6 + Math.sin(PT.t * .35) * .9, pz: 13.4 * Math.cos(PT.yaw), tx: 0, ty: 1.3, tz: 0 }; }
   const f = Math.min(1, dt * (g.id ? 2.6 : 1.6)); for (const k in goal) ct[k] += (goal[k] - ct[k]) * f;
-  ptBasis();
-  const cv = PT.cv, dpr = PT.dpr; PT.cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ptHall(PT.t);
-  const items = [], ph = PT.t * 3.4;
+  ptBasis(); PT.cx.setTransform(PT.dpr, 0, 0, PT.dpr, 0, 0);
+  ptHall();
+  const items = [], ph = PT.t * 3.4, line = [];
   for (let i = 0; i < 11; i++) { const a = (i + .5) / 11 * 6.2832 + .4; if (Math.abs(Math.sin(a / 2)) < .08) continue; const it = ptTable(a, 12.4); if (it) items.push(it); }
   ptStage().forEach(x => items.push(x));
   for (let i = 0; i < 3; i++) { const a = i * 2.094 + .5, q = prj(6 * Math.sin(a), 8, 6 * Math.cos(a)); if (q) items.push({ z: q.z, draw() { const gr = PT.cx.createRadialGradient(q.x, q.y, 0, q.x, q.y, q.k * 1.6); gr.addColorStop(0, 'rgba(255,240,180,1)'); gr.addColorStop(.3, 'rgba(255,214,110,.5)'); gr.addColorStop(1, 'rgba(255,200,90,0)'); PT.cx.fillStyle = gr; PT.cx.beginPath(); PT.cx.arc(q.x, q.y, q.k * 1.6, 0, 6.2832); PT.cx.fill(); } }); }
-  // دەرەوەی ڕیز: ئەوانەی بەردەوام هەڵدەپەڕن (بێ ناو)
-  const np = ptNpcs(), npw = []; const spin = PT.a * -.7;
-  np.forEach((m, i) => { const a = m.th + spin, x = 7.4 * Math.cos(a), z = 7.4 * Math.sin(a), q = prj(x, 0, z); npw.push({ x, z }); if (q) items.push({ z: q.z, draw() { ptPerson(q.x, q.y, q.k, m.o, ph + i * 0, { }); } }); });
-  for (let i = 0; i < np.length; i++) { const A = npw[i], B = npw[(i + 1) % np.length], a = prj(A.x, 1.0, A.z), b = prj(B.x, 1.0, B.z); if (a && b) items.push({ z: (a.z + b.z) / 2 + .01, draw() { const c = PT.cx; c.strokeStyle = '#e9c9a0'; c.lineWidth = a.k * .09; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); } }); }
-  // ڕیزی بینەران
-  const pts = [];
-  list.forEach((d, i) => {
-    const target = PT.a + i * 6.2832 / n; let df = ((target - d.th + 9.4248) % 6.2832) - 3.1416; d.th += df * Math.min(1, dt * 3);
-    d.wx = PT.R * Math.cos(d.th); d.wz = PT.R * Math.sin(d.th); d.j = Math.max(0, d.j - dt * 1.6);
-    const q = prj(d.wx, 0, d.wz); pts.push(q ? { x: d.wx, z: d.wz } : null);
-    if (!q) return; d.sx = q.x; d.sy = q.y; const jump = Math.sin(Math.PI * d.j) * .7;
+  // هێڵی هەڵپەرکێ: بینەران لە پێشەوە، پاشان کەسانی ڕازاوە (بێ ناو)؛ دوایین کەس دەستی ئازادە (داخراو نییە)
+  const npc = ptNpcs();
+  list.forEach((d, i) => { const ts = i * PT_SP; d.s += (ts - d.s) * Math.min(1, dt * 3); line.push({ s: d.s, d, i }); });
+  npc.forEach((m, j) => { const ts = (n + j) * PT_SP; m.s += (ts - m.s) * Math.min(1, dt * 3); line.push({ s: m.s, m, i: n + j }); });
+  const pos = [];
+  line.forEach(e => {
+    const pt = ptAt(e.s), q = prj(pt.x, 0, pt.z); pos.push(pt);
+    if (e.d) { e.d.wx = pt.x; e.d.wz = pt.z; e.d.hx = pt.hx; e.d.hz = pt.hz; e.d.j = Math.max(0, e.d.j - dt * 1.6); }
+    if (!q) { pt.q = null; return; } pt.q = q;
+    const d = e.d, o = d ? d.o : e.m.o, jump = d ? Math.sin(Math.PI * d.j) * .7 : 0;
+    if (d) { d.sx = q.x; d.sy = q.y; }
     items.push({ z: q.z, draw() {
-      if (d.id === g.id) { const c = PT.cx, gr = c.createRadialGradient(q.x, q.y, 0, q.x, q.y, q.k * 1.7); gr.addColorStop(0, 'rgba(255,225,130,.95)'); gr.addColorStop(1, 'rgba(255,200,80,0)'); c.fillStyle = gr; c.beginPath(); c.ellipse(q.x, q.y, q.k * 1.7, q.k * .6, 0, 0, 6.2832); c.fill(); }
-      ptPerson(q.x, q.y, q.k, d.o, ph, { jump, lead: i === 0 && n > 2 });
+      if (d && d.id === g.id) { const c = PT.cx, gr = c.createRadialGradient(q.x, q.y, 0, q.x, q.y, q.k * 1.7); gr.addColorStop(0, 'rgba(255,225,130,.95)'); gr.addColorStop(1, 'rgba(255,200,80,0)'); c.fillStyle = gr; c.beginPath(); c.ellipse(q.x, q.y, q.k * 1.7, q.k * .6, 0, 0, 6.2832); c.fill(); }
+      ptPerson(q.x, q.y, q.k, o, ph, { jump, lead: e.i === 0 });
     } });
-    const hq = prj(d.wx, 1.98 + jump, d.wz); if (hq) items.push({ z: q.z - .3, draw() { ptTag(d, hq, q.k); } });
+    if (d) { const hq = prj(pt.x, 2.0 + jump + (e.i % 2) * .45, pt.z); if (hq) items.push({ z: q.z - .3, draw() { ptTag(d, hq, q.k); } }); }
   });
-  if (n > 2) for (let i = 0; i < n; i++) { const A = pts[i], B = pts[(i + 1) % n]; if (!A || !B) continue; const a = prj(A.x, 1.02, A.z), b = prj(B.x, 1.02, B.z); if (a && b) items.push({ z: (a.z + b.z) / 2 + .01, draw() { const c = PT.cx; c.strokeStyle = '#ffd66b'; c.lineWidth = a.k * .07; c.lineCap = 'round'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); } }); }
+  for (let i = 0; i < pos.length - 1; i++) { const A = pos[i], B = pos[i + 1], a = prj(A.x, 1.02, A.z), b = prj(B.x, 1.02, B.z); if (a && b) items.push({ z: (a.z + b.z) / 2 + .01, draw() { const c = PT.cx; c.strokeStyle = '#ffd66b'; c.lineWidth = a.k * .07; c.lineCap = 'round'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); } }); }
   items.sort((a, b) => b.z - a.z); items.forEach(it => it.draw());
   PT.raf = requestAnimationFrame(ptFrame);
 }
@@ -2488,11 +2553,15 @@ function partyEv(ev, kind, n) {
   if (isBanned(id, name)) return;
   let d = PT.d.get(id);
   if (!d) {
-    d = { id, name, o: ptOutfit(id), th: Math.random() * 6.28, j: 0, vip: 0, born: performance.now(), wx: 0, wz: 0, sx: 0, sy: 0, img: null, bubText: '', bubUntil: 0 };
+    d = { id, name, o: ptOutfit(id, name), s: PT.d.size * PT_SP + 4, j: 0, vip: 0, born: performance.now(), wx: 0, wz: 0, hx: 0, hz: 1, sx: 0, sy: 0, img: null, bubText: '', bubUntil: 0 };
     if (ev.avatar && /^https?:\/\//i.test(ev.avatar)) { const im = new Image(); im.referrerPolicy = 'no-referrer'; im.src = ev.avatar; d.img = im; }
     PT.d.set(id, d);
     if (PT.d.size > PT_MAX) { let old = null; PT.d.forEach(x => { if (x !== d && !x.vip && (!old || x.born < old.born)) old = x; }); if (old) PT.d.delete(old.id); }
     d.j = 1; $('pt-foot').textContent = '👥 ' + kn(PT.d.size) + ' کەس لە هەڵپەرکێدان';
+  }
+  if (kind === 'c' && ev.comment) {
+    const cm = String(ev.comment).toLowerCase(), gg = /کچ|کیژ|girl|👧|👸/.test(cm) ? 'f' : /کوڕ|کور|boy|👦|🤴/.test(cm) ? 'm' : '';
+    if (gg && d.o.g !== gg) { PT.gender[id] = gg; try { localStorage.setItem('ptGender', JSON.stringify(PT.gender)); } catch (e) {} d.o = ptOutfit(id, name); }
   }
   if (kind === 'c' && ev.comment) { d.bubText = String(ev.comment).slice(0, 40); d.bubUntil = performance.now() + 3200; d.j = Math.max(d.j, .7); }
   if (kind === 'l') { d.j = 1; ptHeart(d); }
@@ -2542,7 +2611,7 @@ function openParty() {
   stopConfetti(); stopAll(); G.paused = false; $('pause-overlay').classList.remove('on');
   G.phase = 'party'; showScreen('screen-party');
   if (!PT.cv) { PT.cv = $('pt-cv'); PT.cx = PT.cv.getContext('2d'); }
-  ptSize(); PT.t = 0; PT.cine.at = 20; PT.yaw = 0; Object.assign(PT.cam, { px: 0, py: 6.6, pz: 13.4, tx: 0, ty: 1.3, tz: 0 }); PT.last = 0; PT.raf = requestAnimationFrame(ptFrame); ptSong(true); updateHost();
+  ptSize(); if (!PT.tr) ptTrailInit(); PT.t = 0; PT.cine.at = 20; PT.yaw = 0; Object.assign(PT.cam, { px: 0, py: 6.6, pz: 13.4, tx: 0, ty: 1.3, tz: 0 }); PT.last = 0; PT.raf = requestAnimationFrame(ptFrame); ptSong(true); updateHost();
 }
 window.addEventListener('keydown', e => { const t = e.target; if (t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return; if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey) openParty(); });
 (function partyHostBtn() {
